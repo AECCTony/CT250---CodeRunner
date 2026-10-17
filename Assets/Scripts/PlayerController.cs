@@ -7,10 +7,21 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float jumpForce = 15f;
     [SerializeField] private LayerMask groundLayer;
     [SerializeField] private Transform groundCheck;
+
+    [SerializeField] private float dashSpeed = 10f;
+    [SerializeField] private float dashDuration = 0.2f;
+    [SerializeField] private float dashCooldown = 1f;
+
     private Animator animator;
     private bool isGrounded;
     private Rigidbody2D rb;
     private float moveInput;
+
+    // Dash state variables
+    private bool isDashing;
+    private float dashTimeLeft;
+    private float lastDashTime;
+    private float originalGravity;
 
     private void Awake()
     {
@@ -19,18 +30,20 @@ public class PlayerController : MonoBehaviour
     }
     private void Update()
     {
+        
         HandleMovement();
         HandleJump();
         UpdateAnimation();
+        HandleDash();
     }
     private void HandleMovement()
     {
         moveInput = 0f;
-        if (Keyboard.current.aKey.isPressed)
+        if (Keyboard.current.leftArrowKey.isPressed)
         {
             moveInput = -1f;
         }
-        if (Keyboard.current.dKey.isPressed)
+        if (Keyboard.current.rightArrowKey.isPressed)
         {
             moveInput = 1f;
         }
@@ -43,11 +56,43 @@ public class PlayerController : MonoBehaviour
     }
     private void HandleJump()
     {
-        if (Keyboard.current.spaceKey.wasPressedThisFrame && isGrounded)
+        if (Keyboard.current.xKey.wasPressedThisFrame && isGrounded)
         {
             rb.linearVelocity = new Vector2(rb.linearVelocity.x,jumpForce);
         }
         isGrounded = Physics2D.OverlapCircle(groundCheck.position, 0.2f, groundLayer);
+    }
+    private void HandleDash()
+    {
+        // Trigger Dash on pressing 'C' (if cooldown is ready and not already dashing)
+        if (Keyboard.current.zKey.wasPressedThisFrame && Time.time >= lastDashTime + dashCooldown && !isDashing)
+        {
+            isDashing = true;
+            dashTimeLeft = dashDuration;
+            lastDashTime = Time.time;
+
+            // Turn off gravity so the player dashes straight horizontally
+            originalGravity = rb.gravityScale;
+            rb.gravityScale = 0f;
+        }
+
+        if (isDashing)
+        {
+            if (dashTimeLeft > 0)
+            {
+                // Dash in the direction the player is currently facing (based on localScale)
+                float dashDirection = Mathf.Sign(transform.localScale.x);
+                rb.linearVelocity = new Vector2(dashDirection * dashSpeed, 0f);
+                dashTimeLeft -= Time.deltaTime;
+            }
+            else
+            {
+                // Dash finished, restore gravity and normal state
+                isDashing = false;
+                rb.gravityScale = originalGravity;
+                rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y); // Stop immediate dash momentum
+            }
+        }
     }
     private void UpdateAnimation()
     {
