@@ -13,8 +13,8 @@ public class PlayerConllision : MonoBehaviour
     {
         if (collision.CompareTag("Chip"))
         {
+            Destroy(collision.gameObject);
             gameManager.AddScore(1);
-            Debug.Log("Hit Coin");
         }
     }
 }
