@@ -19,7 +19,7 @@ public class InventorySlotUI : MonoBehaviour
         if (item != null)
         {
             if (iconImage != null) iconImage.sprite = item.itemIcon;
-            if (quantityText != null) quantityText.text = "x" + quantity.ToString();
+            if (quantityText != null) quantityText.text = "Sở hữu: " + quantity.ToString();
 
             if (slotButton != null)
             {
