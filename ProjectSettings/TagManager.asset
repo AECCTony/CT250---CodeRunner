@@ -6,6 +6,7 @@ TagManager:
   tags:
   - Trap
   - Chip
+  - Flag
   layers:
   - Default
   - TransparentFX
