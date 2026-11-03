@@ -21,13 +21,15 @@ AnimationClip:
   - serializedVersion: 2
     curve:
     - time: 0
-      value: {fileID: -467307283419413426, guid: 6a9be5654be21924aae697486b4a8b69, type: 3}
-    - time: 0.15
-      value: {fileID: -5258030014049578038, guid: 6a9be5654be21924aae697486b4a8b69, type: 3}
-    - time: 0.26666668
-      value: {fileID: 6236088313408774587, guid: 6a9be5654be21924aae697486b4a8b69, type: 3}
+      value: {fileID: -5835899900091891018, guid: 06448adf38487ac4cbc49b59e419c886, type: 3}
+    - time: 0.1
+      value: {fileID: 8470140799458023851, guid: 06448adf38487ac4cbc49b59e419c886, type: 3}
+    - time: 0.21666667
+      value: {fileID: 4936945267977203457, guid: 06448adf38487ac4cbc49b59e419c886, type: 3}
+    - time: 0.31666666
+      value: {fileID: -3473412029697473342, guid: 06448adf38487ac4cbc49b59e419c886, type: 3}
     - time: 0.41666666
-      value: {fileID: -1461283530703516926, guid: 6a9be5654be21924aae697486b4a8b69, type: 3}
+      value: {fileID: -1233314388786037056, guid: 06448adf38487ac4cbc49b59e419c886, type: 3}
     attribute: m_Sprite
     path: 
     classID: 212
@@ -51,10 +53,11 @@ AnimationClip:
       isSerializeReferenceCurve: 0
       metaData: 0
     pptrCurveMapping:
-    - {fileID: -467307283419413426, guid: 6a9be5654be21924aae697486b4a8b69, type: 3}
-    - {fileID: -5258030014049578038, guid: 6a9be5654be21924aae697486b4a8b69, type: 3}
-    - {fileID: 6236088313408774587, guid: 6a9be5654be21924aae697486b4a8b69, type: 3}
-    - {fileID: -1461283530703516926, guid: 6a9be5654be21924aae697486b4a8b69, type: 3}
+    - {fileID: -5835899900091891018, guid: 06448adf38487ac4cbc49b59e419c886, type: 3}
+    - {fileID: 8470140799458023851, guid: 06448adf38487ac4cbc49b59e419c886, type: 3}
+    - {fileID: 4936945267977203457, guid: 06448adf38487ac4cbc49b59e419c886, type: 3}
+    - {fileID: -3473412029697473342, guid: 06448adf38487ac4cbc49b59e419c886, type: 3}
+    - {fileID: -1233314388786037056, guid: 06448adf38487ac4cbc49b59e419c886, type: 3}
   m_AnimationClipSettings:
     serializedVersion: 2
     m_AdditiveReferencePoseClip: {fileID: 0}
