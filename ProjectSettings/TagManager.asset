@@ -4,7 +4,9 @@
 TagManager:
   serializedVersion: 3
   tags:
+  - Trap
   - Chip
+  - Flag
   layers:
   - Default
   - TransparentFX
@@ -55,7 +57,10 @@ TagManager:
     uniqueID: 138416135
     locked: 0
   - name: Item
-    uniqueID: 3009444021
+    uniqueID: 392430315
+    locked: 0
+  - name: UI
+    uniqueID: 750994835
     locked: 0
   m_RenderingLayers:
   - Default
