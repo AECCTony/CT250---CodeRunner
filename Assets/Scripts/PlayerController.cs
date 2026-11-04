@@ -4,8 +4,9 @@ using UnityEngine.InputSystem;
 public class PlayerController : MonoBehaviour
 {
     [SerializeField] private float moveSpeed = 5f;
-    [SerializeField] private float jumpForce = 15f;
+    [SerializeField] private float jumpForce = 18f;
     [SerializeField] private LayerMask groundLayer;
+    [SerializeField] private LayerMask movinggroundLayer;
     [SerializeField] private Transform groundCheck;
 
     [SerializeField] private float dashSpeed = 20f;
@@ -14,6 +15,7 @@ public class PlayerController : MonoBehaviour
 
     private Animator animator;
     private bool isGrounded;
+    private bool ismovingGrounded;
     private Rigidbody2D rb;
     private float moveInput;
 
@@ -56,11 +58,12 @@ public class PlayerController : MonoBehaviour
     }
     private void HandleJump()
     {
-        if (Keyboard.current.xKey.wasPressedThisFrame && isGrounded)
+        if (Keyboard.current.xKey.wasPressedThisFrame && (isGrounded || ismovingGrounded))
         {
             rb.linearVelocity = new Vector2(rb.linearVelocity.x,jumpForce);
         }
         isGrounded = Physics2D.OverlapCircle(groundCheck.position, 0.2f, groundLayer);
+        ismovingGrounded = Physics2D.OverlapCircle(groundCheck.position, 0.2f, movinggroundLayer);
     }
     private void HandleDash()
     {
@@ -97,7 +100,7 @@ public class PlayerController : MonoBehaviour
     private void UpdateAnimation()
     {
         bool isRunning = Mathf.Abs(rb.linearVelocity.x) > 0.1f;
-        bool isJumping = !isGrounded;
+        bool isJumping = !isGrounded && !ismovingGrounded;
 
         animator.SetBool("isRunning", isRunning);
         animator.SetBool("isJumping", isJumping);
