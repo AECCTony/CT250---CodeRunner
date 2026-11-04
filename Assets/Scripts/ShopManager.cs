@@ -1,0 +1,323 @@
+
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+using TMPro;
+
+public class ShopManager : MonoBehaviour
+{
+    [Header("Currency & Items")]
+    public int playerChips = 500;
+    public List<Item> availableShopItems = new List<Item>();
+
+    private Dictionary<Item, int> playerInventory = new Dictionary<Item, int>();
+
+    [Header("UI Containers")]
+    public Transform shopGridContainer;
+    public Transform inventoryContainer;
+
+    [Header("Prefabs")]
+    public GameObject shopSlotPrefab;
+    public GameObject inventorySlotPrefab;
+
+    [Header("Detail Panel UI")]
+    public Image detailIcon;
+    public TextMeshProUGUI detailName;
+    public TextMeshProUGUI detailDescription;
+    public TextMeshProUGUI chipsText;
+
+    [Header("Buttons")]
+    public Button buyButton;
+    public Button closeButton;
+
+    [Header("Shop Interaction")]
+    [SerializeField] private ShopInteraction shopInteraction;
+
+    private Item selectedItem;
+    private bool isBuyingMode = true;
+
+    private void Start()
+    {
+        UpdateChipsUI();
+        RefreshShopUI();
+        RefreshInventoryUI();
+
+        ClearDetailPanel();
+
+        if (buyButton != null)
+            buyButton.onClick.AddListener(OnActionButtonClicked);
+
+        if (closeButton != null)
+            closeButton.onClick.AddListener(CloseShop);
+    }
+
+    // =========================
+    // HIỂN THỊ VẬT PHẨM CỬA HÀNG
+    // =========================
+
+    public void RefreshShopUI()
+    {
+        if (shopGridContainer == null || shopSlotPrefab == null)
+        {
+            Debug.LogWarning("ShopManager: Chưa gán Shop Grid Container hoặc Shop Slot Prefab!");
+            return;
+        }
+
+        foreach (Transform child in shopGridContainer)
+        {
+            Destroy(child.gameObject);
+        }
+
+        foreach (Item item in availableShopItems)
+        {
+            if (item == null) continue;
+
+            GameObject slotObj = Instantiate(shopSlotPrefab, shopGridContainer);
+
+            ShopSlotUI slotUI = slotObj.GetComponent<ShopSlotUI>();
+
+            if (slotUI != null)
+                slotUI.Setup(item, this);
+        }
+    }
+
+    // =========================
+    // HIỂN THỊ TÚI ĐỒ
+    // =========================
+
+    public void RefreshInventoryUI()
+    {
+        if (inventoryContainer == null || inventorySlotPrefab == null)
+        {
+            Debug.LogWarning("ShopManager: Chưa gán Inventory Container hoặc Inventory Slot Prefab!");
+            return;
+        }
+
+        foreach (Transform child in inventoryContainer)
+        {
+            Destroy(child.gameObject);
+        }
+
+        foreach (var pair in playerInventory)
+        {
+            if (pair.Value <= 0) continue;
+
+            GameObject slotObj = Instantiate(inventorySlotPrefab, inventoryContainer);
+
+            InventorySlotUI slotUI = slotObj.GetComponent<InventorySlotUI>();
+
+            if (slotUI != null)
+                slotUI.Setup(pair.Key, pair.Value, this);
+        }
+    }
+
+    // =========================
+    // CHỌN VẬT PHẨM
+    // =========================
+
+    public void SelectShopItem(Item item)
+    {
+        if (item == null) return;
+
+        selectedItem = item;
+        isBuyingMode = true;
+
+        UpdateDetailPanel();
+    }
+
+    public void SelectInventoryItem(Item item)
+    {
+        if (item == null) return;
+
+        selectedItem = item;
+        isBuyingMode = false;
+
+        UpdateDetailPanel();
+    }
+
+    // =========================
+    // HIỂN THỊ CHI TIẾT
+    // =========================
+
+    private void UpdateDetailPanel()
+    {
+        if (selectedItem == null)
+        {
+            ClearDetailPanel();
+            return;
+        }
+
+        if (detailIcon != null)
+        {
+            detailIcon.enabled = true;
+            detailIcon.sprite = selectedItem.itemIcon;
+            detailIcon.preserveAspect = true;
+        }
+
+        if (detailName != null)
+            detailName.text = selectedItem.itemName;
+
+        if (detailDescription != null)
+        {
+            int price = isBuyingMode
+                ? selectedItem.itemPrice
+                : Mathf.RoundToInt(selectedItem.itemPrice * 0.8f);
+
+            string actionText = isBuyingMode ? "Giá mua" : "Giá bán";
+
+            detailDescription.text =
+                $"{selectedItem.description}\n\n{actionText}: {price} C";
+        }
+
+        if (buyButton != null)
+        {
+            if (isBuyingMode)
+            {
+                buyButton.interactable =
+                    playerChips >= selectedItem.itemPrice;
+            }
+            else
+            {
+                buyButton.interactable =
+                    playerInventory.ContainsKey(selectedItem) &&
+                    playerInventory[selectedItem] > 0;
+            }
+        }
+    }
+
+    // =========================
+    // XÓA THÔNG TIN CHI TIẾT
+    // =========================
+
+    private void ClearDetailPanel()
+    {
+        selectedItem = null;
+
+        if (detailIcon != null)
+        {
+            detailIcon.sprite = null;
+            detailIcon.enabled = false;
+        }
+
+        if (detailName != null)
+            detailName.text = "";
+
+        if (detailDescription != null)
+            detailDescription.text = "";
+
+        if (buyButton != null)
+            buyButton.interactable = false;
+    }
+
+    // =========================
+    // MUA / BÁN VẬT PHẨM
+    // =========================
+
+    public void OnActionButtonClicked()
+    {
+        if (selectedItem == null) return;
+
+        if (isBuyingMode)
+        {
+            BuySelectedItem();
+        }
+        else
+        {
+            SellSelectedItem();
+        }
+    }
+
+    // =========================
+    // MUA VẬT PHẨM
+    // =========================
+
+    private void BuySelectedItem()
+    {
+        if (playerChips < selectedItem.itemPrice)
+        {
+            Debug.Log("Không đủ Chips để mua vật phẩm!");
+            UpdateDetailPanel();
+            return;
+        }
+
+        playerChips -= selectedItem.itemPrice;
+
+        if (playerInventory.ContainsKey(selectedItem))
+        {
+            playerInventory[selectedItem]++;
+        }
+        else
+        {
+            playerInventory.Add(selectedItem, 1);
+        }
+
+        UpdateChipsUI();
+        RefreshInventoryUI();
+        UpdateDetailPanel();
+
+        Debug.Log("Đã mua: " + selectedItem.itemName);
+    }
+
+    // =========================
+    // BÁN VẬT PHẨM
+    // =========================
+
+    private void SellSelectedItem()
+    {
+        if (!playerInventory.ContainsKey(selectedItem) ||
+            playerInventory[selectedItem] <= 0)
+        {
+            return;
+        }
+
+        int sellPrice = Mathf.RoundToInt(selectedItem.itemPrice * 0.8f);
+
+        playerChips += sellPrice;
+        playerInventory[selectedItem]--;
+
+        if (playerInventory[selectedItem] <= 0)
+        {
+            playerInventory.Remove(selectedItem);
+
+            UpdateChipsUI();
+            RefreshInventoryUI();
+            ClearDetailPanel();
+        }
+        else
+        {
+            UpdateChipsUI();
+            RefreshInventoryUI();
+            UpdateDetailPanel();
+        }
+
+        Debug.Log("Đã bán vật phẩm!");
+    }
+
+    // =========================
+    // CẬP NHẬT CHIPS
+    // =========================
+
+    private void UpdateChipsUI()
+    {
+        if (chipsText != null)
+        {
+            chipsText.text = "CHIPS: " + playerChips + " C";
+        }
+    }
+
+    // =========================
+    // ĐÓNG CỬA HÀNG
+    // =========================
+
+    public void CloseShop()
+    {
+        if (shopInteraction != null)
+        {
+            shopInteraction.CloseShop();
+        }
+        else
+        {
+            Debug.LogWarning("ShopManager: Chưa gán Shop Interaction!");
+        }
+    }
+}
