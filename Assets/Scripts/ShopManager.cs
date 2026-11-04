@@ -30,6 +30,10 @@ public class ShopManager : MonoBehaviour
     public Button buyButton;
     public Button closeButton;
 
+    [Header("Button Sprites")]
+    public Sprite buySprite;
+    public Sprite useSprite;
+
     [Header("Shop Interaction")]
     [SerializeField] private ShopInteraction shopInteraction;
 
@@ -123,6 +127,8 @@ public class ShopManager : MonoBehaviour
         isBuyingMode = true;
 
         UpdateDetailPanel();
+        UpdateActionButton();
+
     }
 
     public void SelectInventoryItem(Item item)
@@ -133,8 +139,24 @@ public class ShopManager : MonoBehaviour
         isBuyingMode = false;
 
         UpdateDetailPanel();
-    }
+        UpdateActionButton();
+    }    
 
+    //==============================
+    //HÀM ĐỔI NÚT MUA THÀNH SỬ DỤNG
+    //==============================
+
+    private void UpdateActionButton()
+    {
+        if (buyButton == null) return;
+
+        Image buttonImage = buyButton.GetComponent<Image>();
+
+        if (buttonImage != null)
+        {
+            buttonImage.sprite = isBuyingMode ? buySprite : useSprite;
+        }
+    }
     // =========================
     // HIỂN THỊ CHI TIẾT
     // =========================
@@ -159,14 +181,24 @@ public class ShopManager : MonoBehaviour
 
         if (detailDescription != null)
         {
-            int price = isBuyingMode
-                ? selectedItem.itemPrice
-                : Mathf.RoundToInt(selectedItem.itemPrice * 0.8f);
+            if (isBuyingMode)
+            {
+                // Chọn vật phẩm bên Cửa hàng
+                detailDescription.text =
+                    $"{selectedItem.description}\n\n" +
+                    $"Giá mua: {selectedItem.itemPrice} C";
+            }
+            else
+            {
+                // Chọn vật phẩm bên Túi đồ
+                int quantity = playerInventory.ContainsKey(selectedItem)
+                    ? playerInventory[selectedItem]
+                    : 0;
 
-            string actionText = isBuyingMode ? "Giá mua" : "Giá bán";
-
-            detailDescription.text =
-                $"{selectedItem.description}\n\n{actionText}: {price} C";
+                detailDescription.text =
+                    $"{selectedItem.description}\n\n" +
+                    $"Sở hữu: {quantity}";
+            }
         }
 
         if (buyButton != null)
@@ -210,7 +242,7 @@ public class ShopManager : MonoBehaviour
     }
 
     // =========================
-    // MUA / BÁN VẬT PHẨM
+    // MUA / SỬ DỤNG VẬT PHẨM
     // =========================
 
     public void OnActionButtonClicked()
@@ -223,7 +255,7 @@ public class ShopManager : MonoBehaviour
         }
         else
         {
-            SellSelectedItem();
+            UseSelectedItem();
         }
     }
 
@@ -259,38 +291,24 @@ public class ShopManager : MonoBehaviour
     }
 
     // =========================
-    // BÁN VẬT PHẨM
+    // SỬ DỤNG VẬT PHẨM
     // =========================
 
-    private void SellSelectedItem()
+    private void UseSelectedItem()
     {
+        if (selectedItem == null) return;
+
         if (!playerInventory.ContainsKey(selectedItem) ||
             playerInventory[selectedItem] <= 0)
         {
+            Debug.Log("Không có vật phẩm để sử dụng!");
             return;
         }
 
-        int sellPrice = Mathf.RoundToInt(selectedItem.itemPrice * 0.8f);
+        Debug.Log("Đã chọn sử dụng: " + selectedItem.itemName);
 
-        playerChips += sellPrice;
-        playerInventory[selectedItem]--;
-
-        if (playerInventory[selectedItem] <= 0)
-        {
-            playerInventory.Remove(selectedItem);
-
-            UpdateChipsUI();
-            RefreshInventoryUI();
-            ClearDetailPanel();
-        }
-        else
-        {
-            UpdateChipsUI();
-            RefreshInventoryUI();
-            UpdateDetailPanel();
-        }
-
-        Debug.Log("Đã bán vật phẩm!");
+        // Chưa xử lý hiệu ứng vật phẩm.
+        // Chưa trừ số lượng trong Inventory.
     }
 
     // =========================

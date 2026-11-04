@@ -2094,6 +2094,17 @@ Transform:
   - {fileID: 1498280798}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &965301862 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1576749033835544170, guid: 042944ab22061d64084f34d9323e17d0, type: 3}
+  m_PrefabInstance: {fileID: 5233233327610798552}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36c2734ff3e319d4797bf426dcdf4f08, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!1 &1061188256
 GameObject:
   m_ObjectHideFlags: 0
@@ -7530,6 +7541,22 @@ PrefabInstance:
       propertyPath: playerController
       value: 
       objectReference: {fileID: 1370661525}
+    - target: {fileID: 4868480627699305708, guid: 042944ab22061d64084f34d9323e17d0, type: 3}
+      propertyPath: buySprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 9a1480829a8b32743af7b323aa33ae7b, type: 3}
+    - target: {fileID: 4868480627699305708, guid: 042944ab22061d64084f34d9323e17d0, type: 3}
+      propertyPath: useSprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 104536ed9c1de4a489c3732a15141c39, type: 3}
+    - target: {fileID: 4868480627699305708, guid: 042944ab22061d64084f34d9323e17d0, type: 3}
+      propertyPath: shopInteraction
+      value: 
+      objectReference: {fileID: 965301862}
+    - target: {fileID: 6469603265664314921, guid: 042944ab22061d64084f34d9323e17d0, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6708890041255583080, guid: 042944ab22061d64084f34d9323e17d0, type: 3}
       propertyPath: m_Pivot.x
       value: 0
