@@ -53,6 +53,9 @@ TagManager:
   - name: ForeGround
     uniqueID: 2377748591
     locked: 0
+  - name: Decor
+    uniqueID: 1970247305
+    locked: 0
   - name: Player
     uniqueID: 138416135
     locked: 0
