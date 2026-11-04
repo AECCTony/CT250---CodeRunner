@@ -1,18 +1,19 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
 {
+
     [SerializeField] private float moveSpeed = 5f;
     [SerializeField] private float jumpForce = 18f;
     [SerializeField] private LayerMask groundLayer;
     [SerializeField] private LayerMask movinggroundLayer;
     [SerializeField] private Transform groundCheck;
-
     [SerializeField] private float dashSpeed = 20f;
     [SerializeField] private float dashDuration = 0.2f;
     [SerializeField] private float dashCooldown = 1f;
-
+    
     private Animator animator;
     private bool isGrounded;
     private bool ismovingGrounded;

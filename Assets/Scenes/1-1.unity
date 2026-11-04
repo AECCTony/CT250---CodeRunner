@@ -4982,7 +4982,7 @@ Transform:
   m_GameObject: {fileID: 519420028}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 4.6063237, y: 1.03639, z: -10}
+  m_LocalPosition: {x: 4.605121, y: 1.03639, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -6283,6 +6283,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
   health: 3
   maxHealth: 3
+  iFramesDuration: 0
+  numberOfFlashes: 0
 --- !u!114 &1370661529
 MonoBehaviour:
   m_ObjectHideFlags: 0

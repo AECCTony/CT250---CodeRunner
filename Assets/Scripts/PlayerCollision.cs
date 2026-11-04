@@ -11,15 +11,19 @@ public class PlayerCollision : MonoBehaviour
     }
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if(collision.CompareTag("Chip"))
+        if (collision.CompareTag("Chip"))
         {
             Destroy(collision.gameObject);
             gameManager.PickChip(100);
         }
+    }
+
+    private void OnTriggerStay2D(Collider2D collision)
+    {
         if (collision.CompareTag("Trap"))
         {
             playerHealth.TakeDamage(1);
         }
     }
-    
+
 }
