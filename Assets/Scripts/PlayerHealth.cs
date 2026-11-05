@@ -23,7 +23,16 @@ public class PlayerHealth : MonoBehaviour
 
     void Start()
     {
-        health = maxHealth;
+        // Lấy máu từ GameManager khi load màn mới nếu GameManager tồn tại
+        if (GameManager.Instance != null)
+        {
+            maxHealth = GameManager.Instance.maxPlayerHealth;
+            health = GameManager.Instance.currentPlayerHealth;
+        }
+        else
+        {
+            health = maxHealth;
+        }
     }
 
     public void TakeDamage(int damage)
@@ -34,10 +43,16 @@ public class PlayerHealth : MonoBehaviour
         health -= damage;
         invulnerableUntil = Time.time + invulnerableTime;
 
+        // Cập nhật lại máu vào GameManager để lưu giữ qua màn
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.currentPlayerHealth = health;
+        }
+
         if (health <= 0)
         {
             health = 0;
-            // gameover
+            // gameover logic ở đây
         }
         else
         {

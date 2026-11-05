@@ -7336,7 +7336,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 0}
+    m_TransformParent: {fileID: 203175902}
     m_Modifications:
     - target: {fileID: 509630917115880191, guid: 1ed5080b0582292409b4ec6afd2754d0, type: 3}
       propertyPath: m_Layer
@@ -7368,11 +7368,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6461310814369902742, guid: 1ed5080b0582292409b4ec6afd2754d0, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 34.96
+      value: -56.483658
       objectReference: {fileID: 0}
     - target: {fileID: 6461310814369902742, guid: 1ed5080b0582292409b4ec6afd2754d0, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 9.67
+      value: 5.1255703
       objectReference: {fileID: 0}
     - target: {fileID: 6461310814369902742, guid: 1ed5080b0582292409b4ec6afd2754d0, type: 3}
       propertyPath: m_LocalPosition.z
@@ -7431,6 +7431,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 1ed5080b0582292409b4ec6afd2754d0, type: 3}
+--- !u!4 &202882941 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6461310814369902742, guid: 1ed5080b0582292409b4ec6afd2754d0, type: 3}
+  m_PrefabInstance: {fileID: 202882940}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &203175901
 GameObject:
   m_ObjectHideFlags: 0
@@ -7440,7 +7445,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 203175902}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: MovingPlatform
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7462,6 +7467,7 @@ Transform:
   m_Children:
   - {fileID: 482425685}
   - {fileID: 2054247299}
+  - {fileID: 202882941}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &225923210
@@ -9666,7 +9672,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 138416135
-  m_SortingLayer: 4
+  m_SortingLayer: 5
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: -5835899900091891018, guid: 06448adf38487ac4cbc49b59e419c886, type: 3}
@@ -52960,7 +52966,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 750994835
-  m_SortingLayer: 6
+  m_SortingLayer: 7
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: -6599742454784402842, guid: 478d2c8bf29e1244fb71f6d2e5387209, type: 3}
@@ -53538,7 +53544,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4023287987851379689, guid: fb4a437fc3c603a46a9c5eef95a127f3, type: 3}
       propertyPath: nextLevelName
-      value: 2-1
+      value: 2-2
       objectReference: {fileID: 0}
     - target: {fileID: 6823129153143668189, guid: fb4a437fc3c603a46a9c5eef95a127f3, type: 3}
       propertyPath: m_LocalPosition.x
@@ -54567,4 +54573,3 @@ SceneRoots:
   - {fileID: 1547499730}
   - {fileID: 1474402474}
   - {fileID: 203175902}
-  - {fileID: 202882940}
