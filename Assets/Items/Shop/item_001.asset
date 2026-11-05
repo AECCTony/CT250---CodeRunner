@@ -10,12 +10,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3db66a60c6086f1449f95a8ab8da8c88, type: 3}
-  m_Name: Item_HealthPotion
+  m_Name: item_001
   m_EditorClassIdentifier: Assembly-CSharp::Item
-  itemId: potion_hp_01
-  itemName: Health Potion
-  itemType: Consumable
-  itemPrice: 50
-  effectValue: 30
-  itemIcon: {fileID: 6969808744107213720, guid: be80a9db4df9f54448cbdba09dc1f986, type: 3}
-  description: "H\u1ED3i 30 HP ngay l\u1EADp t\u1EE9c"
+  itemId: item_001
+  itemName: "M\xEC Ly"
+  itemType: Food
+  itemPrice: 1
+  effectValue: 0
+  itemIcon: {fileID: 21300000, guid: 99b3413e593d9484caaf31e58bc58735, type: 3}
+  description: "M\xEC ly n\xF3ng h\u1ED5i, gi\xFAp nh\xE2n v\u1EADt h\u1ED3i 1 tim."

@@ -87,4 +87,20 @@ public class GameManager : MonoBehaviour
         if (levelText == null)
             levelText = GameObject.Find("LevelText")?.GetComponent<TextMeshProUGUI>();
     }
+    public int GetChips()
+    {
+        return chipcount;
+    }
+    public bool SpendChips(int amount)
+    {
+        if (amount < 0 || chipcount < amount)
+        {
+            return false;
+        }
+
+        chipcount -= amount;
+        UpdateChip();
+
+        return true;
+    }
 }

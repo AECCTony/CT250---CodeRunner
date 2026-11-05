@@ -290,10 +290,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
-  m_UiScaleMode: 0
+  m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 800, y: 600}
+  m_ReferenceResolution: {x: 1920, y: 1080}
   m_ScreenMatchMode: 0
   m_MatchWidthOrHeight: 0
   m_PhysicalUnit: 3
@@ -1121,7 +1121,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &290037246073055781
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1131,7 +1131,7 @@ RectTransform:
   m_GameObject: {fileID: 6469603265664314921}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.40364584, y: 0.40364584, z: 0.40364584}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8798266839536639632}
@@ -1144,7 +1144,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 110, y: -62.077}
   m_SizeDelta: {x: 1700, y: 956}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3686862316445056084
@@ -1197,7 +1197,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 24d124d2826969f45be2dd30cc22e2f2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShopManager
-  playerChips: 500
   availableShopItems:
   - {fileID: 11400000, guid: 7e5db002f6fa816419dd986f587618bb, type: 2}
   shopGridContainer: {fileID: 7448357124676278829}
@@ -1207,10 +1206,11 @@ MonoBehaviour:
   detailIcon: {fileID: 8793363673670413183}
   detailName: {fileID: 5574249451400369587}
   detailDescription: {fileID: 120785567086030994}
-  chipsText: {fileID: 0}
   buyButton: {fileID: 1251609966737606727}
   closeButton: {fileID: 1341934234676532918}
-  shopInteraction: {fileID: 0}
+  buySprite: {fileID: 21300000, guid: 9a1480829a8b32743af7b323aa33ae7b, type: 3}
+  useSprite: {fileID: 21300000, guid: 104536ed9c1de4a489c3732a15141c39, type: 3}
+  shopInteraction: {fileID: 1576749033835544170}
 --- !u!1 &6513024556492163918
 GameObject:
   m_ObjectHideFlags: 0
