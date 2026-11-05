@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: f8e92b745d6e1c04ca0eb3533474e795
+guid: b66a6faf5b3f8af40b745a7770a175e1
 ScriptedImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -139,7 +139,7 @@ ScriptedImporter:
       y: 4
       width: 14
       height: 24
-    spriteID: 88358d4cc9043a24099323d150a8878d
+    spriteID: 58e433f8f78a68044b7c15b7d5bc0fc0
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -156,11 +156,32 @@ ScriptedImporter:
     customData: 
     rect:
       serializedVersion: 2
+      x: 26
+      y: 68
+      width: 14
+      height: 23
+    spriteID: 87a2632e4b2ed4d4e9221578be2bca60
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 26, y: 68}
+  - name: Frame_2
+    originalName: 
+    pivot: {x: 0.50000006, y: 0}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
       x: 4
       y: 36
       width: 14
-      height: 22
-    spriteID: 2efa82eec40a4ec4082298381af8c52f
+      height: 24
+    spriteID: eecdcaaa3f8a02d4990c13ff83b8156c
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -169,7 +190,70 @@ ScriptedImporter:
     edges: []
     tessellationDetail: 0
     uvTransform: {x: 4, y: 36}
-  - name: Frame_2
+  - name: Frame_3
+    originalName: 
+    pivot: {x: 0.50000006, y: 0}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 68
+      width: 14
+      height: 24
+    spriteID: c2adae0330601874987dd91e5cbc218d
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 68}
+  - name: Frame_4
+    originalName: 
+    pivot: {x: 0.50000006, y: 0}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 26
+      y: 99
+      width: 14
+      height: 23
+    spriteID: 2fb2cfb6b606887478cd2c183862d6b9
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 26, y: 99}
+  - name: Frame_5
+    originalName: 
+    pivot: {x: 0.50000006, y: 0}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 100
+      width: 14
+      height: 24
+    spriteID: d02db75d8c013d24c8b29c1f521d401e
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 100}
+  - name: Frame_6
     originalName: 
     pivot: {x: 0.50000006, y: 0}
     alignment: 9
@@ -180,8 +264,8 @@ ScriptedImporter:
       x: 26
       y: 4
       width: 14
-      height: 23
-    spriteID: 1daa6d49facd9ae458b1004c5513dad4
+      height: 24
+    spriteID: b8c1912857603cd4880b05377f22c39d
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -190,17 +274,38 @@ ScriptedImporter:
     edges: []
     tessellationDetail: 0
     uvTransform: {x: 26, y: 4}
+  - name: Frame_7
+    originalName: 
+    pivot: {x: 0.50000006, y: 0}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 26
+      y: 36
+      width: 14
+      height: 24
+    spriteID: 98a2526cc1849114faeed57f3d7d5e00
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 26, y: 36}
   spriteSheetImportData: []
   tileSetImportData: []
   asepriteLayers:
   - layerIndex: 0
     uuid:
-      value0: 911409870
+      value0: 1547227738
       value1: 0
       value2: 0
       value3: 0
     guid: 0
-    name: LogicMonsterBlue
+    name: BugMonsterBlue
     layerFlags: 0
     layerType: 0
     blendMode: 0
@@ -213,7 +318,7 @@ ScriptedImporter:
         y: 0
         width: 14
         height: 24
-      spriteId: 88358d4cc9043a24099323d150a8878d
+      spriteId: 58e433f8f78a68044b7c15b7d5bc0fc0
     - name: Frame_1
       frameIndex: 1
       additiveSortOrder: 0
@@ -221,8 +326,8 @@ ScriptedImporter:
         x: 5
         y: 0
         width: 14
-        height: 22
-      spriteId: 2efa82eec40a4ec4082298381af8c52f
+        height: 23
+      spriteId: 87a2632e4b2ed4d4e9221578be2bca60
     - name: Frame_2
       frameIndex: 2
       additiveSortOrder: 0
@@ -230,8 +335,53 @@ ScriptedImporter:
         x: 5
         y: 0
         width: 14
+        height: 24
+      spriteId: eecdcaaa3f8a02d4990c13ff83b8156c
+    - name: Frame_3
+      frameIndex: 3
+      additiveSortOrder: 0
+      cellRect:
+        x: 5
+        y: 0
+        width: 14
+        height: 24
+      spriteId: c2adae0330601874987dd91e5cbc218d
+    - name: Frame_4
+      frameIndex: 4
+      additiveSortOrder: 0
+      cellRect:
+        x: 5
+        y: 0
+        width: 14
         height: 23
-      spriteId: 1daa6d49facd9ae458b1004c5513dad4
+      spriteId: 2fb2cfb6b606887478cd2c183862d6b9
+    - name: Frame_5
+      frameIndex: 5
+      additiveSortOrder: 0
+      cellRect:
+        x: 5
+        y: 0
+        width: 14
+        height: 24
+      spriteId: d02db75d8c013d24c8b29c1f521d401e
+    - name: Frame_6
+      frameIndex: 6
+      additiveSortOrder: 0
+      cellRect:
+        x: 5
+        y: 0
+        width: 14
+        height: 24
+      spriteId: b8c1912857603cd4880b05377f22c39d
+    - name: Frame_7
+      frameIndex: 7
+      additiveSortOrder: 0
+      cellRect:
+        x: 5
+        y: 0
+        width: 14
+        height: 24
+      spriteId: 98a2526cc1849114faeed57f3d7d5e00
     linkedCells: []
     tileCells: []
     tileSetIndex: 0
@@ -240,5 +390,5 @@ ScriptedImporter:
   platformSettings: []
   generatePhysicsShape: 0
   secondarySpriteTextures: []
-  previousTextureSize: {x: 64, y: 64}
+  previousTextureSize: {x: 64, y: 128}
   canvasSize: {x: 24, y: 24}

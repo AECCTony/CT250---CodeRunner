@@ -59,7 +59,7 @@ public class EnemyQuizTrigger : MonoBehaviour
         }
 
         Rigidbody2D rb = GetComponent<Rigidbody2D>();
-
+        animator = GetComponent<Animator>();
         if (rb != null)
         {
             rb.linearVelocity = Vector2.zero;
