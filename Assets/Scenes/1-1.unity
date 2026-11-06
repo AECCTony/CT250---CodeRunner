@@ -6730,7 +6730,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2054024010086604602, guid: b734f4bf47d4e7243a0423cd2d90e490, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8384198687886529261, guid: b734f4bf47d4e7243a0423cd2d90e490, type: 3}
       propertyPath: m_Pivot.x
@@ -8388,6 +8388,8 @@ MonoBehaviour:
   chipText: {fileID: 1962347191}
   levelText: {fileID: 773773121}
   scoreText: {fileID: 1972105647}
+  maxPlayerHealth: 3
+  currentPlayerHealth: 0
 --- !u!4 &1385648400
 Transform:
   m_ObjectHideFlags: 0
