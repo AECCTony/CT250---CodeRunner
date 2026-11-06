@@ -6724,6 +6724,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1446236360}
     m_Modifications:
+    - target: {fileID: 1610406200760667419, guid: b734f4bf47d4e7243a0423cd2d90e490, type: 3}
+      propertyPath: availableShopItems.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1610406200760667419, guid: b734f4bf47d4e7243a0423cd2d90e490, type: 3}
+      propertyPath: 'availableShopItems.Array.data[1]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 071e71b7df5c5c344ac35e89c1887107, type: 2}
     - target: {fileID: 2054024010086604602, guid: b734f4bf47d4e7243a0423cd2d90e490, type: 3}
       propertyPath: m_Name
       value: ShopUI
