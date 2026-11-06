@@ -33,7 +33,7 @@ public class ShopManager : MonoBehaviour
     public Sprite useSprite;
 
     [Header("Shop Interaction")]
-    [SerializeField] private ShopInteraction shopInteraction;
+    private ShopInteraction currentShopInteraction;
 
     private Item selectedItem;
     private bool isBuyingMode = true;
@@ -82,6 +82,10 @@ public class ShopManager : MonoBehaviour
         }
     }
 
+    public void SetCurrentShop(ShopInteraction shop)
+    {
+        currentShopInteraction = shop;
+    }
     // =========================
     // HIỂN THỊ TÚI ĐỒ
     // =========================
@@ -327,13 +331,14 @@ public class ShopManager : MonoBehaviour
 
     public void CloseShop()
     {
-        if (shopInteraction != null)
+        if (currentShopInteraction != null)
         {
-            shopInteraction.CloseShop();
+            currentShopInteraction.CloseShop();
+            currentShopInteraction = null;
         }
         else
         {
-            Debug.LogWarning("ShopManager: Chưa gán Shop Interaction!");
+            Debug.LogWarning("Không có cửa hàng nào đang mở!");
         }
     }
 }
