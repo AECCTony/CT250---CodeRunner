@@ -6,8 +6,14 @@ public class GameManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI chipText;
     [SerializeField] private TextMeshProUGUI levelText;
     [SerializeField] private TextMeshProUGUI scoreText;
+
     private int chipcount;
     private int score;
+
+    [Header("Player Health Storage")]
+    public int maxPlayerHealth = 3;
+    public int currentPlayerHealth; // Lưu lượng máu hiện tại qua các màn
+
     public static GameManager Instance { get; private set; }
 
     private void Awake()
@@ -17,6 +23,7 @@ public class GameManager : MonoBehaviour
         {
             Instance = this;
             DontDestroyOnLoad(gameObject); // Keep this object when loading new scenes
+            currentPlayerHealth = maxPlayerHealth; // Khởi tạo máu ban đầu
             SceneManager.sceneLoaded += OnSceneLoaded; // Listen to when a new scene loads
         }
         else
@@ -48,13 +55,6 @@ public class GameManager : MonoBehaviour
         UpdateChip();
         UpdateScore();
         UpdateLevel();
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
     }
 
     public void PickChip(int points)
@@ -64,17 +64,18 @@ public class GameManager : MonoBehaviour
         UpdateChip();
         UpdateScore();
     }
+
     private void UpdateChip()
     {
-        chipText.text = chipcount.ToString();
+        if (chipText != null) chipText.text = chipcount.ToString();
     }
     private void UpdateScore()
     {
-        scoreText.text = score.ToString();
+        if (scoreText != null) scoreText.text = score.ToString();
     }
     private void UpdateLevel()
     {
-        levelText.text = "Màn "+SceneManager.GetActiveScene().name;
+        if (levelText != null) levelText.text = "Màn " + SceneManager.GetActiveScene().name;
     }
     private void FindUIReferences()
     {
@@ -86,21 +87,5 @@ public class GameManager : MonoBehaviour
 
         if (levelText == null)
             levelText = GameObject.Find("LevelText")?.GetComponent<TextMeshProUGUI>();
-    }
-    public int GetChips()
-    {
-        return chipcount;
-    }
-    public bool SpendChips(int amount)
-    {
-        if (amount < 0 || chipcount < amount)
-        {
-            return false;
-        }
-
-        chipcount -= amount;
-        UpdateChip();
-
-        return true;
     }
 }

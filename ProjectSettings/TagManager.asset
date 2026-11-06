@@ -47,11 +47,17 @@ TagManager:
   - name: BackGround
     uniqueID: 1493835309
     locked: 0
+  - name: BehindGround
+    uniqueID: 2011035123
+    locked: 0
   - name: Ground
     uniqueID: 1975327809
     locked: 0
   - name: ForeGround
     uniqueID: 2377748591
+    locked: 0
+  - name: Decor
+    uniqueID: 1970247305
     locked: 0
   - name: Player
     uniqueID: 138416135
