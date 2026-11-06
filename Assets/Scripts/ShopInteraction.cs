@@ -16,6 +16,8 @@ public class ShopInteraction : MonoBehaviour
     private bool shopOpened = false;
     private bool controllerWasEnabled = false;
 
+    private ShopPromptFollower shopPrompt;
+
     // Chỉ cho phép một cửa hàng mở cùng lúc
     private static ShopInteraction activeShop;
 
@@ -71,6 +73,11 @@ public class ShopInteraction : MonoBehaviour
         {
             Debug.LogWarning("Không tìm thấy ShopManager!");
         }
+
+        if (shopPrompt == null)
+        {
+            shopPrompt = FindFirstObjectByType<ShopPromptFollower>();
+        }
     }
 
     private void Update()
@@ -96,13 +103,23 @@ public class ShopInteraction : MonoBehaviour
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (other.CompareTag("Player"))
+        {
             playerNearby = true;
-    }
 
+            if (shopPrompt == null)
+                shopPrompt = FindFirstObjectByType<ShopPromptFollower>();
+
+            if (activeShop == null)
+                shopPrompt?.Show();
+        }
+    }
     private void OnTriggerExit2D(Collider2D other)
     {
         if (other.CompareTag("Player"))
+        {
             playerNearby = false;
+            shopPrompt?.Hide();
+        }
     }
 
     // =========================
@@ -132,6 +149,8 @@ public class ShopInteraction : MonoBehaviour
 
         activeShop = this;
         shopOpened = true;
+
+        shopPrompt?.Hide();
 
         shopManager.SetCurrentShop(this);
 
@@ -165,6 +184,11 @@ public class ShopInteraction : MonoBehaviour
 
         if (activeShop == this)
             activeShop = null;
+
+        if (playerNearby)
+            shopPrompt?.Show();
+        else
+            shopPrompt?.Hide();
 
         Debug.Log("Shop closed: " + gameObject.name);
     }
