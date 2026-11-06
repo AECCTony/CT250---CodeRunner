@@ -9,7 +9,8 @@ public class ShopManager : MonoBehaviour
     [Header("Currency & Items")]
     public List<Item> availableShopItems = new List<Item>();
 
-    private Dictionary<Item, int> playerInventory = new Dictionary<Item, int>();
+    private Dictionary<Item, int> playerInventory =
+        new Dictionary<Item, int>();
 
     [Header("UI Containers")]
     public Transform shopGridContainer;
@@ -23,6 +24,7 @@ public class ShopManager : MonoBehaviour
     public Image detailIcon;
     public TextMeshProUGUI detailName;
     public TextMeshProUGUI detailDescription;
+    public TextMeshProUGUI detailPrice;
 
     [Header("Buttons")]
     public Button buyButton;
@@ -42,7 +44,6 @@ public class ShopManager : MonoBehaviour
     {
         RefreshShopUI();
         RefreshInventoryUI();
-
         ClearDetailPanel();
 
         if (buyButton != null)
@@ -60,7 +61,8 @@ public class ShopManager : MonoBehaviour
     {
         if (shopGridContainer == null || shopSlotPrefab == null)
         {
-            Debug.LogWarning("ShopManager: Chưa gán Shop Grid Container hoặc Shop Slot Prefab!");
+            Debug.LogWarning(
+                "ShopManager: Chưa gán Shop Grid Container hoặc Shop Slot Prefab!");
             return;
         }
 
@@ -73,9 +75,11 @@ public class ShopManager : MonoBehaviour
         {
             if (item == null) continue;
 
-            GameObject slotObj = Instantiate(shopSlotPrefab, shopGridContainer);
+            GameObject slotObj =
+                Instantiate(shopSlotPrefab, shopGridContainer);
 
-            ShopSlotUI slotUI = slotObj.GetComponent<ShopSlotUI>();
+            ShopSlotUI slotUI =
+                slotObj.GetComponent<ShopSlotUI>();
 
             if (slotUI != null)
                 slotUI.Setup(item, this);
@@ -86,6 +90,7 @@ public class ShopManager : MonoBehaviour
     {
         currentShopInteraction = shop;
     }
+
     // =========================
     // HIỂN THỊ TÚI ĐỒ
     // =========================
@@ -94,7 +99,8 @@ public class ShopManager : MonoBehaviour
     {
         if (inventoryContainer == null || inventorySlotPrefab == null)
         {
-            Debug.LogWarning("ShopManager: Chưa gán Inventory Container hoặc Inventory Slot Prefab!");
+            Debug.LogWarning(
+                "ShopManager: Chưa gán Inventory Container hoặc Inventory Slot Prefab!");
             return;
         }
 
@@ -107,9 +113,11 @@ public class ShopManager : MonoBehaviour
         {
             if (pair.Value <= 0) continue;
 
-            GameObject slotObj = Instantiate(inventorySlotPrefab, inventoryContainer);
+            GameObject slotObj =
+                Instantiate(inventorySlotPrefab, inventoryContainer);
 
-            InventorySlotUI slotUI = slotObj.GetComponent<InventorySlotUI>();
+            InventorySlotUI slotUI =
+                slotObj.GetComponent<InventorySlotUI>();
 
             if (slotUI != null)
                 slotUI.Setup(pair.Key, pair.Value, this);
@@ -129,10 +137,6 @@ public class ShopManager : MonoBehaviour
 
         UpdateDetailPanel();
         UpdateActionButton();
-<<<<<<< HEAD
-
-=======
->>>>>>> test-mergeshoptocharac
     }
 
     public void SelectInventoryItem(Item item)
@@ -144,32 +148,35 @@ public class ShopManager : MonoBehaviour
 
         UpdateDetailPanel();
         UpdateActionButton();
-<<<<<<< HEAD
-    }    
-=======
-
     }
->>>>>>> test-mergeshoptocharac
 
-    //==============================
-    //HÀM ĐỔI NÚT MUA THÀNH SỬ DỤNG
-    //==============================
+    // =========================
+    // ĐỔI NÚT MUA / SỬ DỤNG
+    // =========================
 
     private void UpdateActionButton()
     {
         if (buyButton == null) return;
 
-        Image buttonImage = buyButton.GetComponent<Image>();
+        Image buttonImage = buyButton.targetGraphic as Image;
 
-        if (buttonImage != null)
+        if (buttonImage == null)
         {
-            buttonImage.sprite = isBuyingMode ? buySprite : useSprite;
+            Debug.LogWarning("BuyButton chưa có Image!");
+            return;
         }
+
+        buttonImage.sprite =
+            isBuyingMode ? buySprite : useSprite;
+
+        buttonImage.preserveAspect = true;
     }
+
     // =========================
     // HIỂN THỊ CHI TIẾT
     // =========================
 
+    
     private void UpdateDetailPanel()
     {
         if (selectedItem == null)
@@ -189,62 +196,36 @@ public class ShopManager : MonoBehaviour
             detailName.text = selectedItem.itemName;
 
         if (detailDescription != null)
+            detailDescription.text = selectedItem.description;
+
+        if (isBuyingMode)
         {
-            if (isBuyingMode)
-            {
-                // Chọn vật phẩm bên Cửa hàng
-                detailDescription.text =
-                    $"{selectedItem.description}\n\n" +
+            if (detailPrice != null)
+                detailPrice.text =
                     $"Giá mua: {selectedItem.itemPrice} C";
-            }
-            else
-            {
-                // Chọn vật phẩm bên Túi đồ
-                int quantity = playerInventory.ContainsKey(selectedItem)
-                    ? playerInventory[selectedItem]
-                    : 0;
 
-                detailDescription.text =
-                    $"{selectedItem.description}\n\n" +
-                    $"Sở hữu: {quantity}";
-            }
-        }
-
-        if (buyButton != null)
-        {
-            if (isBuyingMode)
-            {
+            if (buyButton != null)
                 buyButton.interactable =
                     GameManager.Instance != null &&
-                    GameManager.Instance.GetChips() >= selectedItem.itemPrice;
-            }
-            else
-            {
-                buyButton.interactable =
-                    playerInventory.ContainsKey(selectedItem) &&
-                    playerInventory[selectedItem] > 0;
-            }
+                    GameManager.Instance.GetChips()
+                        >= selectedItem.itemPrice;
         }
-    }
-    // =========================
-    // ĐỔI NÚT MUA / SỬ DỤNG
-    // =========================
-
-    private void UpdateActionButton()
-    {
-        if (buyButton == null) return;
-
-        Image buttonImage = buyButton.targetGraphic as Image;
-
-        if (buttonImage == null)
+        else
         {
-            Debug.LogWarning("BuyButton chưa có Image!");
-            return;
-        }
+            int quantity =
+                playerInventory.ContainsKey(selectedItem)
+                ? playerInventory[selectedItem]
+                : 0;
 
-        buttonImage.sprite = isBuyingMode ? buySprite : useSprite;
-        buttonImage.preserveAspect = true;
+            if (detailPrice != null)
+                detailPrice.text = $"Sở hữu: {quantity}";
+
+            if (buyButton != null)
+                buyButton.interactable = quantity > 0;
+        }
     }
+
+
     // =========================
     // XÓA THÔNG TIN CHI TIẾT
     // =========================
@@ -267,6 +248,9 @@ public class ShopManager : MonoBehaviour
 
         if (buyButton != null)
             buyButton.interactable = false;
+            
+        if (detailPrice != null)
+            detailPrice.text = "";
     }
 
     // =========================
@@ -301,15 +285,14 @@ public class ShopManager : MonoBehaviour
             return;
         }
 
-        // Kiểm tra và trừ Chips từ GameManager
-        if (!GameManager.Instance.SpendChips(selectedItem.itemPrice))
+        if (!GameManager.Instance.SpendChips(
+                selectedItem.itemPrice))
         {
             Debug.Log("Không đủ Chips để mua vật phẩm!");
             UpdateDetailPanel();
             return;
         }
 
-        // Thêm vật phẩm vào Inventory
         if (playerInventory.ContainsKey(selectedItem))
         {
             playerInventory[selectedItem]++;
@@ -325,7 +308,6 @@ public class ShopManager : MonoBehaviour
         Debug.Log("Đã mua: " + selectedItem.itemName);
     }
 
-    
     // =========================
     // SỬ DỤNG VẬT PHẨM
     // =========================
@@ -341,27 +323,12 @@ public class ShopManager : MonoBehaviour
             return;
         }
 
-        Debug.Log("Đã chọn sử dụng: " + selectedItem.itemName);
+        Debug.Log(
+            "Đã chọn sử dụng: " + selectedItem.itemName);
 
-        // Chưa xử lý hiệu ứng vật phẩm.
-        // Chưa trừ số lượng trong Inventory.
-<<<<<<< HEAD
+        // TODO: Xử lý hiệu ứng vật phẩm.
+        // Hiện tại chưa trừ số lượng vật phẩm.
     }
-
-    // =========================
-    // CẬP NHẬT CHIPS
-    // =========================
-
-    private void UpdateChipsUI()
-    {
-        if (chipsText != null)
-        {
-            chipsText.text = "CHIPS: " + playerChips + " C";
-        }
-=======
->>>>>>> test-mergeshoptocharac
-    }
-    
 
     // =========================
     // ĐÓNG CỬA HÀNG
@@ -376,7 +343,8 @@ public class ShopManager : MonoBehaviour
         }
         else
         {
-            Debug.LogWarning("Không có cửa hàng nào đang mở!");
+            Debug.LogWarning(
+                "Không có cửa hàng nào đang mở!");
         }
     }
 }
