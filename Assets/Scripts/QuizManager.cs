@@ -120,7 +120,11 @@ public class QuizManager : MonoBehaviour
         if (isCorrect)
         {
             if (enemy != null)
+            {
                 enemy.Die();
+                GameManager.Instance.KillEnemy(100, 1);
+            }
+                
         }
         else
         {

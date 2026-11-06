@@ -35,7 +35,7 @@ public class MovingPlatform : MonoBehaviour
         float distance = Vector3.Distance(transform.position, targetPosition);
         if (distance < 0.1f)
         {
-            Debug.Log("Reached " + (movingToB ? "Point B" : "Point A") + "! Switching direction.");
+            
             movingToB = !movingToB; // Switch direction
         }
     }

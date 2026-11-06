@@ -64,6 +64,13 @@ public class GameManager : MonoBehaviour
         UpdateChip();
         UpdateScore();
     }
+    public void KillEnemy(int points,int chips)
+    {
+        chipcount += chips;
+        score += points;
+        UpdateChip();
+        UpdateScore();
+    }
 
     private void UpdateChip()
     {
