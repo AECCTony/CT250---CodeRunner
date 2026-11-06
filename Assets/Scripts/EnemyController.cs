@@ -55,57 +55,62 @@ public class EnemyController : MonoBehaviour
 
     // Xử lý di chuyển theo chu kỳ vật lý
     void FixedUpdate()
+{
+    if (player == null)
+        return;
+
+    // Nếu Player chết thì dừng xử lý
+    if (!ChasingHandle())
+        return;
+
+    float distance = Vector2.Distance(transform.position, player.position);
+
+    if (distance <= detectionRange)
     {
-        if (player == null)
-            return;
+        // Đuổi theo Player
+        float direction = Mathf.Sign(player.position.x - transform.position.x);
 
-        // Nếu Player chết thì dừng xử lý đuổi theo
-        if (!ChasingHandle())
-            return;
-
-        // Tính khoảng cách giữa Enemy và Player
-        float distance = Vector2.Distance(transform.position, player.position);
-
-        if (distance <= detectionRange)
+        if (direction != 0)
         {
-            animator.SetBool("isMoving", true);
+            facingDir = (int)direction;
+            SetFacingDirection();
 
-            // Xác định hướng di chuyển theo trục X
-            float direction = Mathf.Sign(player.position.x - transform.position.x);
-
-            if (direction != 0)
+            // Không đuổi nếu phía trước là vực
+            if (!HasGroundAhead(direction))
             {
-                facingDir = (int)direction;
-
-                // Lật Sprite để Enemy quay về phía Player
-                transform.localScale = new Vector3(
-                    Mathf.Abs(originalScale.x) * -facingDir,
-                    originalScale.y,
-                    originalScale.z
-                );
-
-                // Kiểm tra phía trước có mặt đất hay không
-                if (!HasGroundAhead(direction))
-                {
-                    animator.SetBool("isMoving", false);
-                    rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
-                    return;
-                }
+                animator.SetBool("isMoving", false);
+                rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
+                return;
             }
+        }
 
-            // Di chuyển Enemy theo hướng Player
-            rb.linearVelocity = new Vector2(
-                direction * moveSpeed,
-                rb.linearVelocity.y
-            );
-        }
-        else
-        {
-            // Player ngoài phạm vi phát hiện: Enemy đứng yên
-            animator.SetBool("isMoving", false);
-            rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
-        }
+        animator.SetBool("isMoving", true);
+
+        rb.linearVelocity = new Vector2(
+            direction * moveSpeed,
+            rb.linearVelocity.y
+        );
     }
+    else
+    {
+        // Không thấy Player: đi tuần qua lại
+
+        // Nếu phía trước không có đất thì quay đầu
+        if (!HasGroundAhead(facingDir))
+        {
+            facingDir *= -1;
+            SetFacingDirection();
+        }
+
+        animator.SetBool("isMoving", true);
+
+        // Di chuyển theo hướng tuần tra
+        rb.linearVelocity = new Vector2(
+            facingDir * moveSpeed,
+            rb.linearVelocity.y
+        );
+    }
+}
 
     // Kiểm tra Player còn sống để quyết định Enemy có được đuổi theo không
     private bool ChasingHandle()
@@ -165,4 +170,14 @@ public class EnemyController : MonoBehaviour
         // Có mặt đất thì tiếp tục di chuyển, không có thì dừng lại
         return hit.collider != null;
     }
+    // Lật Sprite theo hướng di chuyển
+        private void SetFacingDirection()
+        {
+            transform.localScale = new Vector3(
+                Mathf.Abs(originalScale.x) * -facingDir,
+                originalScale.y,
+                originalScale.z
+            );
+        }
+        
 }
