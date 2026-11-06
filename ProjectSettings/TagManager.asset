@@ -3,7 +3,10 @@
 --- !u!78 &1
 TagManager:
   serializedVersion: 3
-  tags: []
+  tags:
+  - Trap
+  - Chip
+  - Flag
   layers:
   - Default
   - TransparentFX
@@ -12,7 +15,7 @@ TagManager:
   - Water
   - UI
   - Ground
-  - 
+  - MovingGround
   - 
   - 
   - 
@@ -52,6 +55,12 @@ TagManager:
     locked: 0
   - name: Player
     uniqueID: 138416135
+    locked: 0
+  - name: Item
+    uniqueID: 392430315
+    locked: 0
+  - name: UI
+    uniqueID: 750994835
     locked: 0
   m_RenderingLayers:
   - Default

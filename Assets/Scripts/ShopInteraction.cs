@@ -6,25 +6,76 @@ public class ShopInteraction : MonoBehaviour
 {
     [Header("Shop UI")]
     [SerializeField] private GameObject shopUI;
+    [SerializeField] private ShopManager shopManager;
 
     [Header("Player")]
-    [SerializeField] private MonoBehaviour playerController;
+    [SerializeField] private PlayerController playerController;
     [SerializeField] private Rigidbody2D playerRb;
 
-    private bool playerNearby;
-    private bool shopOpened;
-    private bool controllerWasEnabled;
+    private bool playerNearby = false;
+    private bool shopOpened = false;
+    private bool controllerWasEnabled = false;
+
+    // Chỉ cho phép một cửa hàng mở cùng lúc
+    private static ShopInteraction activeShop;
+
+    private void Awake()
+    {
+        FindReferences();
+    }
 
     private void Start()
     {
+        // Chỉ có một ShopUI dùng chung
         if (shopUI != null)
             shopUI.SetActive(false);
     }
 
+    // =========================
+    // TỰ ĐỘNG TÌM THAM CHIẾU
+    // =========================
+
+    private void FindReferences()
+    {
+        // Tìm Player theo Tag
+        GameObject player = GameObject.FindWithTag("Player");
+
+        if (player != null)
+        {
+            playerController =
+                player.GetComponent<PlayerController>();
+
+            playerRb =
+                player.GetComponent<Rigidbody2D>();
+        }
+        else
+        {
+            Debug.LogWarning("Không tìm thấy Player!");
+        }
+
+        // Tìm ShopManager kể cả khi ShopUI bị ẩn
+        if (shopManager == null)
+        {
+            shopManager =
+                FindFirstObjectByType<ShopManager>(
+                    FindObjectsInactive.Include
+                );
+        }
+
+        // ShopManager nằm trên ShopUI
+        if (shopManager != null)
+        {
+            shopUI = shopManager.gameObject;
+        }
+        else
+        {
+            Debug.LogWarning("Không tìm thấy ShopManager!");
+        }
+    }
+
     private void Update()
     {
-        if (Keyboard.current == null)
-            return;
+        if (Keyboard.current == null) return;
 
         if (shopOpened)
         {
@@ -35,6 +86,7 @@ public class ShopInteraction : MonoBehaviour
         }
 
         if (playerNearby &&
+            activeShop == null &&
             Keyboard.current.eKey.wasPressedThisFrame)
         {
             OpenShop();
@@ -44,53 +96,92 @@ public class ShopInteraction : MonoBehaviour
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (other.CompareTag("Player"))
-        {
             playerNearby = true;
-        }
     }
 
     private void OnTriggerExit2D(Collider2D other)
     {
         if (other.CompareTag("Player"))
-        {
             playerNearby = false;
-        }
     }
+
+    // =========================
+    // MỞ CỬA HÀNG
+    // =========================
 
     public void OpenShop()
     {
-        if (shopOpened || shopUI == null)
+        if (shopOpened || activeShop != null)
             return;
 
+        // Tìm lại nếu chưa có tham chiếu
+        if (shopUI == null ||
+            shopManager == null ||
+            playerController == null)
+        {
+            FindReferences();
+        }
+
+        if (shopUI == null ||
+            shopManager == null ||
+            playerController == null)
+        {
+            Debug.LogError("Thiếu tham chiếu Shop hoặc Player!");
+            return;
+        }
+
+        activeShop = this;
         shopOpened = true;
 
-        shopUI.SetActive(true);
+        shopManager.SetCurrentShop(this);
 
-        if (playerController != null)
-        {
-            controllerWasEnabled = playerController.enabled;
-            playerController.enabled = false;
-        }
+        controllerWasEnabled = playerController.enabled;
+        playerController.enabled = false;
 
         if (playerRb != null)
             playerRb.linearVelocity = Vector2.zero;
 
-        Debug.Log("Shop opened");
+        shopUI.SetActive(true);
+
+        Debug.Log("Shop opened: " + gameObject.name);
     }
+
+    // =========================
+    // ĐÓNG CỬA HÀNG
+    // =========================
 
     public void CloseShop()
     {
-        if (!shopOpened)
-            return;
+        if (!shopOpened) return;
 
         shopOpened = false;
+
+        // Khôi phục điều khiển nhân vật
+        if (playerController != null)
+            playerController.enabled = controllerWasEnabled;
 
         if (shopUI != null)
             shopUI.SetActive(false);
 
-        if (playerController != null)
-            playerController.enabled = controllerWasEnabled;
+        if (activeShop == this)
+            activeShop = null;
 
-        Debug.Log("Shop closed");
+        Debug.Log("Shop closed: " + gameObject.name);
+    }
+
+    private void OnDisable()
+    {
+        // Nếu Shop bị tắt khi đang mở
+        if (activeShop == this)
+        {
+            if (playerController != null)
+                playerController.enabled = controllerWasEnabled;
+
+            if (shopUI != null)
+                shopUI.SetActive(false);
+
+            activeShop = null;
+            shopOpened = false;
+        }
     }
 }

@@ -7,7 +7,6 @@ using TMPro;
 public class ShopManager : MonoBehaviour
 {
     [Header("Currency & Items")]
-    public int playerChips = 500;
     public List<Item> availableShopItems = new List<Item>();
 
     private Dictionary<Item, int> playerInventory = new Dictionary<Item, int>();
@@ -24,7 +23,6 @@ public class ShopManager : MonoBehaviour
     public Image detailIcon;
     public TextMeshProUGUI detailName;
     public TextMeshProUGUI detailDescription;
-    public TextMeshProUGUI chipsText;
 
     [Header("Buttons")]
     public Button buyButton;
@@ -35,14 +33,13 @@ public class ShopManager : MonoBehaviour
     public Sprite useSprite;
 
     [Header("Shop Interaction")]
-    [SerializeField] private ShopInteraction shopInteraction;
+    private ShopInteraction currentShopInteraction;
 
     private Item selectedItem;
     private bool isBuyingMode = true;
 
     private void Start()
     {
-        UpdateChipsUI();
         RefreshShopUI();
         RefreshInventoryUI();
 
@@ -85,6 +82,10 @@ public class ShopManager : MonoBehaviour
         }
     }
 
+    public void SetCurrentShop(ShopInteraction shop)
+    {
+        currentShopInteraction = shop;
+    }
     // =========================
     // HIỂN THỊ TÚI ĐỒ
     // =========================
@@ -128,7 +129,10 @@ public class ShopManager : MonoBehaviour
 
         UpdateDetailPanel();
         UpdateActionButton();
+<<<<<<< HEAD
 
+=======
+>>>>>>> test-mergeshoptocharac
     }
 
     public void SelectInventoryItem(Item item)
@@ -140,7 +144,12 @@ public class ShopManager : MonoBehaviour
 
         UpdateDetailPanel();
         UpdateActionButton();
+<<<<<<< HEAD
     }    
+=======
+
+    }
+>>>>>>> test-mergeshoptocharac
 
     //==============================
     //HÀM ĐỔI NÚT MUA THÀNH SỬ DỤNG
@@ -206,7 +215,8 @@ public class ShopManager : MonoBehaviour
             if (isBuyingMode)
             {
                 buyButton.interactable =
-                    playerChips >= selectedItem.itemPrice;
+                    GameManager.Instance != null &&
+                    GameManager.Instance.GetChips() >= selectedItem.itemPrice;
             }
             else
             {
@@ -216,7 +226,25 @@ public class ShopManager : MonoBehaviour
             }
         }
     }
+    // =========================
+    // ĐỔI NÚT MUA / SỬ DỤNG
+    // =========================
 
+    private void UpdateActionButton()
+    {
+        if (buyButton == null) return;
+
+        Image buttonImage = buyButton.targetGraphic as Image;
+
+        if (buttonImage == null)
+        {
+            Debug.LogWarning("BuyButton chưa có Image!");
+            return;
+        }
+
+        buttonImage.sprite = isBuyingMode ? buySprite : useSprite;
+        buttonImage.preserveAspect = true;
+    }
     // =========================
     // XÓA THÔNG TIN CHI TIẾT
     // =========================
@@ -265,15 +293,23 @@ public class ShopManager : MonoBehaviour
 
     private void BuySelectedItem()
     {
-        if (playerChips < selectedItem.itemPrice)
+        if (selectedItem == null) return;
+
+        if (GameManager.Instance == null)
+        {
+            Debug.LogError("Không tìm thấy GameManager!");
+            return;
+        }
+
+        // Kiểm tra và trừ Chips từ GameManager
+        if (!GameManager.Instance.SpendChips(selectedItem.itemPrice))
         {
             Debug.Log("Không đủ Chips để mua vật phẩm!");
             UpdateDetailPanel();
             return;
         }
 
-        playerChips -= selectedItem.itemPrice;
-
+        // Thêm vật phẩm vào Inventory
         if (playerInventory.ContainsKey(selectedItem))
         {
             playerInventory[selectedItem]++;
@@ -283,13 +319,13 @@ public class ShopManager : MonoBehaviour
             playerInventory.Add(selectedItem, 1);
         }
 
-        UpdateChipsUI();
         RefreshInventoryUI();
         UpdateDetailPanel();
 
         Debug.Log("Đã mua: " + selectedItem.itemName);
     }
 
+    
     // =========================
     // SỬ DỤNG VẬT PHẨM
     // =========================
@@ -309,6 +345,7 @@ public class ShopManager : MonoBehaviour
 
         // Chưa xử lý hiệu ứng vật phẩm.
         // Chưa trừ số lượng trong Inventory.
+<<<<<<< HEAD
     }
 
     // =========================
@@ -321,7 +358,10 @@ public class ShopManager : MonoBehaviour
         {
             chipsText.text = "CHIPS: " + playerChips + " C";
         }
+=======
+>>>>>>> test-mergeshoptocharac
     }
+    
 
     // =========================
     // ĐÓNG CỬA HÀNG
@@ -329,13 +369,14 @@ public class ShopManager : MonoBehaviour
 
     public void CloseShop()
     {
-        if (shopInteraction != null)
+        if (currentShopInteraction != null)
         {
-            shopInteraction.CloseShop();
+            currentShopInteraction.CloseShop();
+            currentShopInteraction = null;
         }
         else
         {
-            Debug.LogWarning("ShopManager: Chưa gán Shop Interaction!");
+            Debug.LogWarning("Không có cửa hàng nào đang mở!");
         }
     }
 }
