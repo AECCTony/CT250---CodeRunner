@@ -6,6 +6,10 @@ public class PlayerHealth : MonoBehaviour
     [Header("Health")]
     public int health;
     public int maxHealth = 3;
+    private Animator animator;
+    private bool isDead = false;
+    public bool IsDead => isDead;
+    [SerializeField] private Rigidbody2D rb;
 
     [Header("Bất tử sau khi bị thương")]
     [SerializeField] private float invulnerableTime = 2f;   // 2 giây
@@ -15,10 +19,11 @@ public class PlayerHealth : MonoBehaviour
     private SpriteRenderer spriteRend;
 
     void Awake()
-    {
+    {   
         spriteRend = GetComponent<SpriteRenderer>();
         if (spriteRend == null)
             spriteRend = GetComponentInChildren<SpriteRenderer>();
+        animator = GetComponent<Animator>();
     }
 
     void Start()
@@ -52,7 +57,10 @@ public class PlayerHealth : MonoBehaviour
         if (health <= 0)
         {
             health = 0;
-            // gameover logic ở đây
+            if (!isDead)
+            {
+                HandleDie();
+            }
         }
         else
         {
@@ -70,4 +78,31 @@ public class PlayerHealth : MonoBehaviour
         }
         if (spriteRend != null) spriteRend.enabled = true;
     }
+      private void OnEnable()
+        {
+         QuizManager.OnWrongAnswer += TakeDamage;
+              }
+
+        private void OnDisable()
+        {
+            QuizManager.OnWrongAnswer -= TakeDamage;
+        }
+
+   private void HandleDie()
+{
+    isDead = true;
+
+    //di chuyển ngang
+    rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
+    // Khóa X
+    rb.constraints = RigidbodyConstraints2D.FreezePositionX
+                   | RigidbodyConstraints2D.FreezeRotation;
+
+    rb.bodyType = RigidbodyType2D.Dynamic;
+    
+    PlayerController playerMovement = GetComponent<PlayerController>();
+    playerMovement.enabled = false;
+    // Animation Die
+    animator.SetTrigger("Die");
+}
 }
