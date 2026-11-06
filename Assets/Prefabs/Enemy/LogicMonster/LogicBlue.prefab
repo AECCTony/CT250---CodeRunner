@@ -176,6 +176,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   moveSpeed: 2
   detectionRange: 5
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 64
+  groundCheckDistance: 0.4
+  edgeOffset: 0.05
 --- !u!114 &22124170044704170
 MonoBehaviour:
   m_ObjectHideFlags: 0
