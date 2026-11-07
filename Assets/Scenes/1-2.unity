@@ -9180,7 +9180,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 22124170044704170, guid: 45140aa91bce2bf4babd7ae790231ab0, type: 3}
       propertyPath: question
-      value: "Cho \u0111o\u1EA1n ch\u01B0\u01A1ng tr\xECnh ki\u1EC3m tra m\u1ED9t s\u1ED1 nguy\xEAn l\xE0 s\u1ED1 ch\u1EB5n hay s\u1ED1 l\u1EBB:\n#include <stdio.h>\nint main() {\n    int n = 8;\n    if (________) {\n        printf(\"So chan\");\n    } else {\n        printf(\"So le\");\n    }\n    return 0;\n} \t\n\u0110i\u1EC1n \u0111i\u1EC1u ki\u1EC7n th\xEDch h\u1EE3p v\xE0o ch\u1ED7 tr\u1ED1ng.\n\t"
+      value: "Cho \u0111o\u1EA1n ch\u01B0\u01A1ng tr\xECnh ki\u1EC3m tra m\u1ED9t s\u1ED1 nguy\xEAn l\xE0 s\u1ED1 ch\u1EB5n hay s\u1ED1 l\u1EBB:\n#include <stdio.h>\nint main() {\n    int n = 8;\n    if (________) {\n        printf(\"So chan\");\n    } else {\n        printf(\"So le\");\n    }\n    return 0;} \t\n\u0110i\u1EC1n \u0111i\u1EC1u ki\u1EC7n th\xEDch h\u1EE3p v\xE0o ch\u1ED7 tr\u1ED1ng.\n\t"
       objectReference: {fileID: 0}
     - target: {fileID: 22124170044704170, guid: 45140aa91bce2bf4babd7ae790231ab0, type: 3}
       propertyPath: 'answers.Array.data[0]'
@@ -56049,7 +56049,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 22124170044704170, guid: a621f2bc98e795f4d847e495276b2a3c, type: 3}
       propertyPath: question
-      value: "#include <stdio.h>\nint main() {\n    int x = 7;\n    int y = 3;\n    if (x > y)\n        x = x + 2;\n    else\n        x = x - 2;\n    printf(\"%d\", x);\n    return 0;\n}\nK\u1EBFt qu\u1EA3 khi ch\u1EA1y ch\u01B0\u01A1ng tr\xECnh l\xE0 g\xEC?"
+      value: "#include <stdio.h>\nint main() {\n    int x = 7;\n    int y = 3;\n    if (x > y)\n        x = x + 2;\n    else\n        x = x - 2;\n    printf(\"%d\", x);\n    return 0;\n}K\u1EBFt qu\u1EA3 khi ch\u1EA1y ch\u01B0\u01A1ng tr\xECnh l\xE0 g\xEC?"
       objectReference: {fileID: 0}
     - target: {fileID: 22124170044704170, guid: a621f2bc98e795f4d847e495276b2a3c, type: 3}
       propertyPath: correctAnswerIndex
@@ -59697,7 +59697,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 22124170044704170, guid: 64290cfe92f97fe4db3ff42ec709adf8, type: 3}
       propertyPath: question
-      value: "#include <stdio.h>\nint main() {\n    int a[5] = {2, 4, 6, 8, 10};\n    int sum = 0;\n    for (int i = 0; i < 5; i++) {\n        if (a[i] > 5) {\n            sum += a[i];\n        }\n    }\n    printf(\"%d\", sum);\n    return 0;\n} K\u1EBFt qu\u1EA3 \u0111\u01B0\u1EE3c in ra m\xE0n h\xECnh l\xE0 bao nhi\xEAu?\n- "
+      value: "#include <stdio.h>\nint main() {\n    int a[5] = {2, 4, 6, 8, 10};\n    int sum = 0;\n    for (int i = 0; i < 5; i++) {\n        if (a[i] > 5) {\n            sum += a[i];\n        }  }\n    printf(\"%d\", sum);\n    return 0;\n} K\u1EBFt qu\u1EA3 \u0111\u01B0\u1EE3c in ra m\xE0n h\xECnh l\xE0 bao nhi\xEAu?\n "
       objectReference: {fileID: 0}
     - target: {fileID: 22124170044704170, guid: 64290cfe92f97fe4db3ff42ec709adf8, type: 3}
       propertyPath: answers.Array.size
