@@ -1,34 +1,36 @@
 using System.Collections;
 using UnityEngine;
-
+using UnityEngine.SceneManagement;
 public class PlayerHealth : MonoBehaviour
 {
     [Header("Health")]
     public int health;
     public int maxHealth = 3;
-    private Animator animator;
-    private bool isDead = false;
     public bool IsDead => isDead;
-    [SerializeField] private Rigidbody2D rb;
 
-    [Header("Bất tử sau khi bị thương")]
-    [SerializeField] private float invulnerableTime = 2f;   // 2 giây
-    [SerializeField] private float flashInterval = 0.1f;    // tốc độ nhấp nháy
+    [Header("Iframes")]
+    [SerializeField] private float invulnerableTime = 2f;
+    [SerializeField] private float flashInterval = 0.1f;
+    [Header("Die")]
+    [SerializeField] private float restartDelay = 1.5f; // chỉnh bằng độ dài clip Die
 
-    private float invulnerableUntil;
+    private Rigidbody2D rb;
+    private Animator animator;
     private SpriteRenderer spriteRend;
+    private bool isDead;
+    private float invulnerableUntil;
 
     void Awake()
-    {   
+    {
+        rb = GetComponent<Rigidbody2D>();
+        animator = GetComponent<Animator>();
         spriteRend = GetComponent<SpriteRenderer>();
         if (spriteRend == null)
             spriteRend = GetComponentInChildren<SpriteRenderer>();
-        animator = GetComponent<Animator>();
     }
 
     void Start()
     {
-        // Lấy máu từ GameManager khi load màn mới nếu GameManager tồn tại
         if (GameManager.Instance != null)
         {
             maxHealth = GameManager.Instance.maxPlayerHealth;
@@ -40,35 +42,35 @@ public class PlayerHealth : MonoBehaviour
         }
     }
 
+    private void OnEnable() { QuizManager.OnWrongAnswer += TakeDamage; }
+    private void OnDisable() { QuizManager.OnWrongAnswer -= TakeDamage; }
+
+    // Dùng cho bẫy, quiz... (tôn trọng thời gian bất tử)
     public void TakeDamage(int damage)
     {
-        // Còn trong thời gian bất tử thì bỏ qua
-        if (Time.time < invulnerableUntil) return;
+        TakeDamage(damage, false);
+    }
+
+    // Dùng cho hố: ignoreInvulnerable = true thì luôn trừ máu
+    public void TakeDamage(int damage, bool ignoreInvulnerable)
+    {
+        if (isDead) return;
+        if (!ignoreInvulnerable && Time.time < invulnerableUntil) return;
 
         health -= damage;
         invulnerableUntil = Time.time + invulnerableTime;
 
-        // Cập nhật lại máu vào GameManager để lưu giữ qua màn
-        if (GameManager.Instance != null)
-        {
-            GameManager.Instance.currentPlayerHealth = health;
-        }
+        if (health < 0) health = 0;
 
-        if (health <= 0)
-        {
-            health = 0;
-            if (!isDead)
-            {
-                HandleDie();
-            }
-        }
+        if (GameManager.Instance != null)
+            GameManager.Instance.currentPlayerHealth = health;
+
+        if (health == 0)
+            HandleDie();
         else
-        {
             StartCoroutine(Flash());
-        }
     }
 
-    // Chỉ để hiển thị hiệu ứng, không ảnh hưởng logic bất tử
     private IEnumerator Flash()
     {
         while (Time.time < invulnerableUntil)
@@ -78,31 +80,36 @@ public class PlayerHealth : MonoBehaviour
         }
         if (spriteRend != null) spriteRend.enabled = true;
     }
-      private void OnEnable()
-        {
-         QuizManager.OnWrongAnswer += TakeDamage;
-              }
 
-        private void OnDisable()
-        {
-            QuizManager.OnWrongAnswer -= TakeDamage;
-        }
+    private void HandleDie()
+    {
+        isDead = true;
 
-   private void HandleDie()
-{
-    isDead = true;
+        StopAllCoroutines();
+        if (spriteRend != null) spriteRend.enabled = true;
 
-    //di chuyển ngang
-    rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
-    // Khóa X
-    rb.constraints = RigidbodyConstraints2D.FreezePositionX
-                   | RigidbodyConstraints2D.FreezeRotation;
+        rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
+        rb.gravityScale = 1f;
+        rb.constraints = RigidbodyConstraints2D.FreezePositionX
+                       | RigidbodyConstraints2D.FreezeRotation;
 
-    rb.bodyType = RigidbodyType2D.Dynamic;
-    
-    PlayerController playerMovement = GetComponent<PlayerController>();
-    playerMovement.enabled = false;
-    // Animation Die
-    animator.SetTrigger("Die");
-}
+        PlayerController movement = GetComponent<PlayerController>();
+        if (movement != null) movement.enabled = false;
+
+        animator.SetTrigger("Die");
+
+        StartCoroutine(RestartAfterDie());
+    }
+
+    private IEnumerator RestartAfterDie()
+    {
+        // Chờ animation Die chạy xong
+        yield return new WaitForSeconds(restartDelay);
+
+        // Reset máu để vào lại màn không bị 0 máu
+        if (GameManager.Instance != null)
+            GameManager.Instance.currentPlayerHealth = GameManager.Instance.maxPlayerHealth;
+
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
 }
