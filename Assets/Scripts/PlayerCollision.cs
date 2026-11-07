@@ -2,19 +2,22 @@ using UnityEngine;
 
 public class PlayerCollision : MonoBehaviour
 {
-    private GameManager gameManager;
     private PlayerHealth playerHealth;
+
     private void Awake()
     {
-        gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
-        playerHealth = GameObject.Find("Player").GetComponent<PlayerHealth>();
+        playerHealth = GetComponent<PlayerHealth>();
     }
+
     private void OnTriggerEnter2D(Collider2D collision)
     {
+        if (playerHealth.IsDead) return; // đã chết thì không nhặt chip
+
         if (collision.CompareTag("Chip"))
         {
             Destroy(collision.gameObject);
-            gameManager.PickChip(100);
+            if (GameManager.Instance != null)
+                GameManager.Instance.PickChip(100);
         }
     }
 
@@ -25,5 +28,4 @@ public class PlayerCollision : MonoBehaviour
             playerHealth.TakeDamage(1);
         }
     }
-
 }

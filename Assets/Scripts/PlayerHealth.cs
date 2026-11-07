@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+
 public class PlayerHealth : MonoBehaviour
 {
     [Header("Health")]
@@ -8,10 +9,11 @@ public class PlayerHealth : MonoBehaviour
     public int maxHealth = 3;
     public bool IsDead => isDead;
 
-    [Header("Iframes")]
+    [Header("Bất tử sau khi bị thương")]
     [SerializeField] private float invulnerableTime = 2f;
     [SerializeField] private float flashInterval = 0.1f;
-    [Header("Die")]
+
+    [Header("Chết")]
     [SerializeField] private float restartDelay = 1.5f; // chỉnh bằng độ dài clip Die
 
     private Rigidbody2D rb;
@@ -31,6 +33,7 @@ public class PlayerHealth : MonoBehaviour
 
     void Start()
     {
+        // Lấy máu từ GameManager khi load màn mới
         if (GameManager.Instance != null)
         {
             maxHealth = GameManager.Instance.maxPlayerHealth;
@@ -71,6 +74,7 @@ public class PlayerHealth : MonoBehaviour
             StartCoroutine(Flash());
     }
 
+    // Chỉ để hiển thị hiệu ứng nhấp nháy
     private IEnumerator Flash()
     {
         while (Time.time < invulnerableUntil)
@@ -88,15 +92,16 @@ public class PlayerHealth : MonoBehaviour
         StopAllCoroutines();
         if (spriteRend != null) spriteRend.enabled = true;
 
+        // Dừng di chuyển ngang, khóa trục X nhưng vẫn rơi xuống đất
         rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
-        rb.gravityScale = 1f;
+        rb.gravityScale = 1f; // đổi lại nếu gravity gốc của bạn khác 1
         rb.constraints = RigidbodyConstraints2D.FreezePositionX
                        | RigidbodyConstraints2D.FreezeRotation;
 
         PlayerController movement = GetComponent<PlayerController>();
         if (movement != null) movement.enabled = false;
 
-        animator.SetTrigger("Die");
+        if (animator != null) animator.SetTrigger("Die");
 
         StartCoroutine(RestartAfterDie());
     }
@@ -106,10 +111,9 @@ public class PlayerHealth : MonoBehaviour
         // Chờ animation Die chạy xong
         yield return new WaitForSeconds(restartDelay);
 
-        // Reset máu để vào lại màn không bị 0 máu
         if (GameManager.Instance != null)
-            GameManager.Instance.currentPlayerHealth = GameManager.Instance.maxPlayerHealth;
-
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+            GameManager.Instance.RestartLevel();
+        else
+            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 }
