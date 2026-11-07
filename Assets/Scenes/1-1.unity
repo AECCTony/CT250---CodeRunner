@@ -7185,6 +7185,38 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 249727803}
     m_Modifications:
+    - target: {fileID: 22124170044704170, guid: a621f2bc98e795f4d847e495276b2a3c, type: 3}
+      propertyPath: question
+      value: "#include <stdio.h>\nint tinhTong(int a, int b) {\n    return a + b;\n}\nint main() {\n    int kq = tinhTong(5, 7);\n    printf(\"%d\", kq)\n    return 0;\n}\nH\xE0m tinhTong() c\xF3 ch\u1EE9c n\u0103ng g\xEC?"
+      objectReference: {fileID: 0}
+    - target: {fileID: 22124170044704170, guid: a621f2bc98e795f4d847e495276b2a3c, type: 3}
+      propertyPath: answers.Array.size
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 22124170044704170, guid: a621f2bc98e795f4d847e495276b2a3c, type: 3}
+      propertyPath: correctAnswerIndex
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 22124170044704170, guid: a621f2bc98e795f4d847e495276b2a3c, type: 3}
+      propertyPath: 'answers.Array.data[0]'
+      value: "T\xEDnh hi\u1EC7u c\u1EE7a hai s\u1ED1 nguy\xEAn."
+      objectReference: {fileID: 0}
+    - target: {fileID: 22124170044704170, guid: a621f2bc98e795f4d847e495276b2a3c, type: 3}
+      propertyPath: 'answers.Array.data[1]'
+      value: "T\xEDnh t\xEDch c\u1EE7a hai s\u1ED1 nguy\xEAn."
+      objectReference: {fileID: 0}
+    - target: {fileID: 22124170044704170, guid: a621f2bc98e795f4d847e495276b2a3c, type: 3}
+      propertyPath: 'answers.Array.data[2]'
+      value: "T\xEDnh t\u1ED5ng c\u1EE7a hai s\u1ED1 nguy\xEAn."
+      objectReference: {fileID: 0}
+    - target: {fileID: 22124170044704170, guid: a621f2bc98e795f4d847e495276b2a3c, type: 3}
+      propertyPath: 'answers.Array.data[3]'
+      value: "T\xEDnh th\u01B0\u01A1ng c\u1EE7a hai s\u1ED1 nguy\xEAn."
+      objectReference: {fileID: 0}
+    - target: {fileID: 22124170044704170, guid: a621f2bc98e795f4d847e495276b2a3c, type: 3}
+      propertyPath: 'answers.Array.data[4]'
+      value: "T\xEDnh th\u01B0\u01A1ng c\u1EE7a hai s\u1ED1 nguy\xEAn."
+      objectReference: {fileID: 0}
     - target: {fileID: 2998514595604066324, guid: a621f2bc98e795f4d847e495276b2a3c, type: 3}
       propertyPath: m_Name
       value: BugYellow
@@ -7743,9 +7775,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
   health: 3
   maxHealth: 3
-  rb: {fileID: 1370661522}
   invulnerableTime: 2
   flashInterval: 0.1
+  restartDelay: 1.5
 --- !u!114 &1370661529
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -23487,6 +23519,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 249727803}
     m_Modifications:
+    - target: {fileID: 22124170044704170, guid: 45140aa91bce2bf4babd7ae790231ab0, type: 3}
+      propertyPath: question
+      value: "#include <stdio.h>\nint main() {\n    int a = 10, b = 3;\n    int c = a / b;\n    printf(\"%d\", c);\n    return 0;\n}\nK\u1EBFt qu\u1EA3 khi ch\u1EA1y ch\u01B0\u01A1ng tr\xECnh l\xE0 g\xEC?"
+      objectReference: {fileID: 0}
+    - target: {fileID: 22124170044704170, guid: 45140aa91bce2bf4babd7ae790231ab0, type: 3}
+      propertyPath: 'answers.Array.data[0]'
+      value: 3.33
+      objectReference: {fileID: 0}
+    - target: {fileID: 22124170044704170, guid: 45140aa91bce2bf4babd7ae790231ab0, type: 3}
+      propertyPath: 'answers.Array.data[2]'
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 22124170044704170, guid: 45140aa91bce2bf4babd7ae790231ab0, type: 3}
+      propertyPath: 'answers.Array.data[3]'
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2998514595604066324, guid: 45140aa91bce2bf4babd7ae790231ab0, type: 3}
       propertyPath: m_Name
       value: BugBlue
@@ -27100,9 +27148,7 @@ PrefabInstance:
       value: Stuff
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects:
-    - {fileID: 1211835576306248376, guid: f8e91981dbfe6a840a4428774669fb2a, type: 3}
-    - {fileID: 3583672933333310389, guid: f8e91981dbfe6a840a4428774669fb2a, type: 3}
+    m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f8e91981dbfe6a840a4428774669fb2a, type: 3}

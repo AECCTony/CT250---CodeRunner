@@ -189,6 +189,30 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 291328683}
     m_Modifications:
+    - target: {fileID: 22124170044704170, guid: 45140aa91bce2bf4babd7ae790231ab0, type: 3}
+      propertyPath: question
+      value: "#include <stdio.h>\nint main() {\n    int x = 12;\n    if (x % 2 == 0)\n        printf(\"Chan\");\n    else\n        printf(\"Le\");\n    return 0;\n}\nK\u1EBFt qu\u1EA3 ch\u01B0\u01A1ng tr\xECnh l\xE0 g\xEC?\n\t"
+      objectReference: {fileID: 0}
+    - target: {fileID: 22124170044704170, guid: 45140aa91bce2bf4babd7ae790231ab0, type: 3}
+      propertyPath: correctAnswerIndex
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 22124170044704170, guid: 45140aa91bce2bf4babd7ae790231ab0, type: 3}
+      propertyPath: 'answers.Array.data[0]'
+      value: Chan
+      objectReference: {fileID: 0}
+    - target: {fileID: 22124170044704170, guid: 45140aa91bce2bf4babd7ae790231ab0, type: 3}
+      propertyPath: 'answers.Array.data[1]'
+      value: Le
+      objectReference: {fileID: 0}
+    - target: {fileID: 22124170044704170, guid: 45140aa91bce2bf4babd7ae790231ab0, type: 3}
+      propertyPath: 'answers.Array.data[2]'
+      value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: 22124170044704170, guid: 45140aa91bce2bf4babd7ae790231ab0, type: 3}
+      propertyPath: 'answers.Array.data[3]'
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2998514595604066324, guid: 45140aa91bce2bf4babd7ae790231ab0, type: 3}
       propertyPath: m_Name
       value: BugBlue (1)
@@ -8661,6 +8685,30 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 291328683}
     m_Modifications:
+    - target: {fileID: 22124170044704170, guid: a621f2bc98e795f4d847e495276b2a3c, type: 3}
+      propertyPath: question
+      value: "int n = 2;\n\nswitch (n) {\n    case 1: printf(\"Mot\"); break;\n    case 2: printf(\"Hai\"); break;\n    case 3: printf(\"Ba\"); break;\n    default: printf(\"Khac\");\n}\nC\u1EA5u tr\xFAc switch-case d\xF9ng \u0111\u1EC3 l\xE0m g\xEC? "
+      objectReference: {fileID: 0}
+    - target: {fileID: 22124170044704170, guid: a621f2bc98e795f4d847e495276b2a3c, type: 3}
+      propertyPath: correctAnswerIndex
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 22124170044704170, guid: a621f2bc98e795f4d847e495276b2a3c, type: 3}
+      propertyPath: 'answers.Array.data[0]'
+      value: "L\u1EB7p l\u1EA1i m\u1ED9t \u0111o\u1EA1n ch\u01B0\u01A1ng tr\xECnh."
+      objectReference: {fileID: 0}
+    - target: {fileID: 22124170044704170, guid: a621f2bc98e795f4d847e495276b2a3c, type: 3}
+      propertyPath: 'answers.Array.data[1]'
+      value: "Khai b\xE1o m\u1ED9t bi\u1EBFn nguy\xEAn."
+      objectReference: {fileID: 0}
+    - target: {fileID: 22124170044704170, guid: a621f2bc98e795f4d847e495276b2a3c, type: 3}
+      propertyPath: 'answers.Array.data[2]'
+      value: "L\u1EF1a ch\u1ECDn nh\xE1nh theo gi\xE1 tr\u1ECB bi\u1EC3u th\u1EE9c."
+      objectReference: {fileID: 0}
+    - target: {fileID: 22124170044704170, guid: a621f2bc98e795f4d847e495276b2a3c, type: 3}
+      propertyPath: 'answers.Array.data[3]'
+      value: "T\xEDnh t\u1ED5ng c\xE1c s\u1ED1 nguy\xEAn."
+      objectReference: {fileID: 0}
     - target: {fileID: 2998514595604066324, guid: a621f2bc98e795f4d847e495276b2a3c, type: 3}
       propertyPath: m_Name
       value: BugYellow
@@ -9130,6 +9178,26 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 291328683}
     m_Modifications:
+    - target: {fileID: 22124170044704170, guid: 45140aa91bce2bf4babd7ae790231ab0, type: 3}
+      propertyPath: question
+      value: "Cho \u0111o\u1EA1n ch\u01B0\u01A1ng tr\xECnh ki\u1EC3m tra m\u1ED9t s\u1ED1 nguy\xEAn l\xE0 s\u1ED1 ch\u1EB5n hay s\u1ED1 l\u1EBB:\n#include <stdio.h>\nint main() {\n    int n = 8;\n    if (________) {\n        printf(\"So chan\");\n    } else {\n        printf(\"So le\");\n    }\n    return 0;\n} \t\n\u0110i\u1EC1n \u0111i\u1EC1u ki\u1EC7n th\xEDch h\u1EE3p v\xE0o ch\u1ED7 tr\u1ED1ng.\n\t"
+      objectReference: {fileID: 0}
+    - target: {fileID: 22124170044704170, guid: 45140aa91bce2bf4babd7ae790231ab0, type: 3}
+      propertyPath: 'answers.Array.data[0]'
+      value: n / 2 == 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 22124170044704170, guid: 45140aa91bce2bf4babd7ae790231ab0, type: 3}
+      propertyPath: 'answers.Array.data[1]'
+      value: n % 2 == 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 22124170044704170, guid: 45140aa91bce2bf4babd7ae790231ab0, type: 3}
+      propertyPath: 'answers.Array.data[2]'
+      value: n % 2 == 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 22124170044704170, guid: 45140aa91bce2bf4babd7ae790231ab0, type: 3}
+      propertyPath: 'answers.Array.data[3]'
+      value: n * 2 == 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2998514595604066324, guid: 45140aa91bce2bf4babd7ae790231ab0, type: 3}
       propertyPath: m_Name
       value: BugBlue
@@ -11856,6 +11924,30 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 291328683}
     m_Modifications:
+    - target: {fileID: 22124170044704170, guid: 64290cfe92f97fe4db3ff42ec709adf8, type: 3}
+      propertyPath: question
+      value: "#include <stdio.h>\nint main() {\n    int a[4] = {2, 4, 6, 8};\n    int sum = 0;\n    for (int i = 0; i < 4; i++) {\n        sum += a[i];\n    }\n    printf(\"%d\", sum);\n    return 0;\n} \nGi\xE1 tr\u1ECB c\u1EE7a bi\u1EBFn sum sau khi ch\u1EA1y ch\u01B0\u01A1ng tr\xECnh l\xE0 bao nhi\xEAu?\n\n"
+      objectReference: {fileID: 0}
+    - target: {fileID: 22124170044704170, guid: 64290cfe92f97fe4db3ff42ec709adf8, type: 3}
+      propertyPath: correctAnswerIndex
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 22124170044704170, guid: 64290cfe92f97fe4db3ff42ec709adf8, type: 3}
+      propertyPath: 'answers.Array.data[0]'
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 22124170044704170, guid: 64290cfe92f97fe4db3ff42ec709adf8, type: 3}
+      propertyPath: 'answers.Array.data[1]'
+      value: 16
+      objectReference: {fileID: 0}
+    - target: {fileID: 22124170044704170, guid: 64290cfe92f97fe4db3ff42ec709adf8, type: 3}
+      propertyPath: 'answers.Array.data[2]'
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 22124170044704170, guid: 64290cfe92f97fe4db3ff42ec709adf8, type: 3}
+      propertyPath: 'answers.Array.data[3]'
+      value: 24
+      objectReference: {fileID: 0}
     - target: {fileID: 2998514595604066324, guid: 64290cfe92f97fe4db3ff42ec709adf8, type: 3}
       propertyPath: m_Name
       value: Bug (1)
@@ -12308,6 +12400,26 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 291328683}
     m_Modifications:
+    - target: {fileID: 22124170044704170, guid: 64290cfe92f97fe4db3ff42ec709adf8, type: 3}
+      propertyPath: question
+      value: "int a = 8, b = 5;\r\nif (a > b) {\r\n    if (a > 10)\r\n        printf(\"A\");\r\n    else\r\n        printf(\"B\");\r\n} else {\r\n    printf(\"C\");\r\n}\nK\u1EBFt qu\u1EA3 \u0111\u01B0\u1EE3c in ra l\xE0 g\xEC?"
+      objectReference: {fileID: 0}
+    - target: {fileID: 22124170044704170, guid: 64290cfe92f97fe4db3ff42ec709adf8, type: 3}
+      propertyPath: 'answers.Array.data[0]'
+      value: A
+      objectReference: {fileID: 0}
+    - target: {fileID: 22124170044704170, guid: 64290cfe92f97fe4db3ff42ec709adf8, type: 3}
+      propertyPath: 'answers.Array.data[1]'
+      value: B
+      objectReference: {fileID: 0}
+    - target: {fileID: 22124170044704170, guid: 64290cfe92f97fe4db3ff42ec709adf8, type: 3}
+      propertyPath: 'answers.Array.data[2]'
+      value: C
+      objectReference: {fileID: 0}
+    - target: {fileID: 22124170044704170, guid: 64290cfe92f97fe4db3ff42ec709adf8, type: 3}
+      propertyPath: 'answers.Array.data[3]'
+      value: "Kh\xF4ng in g\xEC"
+      objectReference: {fileID: 0}
     - target: {fileID: 2998514595604066324, guid: 64290cfe92f97fe4db3ff42ec709adf8, type: 3}
       propertyPath: m_Name
       value: Bug
@@ -12620,9 +12732,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
   health: 3
   maxHealth: 3
-  rb: {fileID: 0}
   invulnerableTime: 2
   flashInterval: 0.1
+  restartDelay: 1.5
 --- !u!114 &1370661529
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -55935,6 +56047,30 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 291328683}
     m_Modifications:
+    - target: {fileID: 22124170044704170, guid: a621f2bc98e795f4d847e495276b2a3c, type: 3}
+      propertyPath: question
+      value: "#include <stdio.h>\nint main() {\n    int x = 7;\n    int y = 3;\n    if (x > y)\n        x = x + 2;\n    else\n        x = x - 2;\n    printf(\"%d\", x);\n    return 0;\n}\nK\u1EBFt qu\u1EA3 khi ch\u1EA1y ch\u01B0\u01A1ng tr\xECnh l\xE0 g\xEC?"
+      objectReference: {fileID: 0}
+    - target: {fileID: 22124170044704170, guid: a621f2bc98e795f4d847e495276b2a3c, type: 3}
+      propertyPath: correctAnswerIndex
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 22124170044704170, guid: a621f2bc98e795f4d847e495276b2a3c, type: 3}
+      propertyPath: 'answers.Array.data[0]'
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 22124170044704170, guid: a621f2bc98e795f4d847e495276b2a3c, type: 3}
+      propertyPath: 'answers.Array.data[1]'
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 22124170044704170, guid: a621f2bc98e795f4d847e495276b2a3c, type: 3}
+      propertyPath: 'answers.Array.data[2]'
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 22124170044704170, guid: a621f2bc98e795f4d847e495276b2a3c, type: 3}
+      propertyPath: 'answers.Array.data[3]'
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 2998514595604066324, guid: a621f2bc98e795f4d847e495276b2a3c, type: 3}
       propertyPath: m_Name
       value: BugYellow
@@ -59074,6 +59210,26 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 291328683}
     m_Modifications:
+    - target: {fileID: 22124170044704170, guid: a621f2bc98e795f4d847e495276b2a3c, type: 3}
+      propertyPath: question
+      value: "int diem = 75;\n\nif (diem >= 90)\n    printf(\"Gioi\");\nelse if (diem >= 70)\n    printf(\"Kha\");\nelse\n    printf(\"Trung binh\");\nM\xE0n h\xECnh hi\u1EC3n th\u1ECB g\xEC?\n"
+      objectReference: {fileID: 0}
+    - target: {fileID: 22124170044704170, guid: a621f2bc98e795f4d847e495276b2a3c, type: 3}
+      propertyPath: 'answers.Array.data[0]'
+      value: Gioi
+      objectReference: {fileID: 0}
+    - target: {fileID: 22124170044704170, guid: a621f2bc98e795f4d847e495276b2a3c, type: 3}
+      propertyPath: 'answers.Array.data[1]'
+      value: Kha
+      objectReference: {fileID: 0}
+    - target: {fileID: 22124170044704170, guid: a621f2bc98e795f4d847e495276b2a3c, type: 3}
+      propertyPath: 'answers.Array.data[2]'
+      value: Trung binh
+      objectReference: {fileID: 0}
+    - target: {fileID: 22124170044704170, guid: a621f2bc98e795f4d847e495276b2a3c, type: 3}
+      propertyPath: 'answers.Array.data[3]'
+      value: Khong dat
+      objectReference: {fileID: 0}
     - target: {fileID: 2998514595604066324, guid: a621f2bc98e795f4d847e495276b2a3c, type: 3}
       propertyPath: m_Name
       value: BugYellow (1)
@@ -59539,6 +59695,38 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 291328683}
     m_Modifications:
+    - target: {fileID: 22124170044704170, guid: 64290cfe92f97fe4db3ff42ec709adf8, type: 3}
+      propertyPath: question
+      value: "#include <stdio.h>\nint main() {\n    int a[5] = {2, 4, 6, 8, 10};\n    int sum = 0;\n    for (int i = 0; i < 5; i++) {\n        if (a[i] > 5) {\n            sum += a[i];\n        }\n    }\n    printf(\"%d\", sum);\n    return 0;\n} K\u1EBFt qu\u1EA3 \u0111\u01B0\u1EE3c in ra m\xE0n h\xECnh l\xE0 bao nhi\xEAu?\n- "
+      objectReference: {fileID: 0}
+    - target: {fileID: 22124170044704170, guid: 64290cfe92f97fe4db3ff42ec709adf8, type: 3}
+      propertyPath: answers.Array.size
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 22124170044704170, guid: 64290cfe92f97fe4db3ff42ec709adf8, type: 3}
+      propertyPath: correctAnswerIndex
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 22124170044704170, guid: 64290cfe92f97fe4db3ff42ec709adf8, type: 3}
+      propertyPath: 'answers.Array.data[0]'
+      value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: 22124170044704170, guid: 64290cfe92f97fe4db3ff42ec709adf8, type: 3}
+      propertyPath: 'answers.Array.data[1]'
+      value: 18
+      objectReference: {fileID: 0}
+    - target: {fileID: 22124170044704170, guid: 64290cfe92f97fe4db3ff42ec709adf8, type: 3}
+      propertyPath: 'answers.Array.data[2]'
+      value: 24
+      objectReference: {fileID: 0}
+    - target: {fileID: 22124170044704170, guid: 64290cfe92f97fe4db3ff42ec709adf8, type: 3}
+      propertyPath: 'answers.Array.data[3]'
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 22124170044704170, guid: 64290cfe92f97fe4db3ff42ec709adf8, type: 3}
+      propertyPath: 'answers.Array.data[4]'
+      value: 30
+      objectReference: {fileID: 0}
     - target: {fileID: 2998514595604066324, guid: 64290cfe92f97fe4db3ff42ec709adf8, type: 3}
       propertyPath: m_Name
       value: Bug
