@@ -13,31 +13,26 @@ public class PlayerCheckpoint : MonoBehaviour
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
-        // Initialize with the starting position
         lastSafePosition = transform.position;
     }
 
     void Update()
     {
-        // Check if the player is currently standing on the ground
         bool isGrounded = Physics2D.OverlapCircle(groundCheck.position, checkRadius, groundLayer);
 
-        // If grounded and moving slowly/normally (using linearVelocity for Unity 6 compatibility)
         if (isGrounded && Mathf.Abs(rb.linearVelocity.y) < 0.1f)
         {
             lastSafePosition = transform.position;
         }
     }
 
-    // Call this from your pit script to teleport the player back
+    // Gọi từ PitZone để đưa người chơi về chỗ đứng vững gần nhất
     public void TeleportToLastSafePosition()
     {
-        // Reset velocity using linearVelocity and move back to the safe spot
         rb.linearVelocity = Vector2.zero;
-        transform.position = lastSafePosition;
+        transform.position = lastSafePosition + Vector2.up * 0.3f;
     }
 
-    // Visualize the ground check in the editor
     private void OnDrawGizmosSelected()
     {
         if (groundCheck != null)

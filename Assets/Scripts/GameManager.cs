@@ -1,6 +1,7 @@
 using UnityEngine;
 using TMPro;
 using UnityEngine.SceneManagement;
+
 public class GameManager : MonoBehaviour
 {
     [SerializeField] private TextMeshProUGUI chipText;
@@ -10,6 +11,10 @@ public class GameManager : MonoBehaviour
     private int chipcount;
     private int score;
 
+    // Mốc chip và điểm lúc bắt đầu màn (dùng khi chết để trả về)
+    private int chipAtLevelStart;
+    private int scoreAtLevelStart;
+
     [Header("Player Health Storage")]
     public int maxPlayerHealth = 3;
     public int currentPlayerHealth; // Lưu lượng máu hiện tại qua các màn
@@ -18,30 +23,39 @@ public class GameManager : MonoBehaviour
 
     private void Awake()
     {
-        // Implement Singleton pattern to persist across scenes
         if (Instance == null)
         {
             Instance = this;
-            DontDestroyOnLoad(gameObject); // Keep this object when loading new scenes
-            currentPlayerHealth = maxPlayerHealth; // Khởi tạo máu ban đầu
-            SceneManager.sceneLoaded += OnSceneLoaded; // Listen to when a new scene loads
+            DontDestroyOnLoad(gameObject);
+            currentPlayerHealth = maxPlayerHealth;
+            SceneManager.sceneLoaded += OnSceneLoaded;
         }
         else
         {
-            Destroy(gameObject); // Destroy duplicate GameManager if going back or reloading
+            Destroy(gameObject);
         }
     }
 
     private void OnDestroy()
     {
-        // Unsubscribe from the event to avoid memory leaks
         if (Instance == this)
         {
             SceneManager.sceneLoaded -= OnSceneLoaded;
         }
     }
 
-    // Called automatically whenever a new scene is loaded
+    void Start()
+    {
+        FindUIReferences();
+        UpdateChip();
+        UpdateScore();
+        UpdateLevel();
+
+        // Mốc cho màn đầu tiên
+        chipAtLevelStart = chipcount;
+        scoreAtLevelStart = score;
+    }
+
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         FindUIReferences();
@@ -49,12 +63,22 @@ public class GameManager : MonoBehaviour
         UpdateScore();
         UpdateLevel();
     }
-    void Start()
+
+    // Gọi khi người chơi hoàn thành màn, trước khi load màn sau
+    public void SaveProgress()
     {
-        FindUIReferences();
-        UpdateChip();
-        UpdateScore();
-        UpdateLevel();
+        chipAtLevelStart = chipcount;
+        scoreAtLevelStart = score;
+    }
+
+    // Gọi khi người chơi chết: trả chip, điểm, máu về mốc đầu màn rồi chơi lại màn
+    public void RestartLevel()
+    {
+        chipcount = chipAtLevelStart;
+        score = scoreAtLevelStart;
+        currentPlayerHealth = maxPlayerHealth;
+
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
     public void PickChip(int points)
@@ -64,7 +88,8 @@ public class GameManager : MonoBehaviour
         UpdateChip();
         UpdateScore();
     }
-    public void KillEnemy(int points,int chips)
+
+    public void KillEnemy(int points, int chips)
     {
         chipcount += chips;
         score += points;
@@ -72,18 +97,38 @@ public class GameManager : MonoBehaviour
         UpdateScore();
     }
 
+    public int GetChips()
+    {
+        return chipcount;
+    }
+
+    public bool SpendChips(int amount)
+    {
+        if (amount < 0 || chipcount < amount)
+        {
+            return false;
+        }
+
+        chipcount -= amount;
+        UpdateChip();
+        return true;
+    }
+
     private void UpdateChip()
     {
         if (chipText != null) chipText.text = chipcount.ToString();
     }
+
     private void UpdateScore()
     {
         if (scoreText != null) scoreText.text = score.ToString();
     }
+
     private void UpdateLevel()
     {
         if (levelText != null) levelText.text = "Màn " + SceneManager.GetActiveScene().name;
     }
+
     private void FindUIReferences()
     {
         if (chipText == null)
@@ -94,21 +139,5 @@ public class GameManager : MonoBehaviour
 
         if (levelText == null)
             levelText = GameObject.Find("LevelText")?.GetComponent<TextMeshProUGUI>();
-    }
-    public int GetChips()
-    {
-        return chipcount;
-    }
-    public bool SpendChips(int amount)
-    {
-        if (amount < 0 || chipcount < amount)
-        {
-            return false;
-        }
-
-        chipcount -= amount;
-        UpdateChip();
-
-        return true;
     }
 }
