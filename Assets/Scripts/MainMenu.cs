@@ -1,16 +1,19 @@
 using UnityEngine;
-
+using UnityEngine.SceneManagement;
 public class MainMenu : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public void StartGame()
     {
-        
+        SceneManager.LoadScene("1-1");
+        Time.timeScale = 1;
     }
-
-    // Update is called once per frame
-    void Update()
+    public void QuitGame()
     {
-        
+        Application.Quit();
+    }
+    public void ReturnMenu()
+    {
+        SceneManager.LoadScene("Main Menu");
+        Time.timeScale = 1;
     }
 }
