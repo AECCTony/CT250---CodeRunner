@@ -198,18 +198,32 @@ public class ShopManager : MonoBehaviour
         if (detailDescription != null)
             detailDescription.text = selectedItem.description;
 
+        
         if (isBuyingMode)
         {
+            bool enoughChips =
+                GameManager.Instance != null &&
+                GameManager.Instance.GetChips() >= selectedItem.itemPrice;
+
+            bool alreadyHasShield =
+                selectedItem.itemType == "Shield" &&
+                PlayerShield.Instance != null &&
+                PlayerShield.Instance.HasShield;
+
             if (detailPrice != null)
-                detailPrice.text =
-                    $"Giá mua: {selectedItem.itemPrice} C";
+            {
+                detailPrice.text = alreadyHasShield
+                    ? "Đã sở hữu khiên"
+                    : $"Giá mua: {selectedItem.itemPrice} C";
+            }
 
             if (buyButton != null)
+            {
                 buyButton.interactable =
-                    GameManager.Instance != null &&
-                    GameManager.Instance.GetChips()
-                        >= selectedItem.itemPrice;
+                    enoughChips && !alreadyHasShield;
+            }
         }
+
         else
         {
             int quantity =
@@ -275,6 +289,7 @@ public class ShopManager : MonoBehaviour
     // MUA VẬT PHẨM
     // =========================
 
+    
     private void BuySelectedItem()
     {
         if (selectedItem == null) return;
@@ -285,37 +300,65 @@ public class ShopManager : MonoBehaviour
             return;
         }
 
-        if (!GameManager.Instance.SpendChips(
-                selectedItem.itemPrice))
+        // Kiểm tra vật phẩm Khiên
+        if (selectedItem.itemType == "Shield")
+        {
+            if (PlayerShield.Instance == null)
+            {
+                Debug.LogWarning("Không tìm thấy PlayerShield!");
+                return;
+            }
+
+            // Không cho mua nếu đang có khiên
+            if (PlayerShield.Instance.HasShield)
+            {
+                Debug.Log("Player đã có khiên!");
+                return;
+            }
+        }
+
+        // Kiểm tra và trừ Chips
+        if (!GameManager.Instance.SpendChips(selectedItem.itemPrice))
         {
             Debug.Log("Không đủ Chips để mua vật phẩm!");
             UpdateDetailPanel();
             return;
         }
 
-        if (playerInventory.ContainsKey(selectedItem))
+        // Mua Khiên: kích hoạt ngay
+        if (selectedItem.itemType == "Shield")
         {
-            playerInventory[selectedItem]++;
+            PlayerShield.Instance.ActivateShield();
+
+            Debug.Log("Đã mua và kích hoạt Khiên!");
         }
         else
         {
-            playerInventory.Add(selectedItem, 1);
+            // Vật phẩm thường: thêm vào Inventory
+            if (playerInventory.ContainsKey(selectedItem))
+                playerInventory[selectedItem]++;
+            else
+                playerInventory.Add(selectedItem, 1);
+
+            RefreshInventoryUI();
         }
 
-        RefreshInventoryUI();
         UpdateDetailPanel();
 
         Debug.Log("Đã mua: " + selectedItem.itemName);
     }
 
+
     // =========================
     // SỬ DỤNG VẬT PHẨM
     // =========================
 
+    
     private void UseSelectedItem()
     {
         if (selectedItem == null) return;
 
+        // Kiểm tra vật phẩm trong túi đồ
         if (!playerInventory.ContainsKey(selectedItem) ||
             playerInventory[selectedItem] <= 0)
         {
@@ -323,12 +366,75 @@ public class ShopManager : MonoBehaviour
             return;
         }
 
-        Debug.Log(
-            "Đã chọn sử dụng: " + selectedItem.itemName);
+        // Chỉ xử lý vật phẩm hồi máu
+        if (selectedItem.itemType != "Heal")
+        {
+            Debug.Log("Vật phẩm này chưa có hiệu ứng!");
+            return;
+        }
 
-        // TODO: Xử lý hiệu ứng vật phẩm.
-        // Hiện tại chưa trừ số lượng vật phẩm.
+        // Tìm Player
+        GameObject player = GameObject.FindGameObjectWithTag("Player");
+
+        if (player == null)
+        {
+            Debug.LogWarning("Không tìm thấy Player!");
+            return;
+        }
+
+        PlayerHealth playerHealth = player.GetComponent<PlayerHealth>();
+
+        if (playerHealth == null)
+        {
+            Debug.LogWarning("Player chưa có PlayerHealth!");
+            return;
+        }
+
+        // Không sử dụng khi chết hoặc đầy máu
+        if (playerHealth.IsDead)
+        {
+            Debug.Log("Không thể sử dụng khi đã chết!");
+            return;
+        }
+
+        if (playerHealth.health >= playerHealth.maxHealth)
+        {
+            Debug.Log("Máu đã đầy!");
+            return;
+        }
+
+        int healAmount = selectedItem.effectValue;
+
+        if (healAmount <= 0)
+        {
+            Debug.LogWarning("Lượng hồi máu không hợp lệ!");
+            return;
+        }
+
+        // Hồi máu, không vượt quá máu tối đa
+        playerHealth.health = Mathf.Min(
+            playerHealth.health + healAmount,
+            playerHealth.maxHealth
+        );
+
+        // Đồng bộ máu với GameManager để giữ khi chuyển màn
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.currentPlayerHealth =
+                playerHealth.health;
+        }
+
+        // Trừ một vật phẩm
+        playerInventory[selectedItem]--;
+
+        // Cập nhật giao diện
+        RefreshInventoryUI();
+        UpdateDetailPanel();
+
+        Debug.Log("Đã sử dụng " + selectedItem.itemName +
+                ". Máu hiện tại: " + playerHealth.health);
     }
+
 
     // =========================
     // ĐÓNG CỬA HÀNG

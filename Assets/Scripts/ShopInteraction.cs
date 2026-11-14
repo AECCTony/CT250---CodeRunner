@@ -58,10 +58,9 @@ public class ShopInteraction : MonoBehaviour
         // Tìm ShopManager kể cả khi ShopUI bị ẩn
         if (shopManager == null)
         {
-            shopManager =
-                FindFirstObjectByType<ShopManager>(
-                    FindObjectsInactive.Include
-                );
+            shopManager = FindAnyObjectByType<ShopManager>(
+                FindObjectsInactive.Include
+            );
         }
 
         // ShopManager nằm trên ShopUI
@@ -76,7 +75,7 @@ public class ShopInteraction : MonoBehaviour
 
         if (shopPrompt == null)
         {
-            shopPrompt = FindFirstObjectByType<ShopPromptFollower>();
+            shopPrompt = FindAnyObjectByType<ShopPromptFollower>();
         }
     }
 
@@ -107,7 +106,7 @@ public class ShopInteraction : MonoBehaviour
             playerNearby = true;
 
             if (shopPrompt == null)
-                shopPrompt = FindFirstObjectByType<ShopPromptFollower>();
+                shopPrompt = FindAnyObjectByType<ShopPromptFollower>();
 
             if (activeShop == null)
                 shopPrompt?.Show();

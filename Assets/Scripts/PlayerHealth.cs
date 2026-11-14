@@ -55,15 +55,31 @@ public class PlayerHealth : MonoBehaviour
     }
 
     // Dùng cho hố: ignoreInvulnerable = true thì luôn trừ máu
+    
     public void TakeDamage(int damage, bool ignoreInvulnerable)
     {
         if (isDead) return;
-        if (!ignoreInvulnerable && Time.time < invulnerableUntil) return;
 
+        if (damage <= 0) return;
+
+        if (!ignoreInvulnerable && Time.time < invulnerableUntil)
+            return;
+
+        // Kiểm tra khiên trước khi trừ máu
+        if (PlayerShield.Instance != null &&
+            PlayerShield.Instance.TryBlockDamage())
+        {
+            invulnerableUntil = Time.time + invulnerableTime;
+            return;
+        }
+
+        // Không có khiên thì trừ máu bình thường
         health -= damage;
+
         invulnerableUntil = Time.time + invulnerableTime;
 
-        if (health < 0) health = 0;
+        if (health < 0)
+            health = 0;
 
         if (GameManager.Instance != null)
             GameManager.Instance.currentPlayerHealth = health;
@@ -73,6 +89,7 @@ public class PlayerHealth : MonoBehaviour
         else
             StartCoroutine(Flash());
     }
+
 
     // Chỉ để hiển thị hiệu ứng nhấp nháy
     private IEnumerator Flash()
