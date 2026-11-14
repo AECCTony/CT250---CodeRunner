@@ -19,18 +19,40 @@ public class EnemyQuizTrigger : MonoBehaviour
     private bool hasTriggered = false;
 
     private void OnTriggerEnter2D(Collider2D other)
+{
+    if (hasTriggered) return;
+
+    if (!other.CompareTag("Player")) return;
+
+    if (QuizManager.Instance == null) return;
+
+    if (QuestionBank.Instance == null)
     {
-        if (hasTriggered) return;
-
-        if (!other.CompareTag("Player")) return;
-
-        if (QuizManager.Instance == null) return;
-
-        if (QuizManager.Instance.ShowQuiz(this))
-        {
-            hasTriggered = true;
-        }
+        Debug.LogError("Không tìm thấy QuestionBank!");
+        return;
     }
+
+    // Lấy câu hỏi ngẫu nhiên theo chủ đề bản đồ
+    QuestionData selectedQuestion =
+        QuestionBank.Instance.GetRandomQuestion();
+
+    if (selectedQuestion == null)
+        return;
+
+    // Gán nội dung câu hỏi và đáp án
+    question = selectedQuestion.content;
+    answers = selectedQuestion.answers;
+    correctAnswerIndex = selectedQuestion.correctAnswerIndex;
+
+    // Tăng số lần sử dụng câu hỏi
+    selectedQuestion.usageCount++;
+
+    // Hiển thị giao diện Quiz
+    if (QuizManager.Instance.ShowQuiz(this))
+    {
+        hasTriggered = true;
+    }
+}
 
     public void ResetQuiz()
     {
