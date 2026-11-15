@@ -8453,9 +8453,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
   health: 3
   maxHealth: 3
-  rb: {fileID: 0}
   invulnerableTime: 2
   flashInterval: 0.1
+  restartDelay: 1.5
 --- !u!114 &1370661529
 MonoBehaviour:
   m_ObjectHideFlags: 0
