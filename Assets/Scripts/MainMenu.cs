@@ -4,8 +4,7 @@ public class MainMenu : MonoBehaviour
 {
     public void StartGame()
     {
-        SceneManager.LoadScene("1-1");
-        Time.timeScale = 1;
+        SceneManager.LoadScene("Save");
     }
     public void QuitGame()
     {

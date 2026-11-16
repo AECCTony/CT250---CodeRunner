@@ -2,6 +2,8 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
+
+
 public class PlayerHealth : MonoBehaviour
 {
     [Header("Health")]
@@ -116,4 +118,6 @@ public class PlayerHealth : MonoBehaviour
         else
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
+
+
 }
