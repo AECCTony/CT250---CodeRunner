@@ -17,9 +17,10 @@ public class EnemyQuizTrigger : MonoBehaviour
     public int correctAnswerIndex = 1;
 
     private bool hasTriggered = false;
+    private QuestionData selectedQuestion;
 
-    private void OnTriggerEnter2D(Collider2D other)
-{
+  private void OnTriggerEnter2D(Collider2D other)
+    {
     if (hasTriggered) return;
 
     if (!other.CompareTag("Player")) return;
@@ -32,27 +33,27 @@ public class EnemyQuizTrigger : MonoBehaviour
         return;
     }
 
-    // Lấy câu hỏi ngẫu nhiên theo chủ đề bản đồ
-    QuestionData selectedQuestion =
-        QuestionBank.Instance.GetRandomQuestion();
-
+    // Chỉ lấy câu hỏi nếu quái chưa có câu hỏi
     if (selectedQuestion == null)
-        return;
+    {
+        selectedQuestion = QuestionBank.Instance.GetRandomQuestion();
 
-    // Gán nội dung câu hỏi và đáp án
+        if (selectedQuestion == null)
+            return;
+
+        selectedQuestion.usageCount++;
+    }
+
+    // Sử dụng lại câu hỏi đã lưu
     question = selectedQuestion.content;
     answers = selectedQuestion.answers;
     correctAnswerIndex = selectedQuestion.correctAnswerIndex;
 
-    // Tăng số lần sử dụng câu hỏi
-    selectedQuestion.usageCount++;
-
-    // Hiển thị giao diện Quiz
     if (QuizManager.Instance.ShowQuiz(this))
     {
         hasTriggered = true;
     }
-}
+    }
 
     public void ResetQuiz()
     {
