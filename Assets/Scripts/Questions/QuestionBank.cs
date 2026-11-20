@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
@@ -18,8 +19,6 @@ public class QuestionBank : MonoBehaviour
         }
 
         Instance = this;
-
-        LoadQuestions();
 
         LoadQuestions();
     }
@@ -58,6 +57,11 @@ public class QuestionBank : MonoBehaviour
 
     public QuestionData GetRandomQuestion()
     {
+        return GetRandomQuestion(currentTopicId, null);
+    }
+
+    public QuestionData GetRandomQuestion(string topicId, string difficulty)
+    {
         if (database == null || database.questions == null)
             return null;
 
@@ -66,7 +70,21 @@ public class QuestionBank : MonoBehaviour
 
         foreach (QuestionData q in database.questions)
         {
-            if (q.topicId == currentTopicId)
+            string questionTopicId = (q.topicId ?? string.Empty).Trim();
+            string requestedTopicId = (topicId ?? string.Empty).Trim();
+            string requestedDifficulty = (difficulty ?? string.Empty).Trim();
+
+            bool topicMatches = string.IsNullOrEmpty(requestedTopicId) ||
+                                string.Equals(questionTopicId, requestedTopicId, StringComparison.OrdinalIgnoreCase) ||
+                                string.Equals(
+                                    questionTopicId,
+                                    requestedTopicId + requestedDifficulty,
+                                    StringComparison.OrdinalIgnoreCase
+                                );
+            bool difficultyMatches = string.IsNullOrEmpty(requestedDifficulty) ||
+                                     string.Equals(q.difficulty, requestedDifficulty, StringComparison.OrdinalIgnoreCase);
+
+            if (topicMatches && difficultyMatches)
             {
                 availableQuestions.Add(q);
             }
@@ -75,12 +93,13 @@ public class QuestionBank : MonoBehaviour
         if (availableQuestions.Count == 0)
         {
             Debug.LogError(
-                "Không có câu hỏi thuộc chủ đề: " + currentTopicId
+                "Không có câu hỏi phù hợp với chủ đề: " + topicId +
+                ", độ khó: " + difficulty
             );
             return null;
         }
 
-        int randomIndex = Random.Range(0, availableQuestions.Count);
+        int randomIndex = UnityEngine.Random.Range(0, availableQuestions.Count);
 
         return availableQuestions[randomIndex];
     }

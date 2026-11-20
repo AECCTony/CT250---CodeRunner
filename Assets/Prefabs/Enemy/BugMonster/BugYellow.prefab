@@ -193,6 +193,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c41f2517960c9544586f47c99fce7810, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyQuizTrigger
+  questionTopic: basic
+  questionDifficulty: 0
   question: 2x + 4 = 10. Find x?
   answers:
   - 2

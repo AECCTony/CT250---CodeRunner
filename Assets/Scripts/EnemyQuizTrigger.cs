@@ -1,8 +1,14 @@
 using System.Collections;
+using System.Collections;
 using UnityEngine;
 
 public class EnemyQuizTrigger : MonoBehaviour
 {
+    [Header("Question Selection")]
+    [Tooltip("Ví dụ: loop, basic, ifElse")]
+    [SerializeField] private string questionTopic = "loop";
+    [SerializeField] private QuestionDifficulty questionDifficulty = QuestionDifficulty.Easy;
+
     [Header("Question")]
     [TextArea(2, 4)]
     public string question = "2x + 4 = 10. Find x?";
@@ -36,7 +42,10 @@ public class EnemyQuizTrigger : MonoBehaviour
     // Chỉ lấy câu hỏi nếu quái chưa có câu hỏi
     if (selectedQuestion == null)
     {
-        selectedQuestion = QuestionBank.Instance.GetRandomQuestion();
+        selectedQuestion = QuestionBank.Instance.GetRandomQuestion(
+            questionTopic,
+            questionDifficulty.ToString().ToLowerInvariant()
+        );
 
         if (selectedQuestion == null)
             return;
@@ -99,4 +108,11 @@ public class EnemyQuizTrigger : MonoBehaviour
         Destroy(gameObject);
     }
 
+}
+
+public enum QuestionDifficulty
+{
+    Easy,
+    Medium,
+    Hard
 }

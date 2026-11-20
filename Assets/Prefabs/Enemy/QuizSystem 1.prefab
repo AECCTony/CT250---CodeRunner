@@ -771,7 +771,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 2.750122, y: -38.494934}
+  m_AnchoredPosition: {x: 2.75, y: -38.494873}
   m_SizeDelta: {x: -135.49974, y: -31.409903}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5324472623688040928
@@ -1069,8 +1069,8 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1687126384086117991}
   m_HandleRect: {fileID: 6552548249217081523}
   m_Direction: 2
-  m_Value: 1.0000001
-  m_Size: 0.22276534
+  m_Value: 1
+  m_Size: 0.21572213
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -1674,7 +1674,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 2.7226582, z: -42.67621, w: 1452.3755}
+  m_margin: {x: 0, y: 2.7226582, z: -2.8984985, w: 1515.5518}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0

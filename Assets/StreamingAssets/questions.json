@@ -1,0 +1,1444 @@
+{
+    "questions": [
+        {
+            "questionId": "Q001",
+            "topicId": "basicEasy",
+            "content": "Trong C, câu lệnh nào khai báo biến số nguyên x?",
+            "knowledgeGroup": "Biến và kiểu dữ liệu cơ bản",
+            "difficulty": "easy",
+            "timeLimitSeconds": 30,
+            "answers": [
+                "int x;",
+                "float x;",
+                "char x;",
+                "string x;"
+            ],
+            "correctAnswerIndex": 0,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q002",
+            "topicId": "basicEasy",
+            "content": "Kiểu dữ liệu nào thường dùng để lưu số thực?",
+            "knowledgeGroup": "Biến và kiểu dữ liệu cơ bản",
+            "difficulty": "easy",
+            "timeLimitSeconds": 30,
+            "answers": [
+                "int",
+                "char",
+                "void",
+                "float"
+            ],
+            "correctAnswerIndex": 3,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q003",
+            "topicId": "basicEasy",
+            "content": "Lệnh nào dùng để in nội dung ra màn hình trong C?",
+            "knowledgeGroup": "Biến và kiểu dữ liệu cơ bản",
+            "difficulty": "easy",
+            "timeLimitSeconds": 30,
+            "answers": [
+                "scanf()",
+                "input()",
+                "print()",
+                "printf()"
+            ],
+            "correctAnswerIndex": 3,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q004",
+            "topicId": "basicEasy",
+            "content": "Ký hiệu nào kết thúc một câu lệnh thông thường trong C?",
+            "knowledgeGroup": "Biến và kiểu dữ liệu cơ bản",
+            "difficulty": "easy",
+            "timeLimitSeconds": 30,
+            "answers": [
+                ".",
+                ",",
+                ";",
+                ":"
+            ],
+            "correctAnswerIndex": 2,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q005",
+            "topicId": "basicEasy",
+            "content": "Giá trị nào có thể lưu trong biến kiểu char?",
+            "knowledgeGroup": "Biến và kiểu dữ liệu cơ bản",
+            "difficulty": "easy",
+            "timeLimitSeconds": 30,
+            "answers": [
+                "\"Hello\"",
+                "25.5",
+                "'A'",
+                "1000"
+            ],
+            "correctAnswerIndex": 2,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q006",
+            "topicId": "basicMedium",
+            "content": "Sau đoạn lệnh, giá trị của a là bao nhiêu?\nint a = 5;\na = a + 3;",
+            "knowledgeGroup": "Gán biến và phép toán",
+            "difficulty": "medium",
+            "timeLimitSeconds": 40,
+            "answers": [
+                "5",
+                "3",
+                "8",
+                "15"
+            ],
+            "correctAnswerIndex": 2,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q007",
+            "topicId": "basicMedium",
+            "content": "Toán tử nào dùng để lấy phần dư của phép chia trong C?",
+            "knowledgeGroup": "Gán biến và phép toán",
+            "difficulty": "medium",
+            "timeLimitSeconds": 40,
+            "answers": [
+                "/",
+                "*",
+                "//",
+                "%"
+            ],
+            "correctAnswerIndex": 3,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q008",
+            "topicId": "basicMedium",
+            "content": "Kết quả của biểu thức 7 / 2 khi cả hai toán hạng đều là int là gì?",
+            "knowledgeGroup": "Gán biến và phép toán",
+            "difficulty": "medium",
+            "timeLimitSeconds": 40,
+            "answers": [
+                "3",
+                "3.5",
+                "4",
+                "2"
+            ],
+            "correctAnswerIndex": 0,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q009",
+            "topicId": "basicMedium",
+            "content": "Màn hình in ra gì?\nint x = 4;\nint y = 3;\nprintf(\"%d\", x * y);",
+            "knowledgeGroup": "Gán biến và phép toán",
+            "difficulty": "medium",
+            "timeLimitSeconds": 40,
+            "answers": [
+                "7",
+                "43",
+                "1",
+                "12"
+            ],
+            "correctAnswerIndex": 3,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q010",
+            "topicId": "basicMedium",
+            "content": "Trong scanf(\"%d\", &n), dấu & trước n có ý nghĩa gì?",
+            "knowledgeGroup": "Gán biến và phép toán",
+            "difficulty": "medium",
+            "timeLimitSeconds": 40,
+            "answers": [
+                "In giá trị n",
+                "Lấy địa chỉ của n",
+                "Khai báo n",
+                "Xóa biến n"
+            ],
+            "correctAnswerIndex": 1,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q011",
+            "topicId": "basicHard",
+            "content": "Giá trị của result là bao nhiêu?\nint a = 19;\nint b = 6;\nint result = a / b + (a % b) * 2;",
+            "knowledgeGroup": "Kết hợp biến và biểu thức",
+            "difficulty": "hard",
+            "timeLimitSeconds": 50,
+            "answers": [
+                "10",
+                "17",
+                "14",
+                "9"
+            ],
+            "correctAnswerIndex": 1,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q012",
+            "topicId": "basicHard",
+            "content": "Giá trị của result là bao nhiêu?\nint x = 4;\nint first = x++;\nint second = ++x;\nint result = first + second + x;",
+            "knowledgeGroup": "Kết hợp biến và biểu thức",
+            "difficulty": "hard",
+            "timeLimitSeconds": 50,
+            "answers": [
+                "15",
+                "16",
+                "17",
+                "14"
+            ],
+            "correctAnswerIndex": 1,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q013",
+            "topicId": "basicHard",
+            "content": "Giá trị của result là bao nhiêu?\nint a = 7;\nint b = 3;\nint c = (a + b * 2) % 5;\nint result = c * 2 + a / b;",
+            "knowledgeGroup": "Kết hợp biến và biểu thức",
+            "difficulty": "hard",
+            "timeLimitSeconds": 50,
+            "answers": [
+                "6",
+                "8",
+                "9",
+                "10"
+            ],
+            "correctAnswerIndex": 1,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q014",
+            "topicId": "basicHard",
+            "content": "Giá trị của result là bao nhiêu?\nint n = 29;\nint result = (n % 2 == 0) ? n / 2 : ((n % 3 == 0) ? n / 3 + 10 : n * 2 + n % 4);",
+            "knowledgeGroup": "Kết hợp biến và biểu thức",
+            "difficulty": "hard",
+            "timeLimitSeconds": 50,
+            "answers": [
+                "14",
+                "29",
+                "59",
+                "58"
+            ],
+            "correctAnswerIndex": 2,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q015",
+            "topicId": "basicHard",
+            "content": "Giá trị của result là bao nhiêu?\nint a = 4;\nint b = 3;\nint c = ++a * b--;\nint remainder = a % b;\nint result = c + remainder + b;",
+            "knowledgeGroup": "Kết hợp biến và biểu thức",
+            "difficulty": "hard",
+            "timeLimitSeconds": 50,
+            "answers": [
+                "15",
+                "18",
+                "17",
+                "16"
+            ],
+            "correctAnswerIndex": 1,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q016",
+            "topicId": "ifElseEasy",
+            "content": "Từ khóa nào dùng để kiểm tra một điều kiện trong C?",
+            "knowledgeGroup": "Câu lệnh if else cơ bản",
+            "difficulty": "easy",
+            "timeLimitSeconds": 30,
+            "answers": [
+                "for",
+                "if",
+                "while",
+                "return"
+            ],
+            "correctAnswerIndex": 1,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q017",
+            "topicId": "ifElseEasy",
+            "content": "Điều kiện if (x > 0) đúng khi nào?",
+            "knowledgeGroup": "Câu lệnh if else cơ bản",
+            "difficulty": "easy",
+            "timeLimitSeconds": 30,
+            "answers": [
+                "x nhỏ hơn 0",
+                "x bằng 0",
+                "x lớn hơn 0",
+                "mọi giá trị của x"
+            ],
+            "correctAnswerIndex": 2,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q018",
+            "topicId": "ifElseEasy",
+            "content": "Nhánh else được thực hiện khi nào?",
+            "knowledgeGroup": "Câu lệnh if else cơ bản",
+            "difficulty": "easy",
+            "timeLimitSeconds": 30,
+            "answers": [
+                "Điều kiện if đúng",
+                "Điều kiện if sai",
+                "Chương trình kết thúc",
+                "Luôn luôn"
+            ],
+            "correctAnswerIndex": 1,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q019",
+            "topicId": "ifElseEasy",
+            "content": "Toán tử nào dùng để so sánh bằng trong C?",
+            "knowledgeGroup": "Câu lệnh if else cơ bản",
+            "difficulty": "easy",
+            "timeLimitSeconds": 30,
+            "answers": [
+                "=",
+                "==",
+                "!=",
+                "<="
+            ],
+            "correctAnswerIndex": 1,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q020",
+            "topicId": "ifElseEasy",
+            "content": "Chương trình có in A không?\nint x = 5;\nif (x > 3) {\n    printf(\"A\");\n}",
+            "knowledgeGroup": "Câu lệnh if else cơ bản",
+            "difficulty": "easy",
+            "timeLimitSeconds": 30,
+            "answers": [
+                "Không",
+                "Có",
+                "Báo lỗi",
+                "Không xác định"
+            ],
+            "correctAnswerIndex": 1,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q021",
+            "topicId": "ifElseMedium",
+            "content": "Kết quả là gì?\nint x = 0;\nif (x > 0) {\n    printf(\"A\");\n} else if (x == 0) {\n    printf(\"B\");\n} else {\n    printf(\"C\");\n}",
+            "knowledgeGroup": "Điều kiện và else if",
+            "difficulty": "medium",
+            "timeLimitSeconds": 40,
+            "answers": [
+                "A",
+                "B",
+                "C",
+                "Không in gì"
+            ],
+            "correctAnswerIndex": 1,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q022",
+            "topicId": "ifElseMedium",
+            "content": "Toán tử && có nghĩa là gì?",
+            "knowledgeGroup": "Điều kiện và else if",
+            "difficulty": "medium",
+            "timeLimitSeconds": 40,
+            "answers": [
+                "Hoặc",
+                "Và",
+                "Phủ định",
+                "Bằng"
+            ],
+            "correctAnswerIndex": 1,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q023",
+            "topicId": "ifElseMedium",
+            "content": "Toán tử || có nghĩa là gì?",
+            "knowledgeGroup": "Điều kiện và else if",
+            "difficulty": "medium",
+            "timeLimitSeconds": 40,
+            "answers": [
+                "Và",
+                "Hoặc",
+                "Khác",
+                "Chia lấy dư"
+            ],
+            "correctAnswerIndex": 1,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q024",
+            "topicId": "ifElseMedium",
+            "content": "Điều kiện nào kiểm tra x nằm trong đoạn từ 1 đến 10, kể cả hai đầu?",
+            "knowledgeGroup": "Điều kiện và else if",
+            "difficulty": "medium",
+            "timeLimitSeconds": 40,
+            "answers": [
+                "x > 1 || x < 10",
+                "x >= 1 && x <= 10",
+                "x == 1 && x == 10",
+                "x < 1 && x > 10"
+            ],
+            "correctAnswerIndex": 1,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q025",
+            "topicId": "ifElseMedium",
+            "content": "Kết quả là gì?\nint a = 7;\nif (a % 2 == 0) {\n    printf(\"Chan\");\n} else {\n    printf(\"Le\");\n}",
+            "knowledgeGroup": "Điều kiện và else if",
+            "difficulty": "medium",
+            "timeLimitSeconds": 40,
+            "answers": [
+                "Chan",
+                "Le",
+                "7",
+                "Không in gì"
+            ],
+            "correctAnswerIndex": 1,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q026",
+            "topicId": "ifElseHard",
+            "content": "Ký tự nào được in ra?\nint x = 18;\nif (x % 2 == 0) {\n    if (x % 3 == 0) {\n        if (x % 4 == 0) printf(\"A\");\n        else printf(\"B\");\n    } else printf(\"C\");\n} else printf(\"D\");",
+            "knowledgeGroup": "Điều kiện kết hợp và lồng nhau",
+            "difficulty": "hard",
+            "timeLimitSeconds": 50,
+            "answers": [
+                "A",
+                "B",
+                "C",
+                "D"
+            ],
+            "correctAnswerIndex": 1,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q027",
+            "topicId": "ifElseHard",
+            "content": "Chuỗi nào được in ra?\nint a = 8;\nint b = 3;\nint c = 2;\nif (a % 2 == 0 && b + c == 5) printf(\"A\");\nif (a / b > c || b == 3) printf(\"B\");\nelse printf(\"C\");",
+            "knowledgeGroup": "Điều kiện kết hợp và lồng nhau",
+            "difficulty": "hard",
+            "timeLimitSeconds": 50,
+            "answers": [
+                "A",
+                "B",
+                "AC",
+                "AB"
+            ],
+            "correctAnswerIndex": 3,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q028",
+            "topicId": "ifElseHard",
+            "content": "Biểu thức nào tương đương với điều kiện sau?\n!(x <= 2 || x > 9) && (y < 0 || y >= 5)",
+            "knowledgeGroup": "Điều kiện kết hợp và lồng nhau",
+            "difficulty": "hard",
+            "timeLimitSeconds": 50,
+            "answers": [
+                "(x > 2 && x <= 9) && (y < 0 || y >= 5)",
+                "(x > 2 || x <= 9) && (y < 0 || y >= 5)",
+                "(x > 2 && x <= 9) || (y < 0 && y >= 5)",
+                "(x <= 2 || x > 9) && (y < 0 || y >= 5)"
+            ],
+            "correctAnswerIndex": 0,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q029",
+            "topicId": "ifElseHard",
+            "content": "Ký tự nào được in ra?\nint x = 4;\nint y = 9;\nint z = 2;\nif (x > 5 || y > 5 && z == 2) printf(\"A\");\nelse if (x + z == y) printf(\"B\");\nelse printf(\"C\");",
+            "knowledgeGroup": "Điều kiện kết hợp và lồng nhau",
+            "difficulty": "hard",
+            "timeLimitSeconds": 50,
+            "answers": [
+                "A",
+                "B",
+                "C",
+                "Không in gì"
+            ],
+            "correctAnswerIndex": 0,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q030",
+            "topicId": "ifElseHard",
+            "content": "Giá trị cuối của score là bao nhiêu?\nint n = 42;\nint score = 0;\nif (n % 2 == 0) score += 1;\nif (n % 3 == 0) score += 10;\nif (n % 7 == 0) score += 100;",
+            "knowledgeGroup": "Điều kiện kết hợp và lồng nhau",
+            "difficulty": "hard",
+            "timeLimitSeconds": 50,
+            "answers": [
+                "111",
+                "11",
+                "101",
+                "110"
+            ],
+            "correctAnswerIndex": 0,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q031",
+            "topicId": "loopEasy",
+            "content": "Từ khóa nào thường dùng để tạo vòng lặp trong C?",
+            "knowledgeGroup": "Vòng lặp for và while cơ bản",
+            "difficulty": "easy",
+            "timeLimitSeconds": 30,
+            "answers": [
+                "if",
+                "for",
+                "switch",
+                "printf"
+            ],
+            "correctAnswerIndex": 1,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q032",
+            "topicId": "loopEasy",
+            "content": "Vòng lặp for (int i = 0; i < 3; i++) chạy bao nhiêu lần?",
+            "knowledgeGroup": "Vòng lặp for và while cơ bản",
+            "difficulty": "easy",
+            "timeLimitSeconds": 30,
+            "answers": [
+                "2",
+                "3",
+                "4",
+                "1"
+            ],
+            "correctAnswerIndex": 1,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q033",
+            "topicId": "loopEasy",
+            "content": "Trong vòng lặp while, điều kiện được kiểm tra khi nào?",
+            "knowledgeGroup": "Vòng lặp for và while cơ bản",
+            "difficulty": "easy",
+            "timeLimitSeconds": 30,
+            "answers": [
+                "Sau mỗi lần chạy thân vòng lặp",
+                "Trước mỗi lần chạy thân vòng lặp",
+                "Chỉ khi kết thúc chương trình",
+                "Không được kiểm tra"
+            ],
+            "correctAnswerIndex": 1,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q034",
+            "topicId": "loopEasy",
+            "content": "Lệnh i++ có tác dụng gì?",
+            "knowledgeGroup": "Vòng lặp for và while cơ bản",
+            "difficulty": "easy",
+            "timeLimitSeconds": 30,
+            "answers": [
+                "Giảm i đi 1",
+                "Tăng i lên 1",
+                "Gán i bằng 0",
+                "Nhân i với 2"
+            ],
+            "correctAnswerIndex": 1,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q035",
+            "topicId": "loopEasy",
+            "content": "Vòng lặp do...while luôn thực hiện thân vòng lặp ít nhất mấy lần?",
+            "knowledgeGroup": "Vòng lặp for và while cơ bản",
+            "difficulty": "easy",
+            "timeLimitSeconds": 30,
+            "answers": [
+                "0",
+                "1",
+                "2",
+                "Không giới hạn"
+            ],
+            "correctAnswerIndex": 1,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q036",
+            "topicId": "loopMedium",
+            "content": "Đoạn code sau in ra gì?\nfor (int i = 1; i <= 4; i++) {\n    printf(\"%d\", i);\n}",
+            "knowledgeGroup": "Tính toán trong vòng lặp",
+            "difficulty": "medium",
+            "timeLimitSeconds": 40,
+            "answers": [
+                "0123",
+                "1234",
+                "12345",
+                "4321"
+            ],
+            "correctAnswerIndex": 1,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q037",
+            "topicId": "loopMedium",
+            "content": "Giá trị của s là bao nhiêu?\nint s = 0;\nfor (int i = 1; i <= 3; i++) {\n    s += i;\n}",
+            "knowledgeGroup": "Tính toán trong vòng lặp",
+            "difficulty": "medium",
+            "timeLimitSeconds": 40,
+            "answers": [
+                "3",
+                "5",
+                "9",
+                "6"
+            ],
+            "correctAnswerIndex": 3,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q038",
+            "topicId": "loopMedium",
+            "content": "Vòng lặp kết thúc khi x đạt giá trị nào?\nint x = 2;\nwhile (x < 5) {\n    x++;\n}",
+            "knowledgeGroup": "Tính toán trong vòng lặp",
+            "difficulty": "medium",
+            "timeLimitSeconds": 40,
+            "answers": [
+                "4",
+                "5",
+                "6",
+                "2"
+            ],
+            "correctAnswerIndex": 1,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q039",
+            "topicId": "loopMedium",
+            "content": "Biến i nhận bao nhiêu giá trị?\nfor (int i = 10; i >= 2; i -= 2) {\n    printf(\"%d\", i);\n}",
+            "knowledgeGroup": "Tính toán trong vòng lặp",
+            "difficulty": "medium",
+            "timeLimitSeconds": 40,
+            "answers": [
+                "4",
+                "5",
+                "9",
+                "6"
+            ],
+            "correctAnswerIndex": 1,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q040",
+            "topicId": "loopMedium",
+            "content": "Kết thúc với i bằng bao nhiêu?\nint i = 0;\ndo {\n    i++;\n} while (i < 3);",
+            "knowledgeGroup": "Tính toán trong vòng lặp",
+            "difficulty": "medium",
+            "timeLimitSeconds": 40,
+            "answers": [
+                "2",
+                "3",
+                "4",
+                "1"
+            ],
+            "correctAnswerIndex": 1,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q041",
+            "topicId": "loopHard",
+            "content": "Giá trị cuối của count là bao nhiêu?\nint count = 0;\nfor (int i = 1; i <= 4; i++) {\n    for (int j = 1; j <= 4; j++) {\n        if (j == i) continue;\n        if (j > i + 1) break;\n        count++;\n    }\n}",
+            "knowledgeGroup": "Vòng lặp lồng nhau và điều khiển vòng lặp",
+            "difficulty": "hard",
+            "timeLimitSeconds": 50,
+            "answers": [
+                "6",
+                "8",
+                "9",
+                "10"
+            ],
+            "correctAnswerIndex": 2,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q042",
+            "topicId": "loopHard",
+            "content": "Giá trị cuối của total là bao nhiêu?\nint total = 0;\nfor (int i = 1; i <= 4; i++) {\n    for (int j = 1; j <= 4; j++) {\n        if (i + j > 5) break;\n        total += i * j;\n    }\n}",
+            "knowledgeGroup": "Vòng lặp lồng nhau và điều khiển vòng lặp",
+            "difficulty": "hard",
+            "timeLimitSeconds": 50,
+            "answers": [
+                "29",
+                "35",
+                "39",
+                "40"
+            ],
+            "correctAnswerIndex": 1,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q043",
+            "topicId": "loopHard",
+            "content": "Giá trị cuối của count là bao nhiêu?\nint count = 0;\nfor (int i = 1; i <= 3; i++) {\n    for (int j = 0; j <= 3; j++) {\n        if ((i + j) % 2 == 0) continue;\n        count += i;\n    }\n}",
+            "knowledgeGroup": "Vòng lặp lồng nhau và điều khiển vòng lặp",
+            "difficulty": "hard",
+            "timeLimitSeconds": 50,
+            "answers": [
+                "10",
+                "12",
+                "14",
+                "16"
+            ],
+            "correctAnswerIndex": 1,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q044",
+            "topicId": "loopHard",
+            "content": "Giá trị cuối của sum là bao nhiêu?\nint sum = 0;\nfor (int i = 1; i <= 4; i++) {\n    for (int j = 1; j <= 3; j++) {\n        if (j == 2) continue;\n        if (i + j > 5) break;\n        sum += i * j;\n    }\n}",
+            "knowledgeGroup": "Vòng lặp lồng nhau và điều khiển vòng lặp",
+            "difficulty": "hard",
+            "timeLimitSeconds": 50,
+            "answers": [
+                "15",
+                "19",
+                "21",
+                "24"
+            ],
+            "correctAnswerIndex": 1,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q045",
+            "topicId": "loopHard",
+            "content": "Giá trị cuối của sum là bao nhiêu?\nint sum = 0;\nfor (int i = 1; i <= 4; i++) {\n    for (int j = 1; j < i; j++) {\n        sum += i * j;\n    }\n}",
+            "knowledgeGroup": "Vòng lặp lồng nhau và điều khiển vòng lặp",
+            "difficulty": "hard",
+            "timeLimitSeconds": 50,
+            "answers": [
+                "24",
+                "30",
+                "35",
+                "40"
+            ],
+            "correctAnswerIndex": 2,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q046",
+            "topicId": "basicEasy",
+            "content": "Khai báo và gán giá trị 7 cho biến nguyên n như thế nào?",
+            "knowledgeGroup": "Biến và kiểu dữ liệu cơ bản",
+            "difficulty": "easy",
+            "timeLimitSeconds": 30,
+            "answers": [
+                "int n = 7;",
+                "float n: 7;",
+                "n int = 7;",
+                "integer n = 7;"
+            ],
+            "correctAnswerIndex": 0,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q047",
+            "topicId": "basicEasy",
+            "content": "Đoạn khai báo nào tạo biến ký tự chứa chữ A?",
+            "knowledgeGroup": "Biến và kiểu dữ liệu cơ bản",
+            "difficulty": "easy",
+            "timeLimitSeconds": 30,
+            "answers": [
+                "char c = 'A';",
+                "char c = \"A\";",
+                "int c = A;",
+                "string c = A;"
+            ],
+            "correctAnswerIndex": 0,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q048",
+            "topicId": "basicEasy",
+            "content": "Muốn khai báo biến số thực x trong C, chọn dòng nào?",
+            "knowledgeGroup": "Biến và kiểu dữ liệu cơ bản",
+            "difficulty": "easy",
+            "timeLimitSeconds": 30,
+            "answers": [
+                "float x;",
+                "real x;",
+                "decimal x;",
+                "number x;"
+            ],
+            "correctAnswerIndex": 0,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q049",
+            "topicId": "basicEasy",
+            "content": "Hàm nào đọc một số nguyên từ bàn phím vào biến n?",
+            "knowledgeGroup": "Biến và kiểu dữ liệu cơ bản",
+            "difficulty": "easy",
+            "timeLimitSeconds": 30,
+            "answers": [
+                "printf(\"%d\", n);",
+                "scanf(\"%d\", &n);",
+                "input(n);",
+                "read(n);"
+            ],
+            "correctAnswerIndex": 1,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q050",
+            "topicId": "basicEasy",
+            "content": "Tên biến nào sau đây hợp lệ trong C?",
+            "knowledgeGroup": "Biến và kiểu dữ liệu cơ bản",
+            "difficulty": "easy",
+            "timeLimitSeconds": 30,
+            "answers": [
+                "2so",
+                "so-nguyen",
+                "so_nguyen",
+                "int"
+            ],
+            "correctAnswerIndex": 2,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q051",
+            "topicId": "basicMedium",
+            "content": "Sau đoạn lệnh, giá trị của x là bao nhiêu?\nint x = 6;\nx = x - 2;",
+            "knowledgeGroup": "Gán biến và phép toán",
+            "difficulty": "medium",
+            "timeLimitSeconds": 40,
+            "answers": [
+                "4",
+                "6",
+                "8",
+                "12"
+            ],
+            "correctAnswerIndex": 0,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q052",
+            "topicId": "basicMedium",
+            "content": "Đoạn lệnh in ra màn hình ký tự nào?\nchar c = 'K';\nprintf(\"%c\", c);",
+            "knowledgeGroup": "Gán biến và phép toán",
+            "difficulty": "medium",
+            "timeLimitSeconds": 40,
+            "answers": [
+                "K",
+                "c",
+                "%c",
+                "Không in gì"
+            ],
+            "correctAnswerIndex": 0,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q053",
+            "topicId": "basicMedium",
+            "content": "Kết quả của biểu thức 9 % 4 trong C là gì?",
+            "knowledgeGroup": "Gán biến và phép toán",
+            "difficulty": "medium",
+            "timeLimitSeconds": 40,
+            "answers": [
+                "1",
+                "2",
+                "2.25",
+                "0"
+            ],
+            "correctAnswerIndex": 0,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q054",
+            "topicId": "basicMedium",
+            "content": "Giá trị của y sau đoạn lệnh là bao nhiêu?\nint y = 3;\ny *= 4;",
+            "knowledgeGroup": "Gán biến và phép toán",
+            "difficulty": "medium",
+            "timeLimitSeconds": 40,
+            "answers": [
+                "7",
+                "12",
+                "4",
+                "3"
+            ],
+            "correctAnswerIndex": 1,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q055",
+            "topicId": "basicMedium",
+            "content": "Đoạn lệnh sau in ra gì?\nint a = 2;\nint b = 5;\nprintf(\"%d\", a + b);",
+            "knowledgeGroup": "Gán biến và phép toán",
+            "difficulty": "medium",
+            "timeLimitSeconds": 40,
+            "answers": [
+                "25",
+                "7",
+                "10",
+                "3"
+            ],
+            "correctAnswerIndex": 1,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q056",
+            "topicId": "basicHard",
+            "content": "Giá trị của result là bao nhiêu?\nint a = 23;\nint b = 6;\nint c = 4;\nint result = (a % b + c) * (a / b) - c;",
+            "knowledgeGroup": "Kết hợp biến và biểu thức",
+            "difficulty": "hard",
+            "timeLimitSeconds": 50,
+            "answers": [
+                "17",
+                "20",
+                "23",
+                "27"
+            ],
+            "correctAnswerIndex": 2,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q057",
+            "topicId": "basicHard",
+            "content": "Giá trị cuối của result là bao nhiêu?\nint x = 3;\nint a = x++ * 2;\nint b = ++x + a;\nint result = a + b + x;",
+            "knowledgeGroup": "Kết hợp biến và biểu thức",
+            "difficulty": "hard",
+            "timeLimitSeconds": 50,
+            "answers": [
+                "20",
+                "21",
+                "22",
+                "23"
+            ],
+            "correctAnswerIndex": 2,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q058",
+            "topicId": "basicHard",
+            "content": "Giá trị của result là bao nhiêu?\nint n = 37;\nint a = n % 5;\nint b = n / 5;\nint result = a * a + b % 3;",
+            "knowledgeGroup": "Kết hợp biến và biểu thức",
+            "difficulty": "hard",
+            "timeLimitSeconds": 50,
+            "answers": [
+                "3",
+                "4",
+                "5",
+                "6"
+            ],
+            "correctAnswerIndex": 2,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q059",
+            "topicId": "basicHard",
+            "content": "Giá trị của result là bao nhiêu?\nint x = 6;\nint y = 4;\nx += y-- * 2;\nx /= y;\nint result = x + y * 2;",
+            "knowledgeGroup": "Kết hợp biến và biểu thức",
+            "difficulty": "hard",
+            "timeLimitSeconds": 50,
+            "answers": [
+                "8",
+                "10",
+                "12",
+                "14"
+            ],
+            "correctAnswerIndex": 1,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q060",
+            "topicId": "basicHard",
+            "content": "Giá trị của result là bao nhiêu?\nint a = 12;\nint b = 5;\nint result = (a % b == 2) ? a / b + b * 3 : a - b;",
+            "knowledgeGroup": "Kết hợp biến và biểu thức",
+            "difficulty": "hard",
+            "timeLimitSeconds": 50,
+            "answers": [
+                "14",
+                "15",
+                "17",
+                "20"
+            ],
+            "correctAnswerIndex": 2,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q061",
+            "topicId": "ifElseEasy",
+            "content": "Điều kiện nào kiểm tra x khác 0?",
+            "knowledgeGroup": "Câu lệnh if else cơ bản",
+            "difficulty": "easy",
+            "timeLimitSeconds": 30,
+            "answers": [
+                "x = 0",
+                "x != 0",
+                "x <> 0",
+                "x not 0"
+            ],
+            "correctAnswerIndex": 1,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q062",
+            "topicId": "ifElseEasy",
+            "content": "Nếu x bằng 4, điều kiện if (x >= 4) có kết quả thế nào?",
+            "knowledgeGroup": "Câu lệnh if else cơ bản",
+            "difficulty": "easy",
+            "timeLimitSeconds": 30,
+            "answers": [
+                "Đúng",
+                "Sai",
+                "Báo lỗi",
+                "Không xác định"
+            ],
+            "correctAnswerIndex": 0,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q063",
+            "topicId": "ifElseEasy",
+            "content": "Trong cấu trúc if...else, nhánh if chạy khi nào?",
+            "knowledgeGroup": "Câu lệnh if else cơ bản",
+            "difficulty": "easy",
+            "timeLimitSeconds": 30,
+            "answers": [
+                "Điều kiện đúng",
+                "Điều kiện sai",
+                "Luôn chạy",
+                "Chỉ chạy cuối chương trình"
+            ],
+            "correctAnswerIndex": 0,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q064",
+            "topicId": "ifElseEasy",
+            "content": "Toán tử nào biểu thị “nhỏ hơn hoặc bằng” trong C?",
+            "knowledgeGroup": "Câu lệnh if else cơ bản",
+            "difficulty": "easy",
+            "timeLimitSeconds": 30,
+            "answers": [
+                "=<",
+                "<=",
+                "==",
+                "=>"
+            ],
+            "correctAnswerIndex": 1,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q065",
+            "topicId": "ifElseEasy",
+            "content": "Đoạn lệnh in ra gì?\nint x = 2;\nif (x < 5) printf(\"A\");",
+            "knowledgeGroup": "Câu lệnh if else cơ bản",
+            "difficulty": "easy",
+            "timeLimitSeconds": 30,
+            "answers": [
+                "A",
+                "2",
+                "Không in gì",
+                "Báo lỗi"
+            ],
+            "correctAnswerIndex": 0,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q066",
+            "topicId": "ifElseMedium",
+            "content": "Kết quả được in ra là gì?\nint x = 5;\nif (x > 5) printf(\"A\");\nelse printf(\"B\");",
+            "knowledgeGroup": "Điều kiện và else if",
+            "difficulty": "medium",
+            "timeLimitSeconds": 40,
+            "answers": [
+                "A",
+                "B",
+                "AB",
+                "Không in gì"
+            ],
+            "correctAnswerIndex": 1,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q067",
+            "topicId": "ifElseMedium",
+            "content": "Với x = 7, đoạn lệnh in ra gì?\nif (x < 0) printf(\"A\");\nelse if (x < 10) printf(\"B\");\nelse printf(\"C\");",
+            "knowledgeGroup": "Điều kiện và else if",
+            "difficulty": "medium",
+            "timeLimitSeconds": 40,
+            "answers": [
+                "A",
+                "B",
+                "C",
+                "AB"
+            ],
+            "correctAnswerIndex": 1,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q068",
+            "topicId": "ifElseMedium",
+            "content": "Biểu thức nào đúng khi x nằm ngoài khoảng từ 1 đến 5?",
+            "knowledgeGroup": "Điều kiện và else if",
+            "difficulty": "medium",
+            "timeLimitSeconds": 40,
+            "answers": [
+                "x >= 1 && x <= 5",
+                "x < 1 || x > 5",
+                "x > 1 && x < 5",
+                "x == 1 || x == 5"
+            ],
+            "correctAnswerIndex": 1,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q069",
+            "topicId": "ifElseMedium",
+            "content": "Đoạn lệnh in ra gì khi a = 3 và b = 8?\nif (a > 5 || b > 5) printf(\"OK\");\nelse printf(\"NO\");",
+            "knowledgeGroup": "Điều kiện và else if",
+            "difficulty": "medium",
+            "timeLimitSeconds": 40,
+            "answers": [
+                "OK",
+                "NO",
+                "OKNO",
+                "Không in gì"
+            ],
+            "correctAnswerIndex": 0,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q070",
+            "topicId": "ifElseMedium",
+            "content": "Điều kiện nào kiểm tra x là số dương và chẵn?",
+            "knowledgeGroup": "Điều kiện và else if",
+            "difficulty": "medium",
+            "timeLimitSeconds": 40,
+            "answers": [
+                "x > 0 || x % 2 == 0",
+                "x > 0 && x % 2 == 0",
+                "x < 0 && x % 2 == 0",
+                "x == 0 && x > 0"
+            ],
+            "correctAnswerIndex": 1,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q071",
+            "topicId": "ifElseHard",
+            "content": "Kết quả phân loại nào được in ra?\nint score = 82;\nint attendance = 90;\nif (score >= 80) {\n    if (attendance >= 95) printf(\"A\");\n    else if (attendance >= 80) printf(\"B\");\n    else printf(\"C\");\n} else printf(\"D\");",
+            "knowledgeGroup": "Điều kiện kết hợp và lồng nhau",
+            "difficulty": "hard",
+            "timeLimitSeconds": 50,
+            "answers": [
+                "B",
+                "A",
+                "AB",
+                "Không in gì"
+            ],
+            "correctAnswerIndex": 0,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q072",
+            "topicId": "ifElseHard",
+            "content": "Chuỗi nào được in ra?\nint a = 6;\nint b = 4;\nint c = 2;\nif (a > b && b > c) printf(\"1\");\nif (a + b < c || a - c > b) printf(\"2\");\nelse printf(\"3\");",
+            "knowledgeGroup": "Điều kiện kết hợp và lồng nhau",
+            "difficulty": "hard",
+            "timeLimitSeconds": 50,
+            "answers": [
+                "1",
+                "3",
+                "13",
+                "12"
+            ],
+            "correctAnswerIndex": 2,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q073",
+            "topicId": "ifElseHard",
+            "content": "Ký tự nào được in ra?\nint x = 3;\nint y = 8;\nif (!(x < 5 || y < 7)) printf(\"A\");\nelse if (x < 5 && y >= 7) printf(\"B\");\nelse printf(\"C\");",
+            "knowledgeGroup": "Điều kiện kết hợp và lồng nhau",
+            "difficulty": "hard",
+            "timeLimitSeconds": 50,
+            "answers": [
+                "A",
+                "B",
+                "C",
+                "Không in gì"
+            ],
+            "correctAnswerIndex": 1,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q074",
+            "topicId": "ifElseHard",
+            "content": "Ký tự nào được in ra?\nint a = 18;\nint b = 12;\nint c = 5;\nif (a % 2 == 0) {\n    if (b % 3 == 0) {\n        if (a - b > c) printf(\"A\");\n        else printf(\"B\");\n    } else printf(\"C\");\n} else printf(\"D\");",
+            "knowledgeGroup": "Điều kiện kết hợp và lồng nhau",
+            "difficulty": "hard",
+            "timeLimitSeconds": 50,
+            "answers": [
+                "A",
+                "B",
+                "C",
+                "Không in gì"
+            ],
+            "correctAnswerIndex": 0,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q075",
+            "topicId": "ifElseHard",
+            "content": "Ký tự nào được in ra?\nint n = 20;\nif (n % 2 == 0 && n % 3 == 0) printf(\"A\");\nelse if (n % 2 == 0 && n % 5 == 0) printf(\"B\");\nelse if (n % 3 == 0 || n % 5 == 0) printf(\"C\");\nelse printf(\"D\");",
+            "knowledgeGroup": "Điều kiện kết hợp và lồng nhau",
+            "difficulty": "hard",
+            "timeLimitSeconds": 50,
+            "answers": [
+                "A",
+                "B",
+                "C",
+                "D"
+            ],
+            "correctAnswerIndex": 1,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q076",
+            "topicId": "loopEasy",
+            "content": "Vòng lặp nào phù hợp khi biết trước số lần lặp?",
+            "knowledgeGroup": "Vòng lặp for và while cơ bản",
+            "difficulty": "easy",
+            "timeLimitSeconds": 30,
+            "answers": [
+                "for",
+                "if",
+                "switch",
+                "return"
+            ],
+            "correctAnswerIndex": 0,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q077",
+            "topicId": "loopEasy",
+            "content": "Vòng lặp while kiểm tra điều kiện vào thời điểm nào?",
+            "knowledgeGroup": "Vòng lặp for và while cơ bản",
+            "difficulty": "easy",
+            "timeLimitSeconds": 30,
+            "answers": [
+                "Trước khi chạy thân vòng lặp",
+                "Sau khi chạy thân vòng lặp",
+                "Chỉ một lần khi kết thúc",
+                "Không kiểm tra điều kiện"
+            ],
+            "correctAnswerIndex": 0,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q078",
+            "topicId": "loopEasy",
+            "content": "Lệnh i-- thực hiện thao tác nào?",
+            "knowledgeGroup": "Vòng lặp for và while cơ bản",
+            "difficulty": "easy",
+            "timeLimitSeconds": 30,
+            "answers": [
+                "Tăng i lên 1",
+                "Giảm i đi 1",
+                "Gán i bằng 0",
+                "Nhân i với 2"
+            ],
+            "correctAnswerIndex": 1,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q079",
+            "topicId": "loopEasy",
+            "content": "Vòng lặp sau chạy bao nhiêu lần?\nfor (int i = 0; i < 4; i++) {\n    printf(\"*\");\n}",
+            "knowledgeGroup": "Vòng lặp for và while cơ bản",
+            "difficulty": "easy",
+            "timeLimitSeconds": 30,
+            "answers": [
+                "3",
+                "4",
+                "5",
+                "0"
+            ],
+            "correctAnswerIndex": 1,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q080",
+            "topicId": "loopEasy",
+            "content": "Vòng lặp do...while kiểm tra điều kiện sau khi nào?",
+            "knowledgeGroup": "Vòng lặp for và while cơ bản",
+            "difficulty": "easy",
+            "timeLimitSeconds": 30,
+            "answers": [
+                "Sau khi chạy thân vòng lặp",
+                "Trước khi chạy thân vòng lặp",
+                "Trước khi vào hàm main",
+                "Không bao giờ"
+            ],
+            "correctAnswerIndex": 0,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q081",
+            "topicId": "loopMedium",
+            "content": "Đoạn lệnh in ra dãy nào?\nfor (int i = 1; i <= 3; i++) {\n    printf(\"%d\", i);\n}",
+            "knowledgeGroup": "Tính toán trong vòng lặp",
+            "difficulty": "medium",
+            "timeLimitSeconds": 40,
+            "answers": [
+                "123",
+                "012",
+                "1234",
+                "321"
+            ],
+            "correctAnswerIndex": 0,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q082",
+            "topicId": "loopMedium",
+            "content": "Giá trị của sum sau vòng lặp là bao nhiêu?\nint sum = 0;\nfor (int i = 1; i <= 4; i++) {\n    sum += i;\n}",
+            "knowledgeGroup": "Tính toán trong vòng lặp",
+            "difficulty": "medium",
+            "timeLimitSeconds": 40,
+            "answers": [
+                "6",
+                "10",
+                "4",
+                "8"
+            ],
+            "correctAnswerIndex": 1,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q083",
+            "topicId": "loopMedium",
+            "content": "Vòng lặp kết thúc với x bằng bao nhiêu?\nint x = 1;\nwhile (x < 6) {\n    x += 2;\n}",
+            "knowledgeGroup": "Tính toán trong vòng lặp",
+            "difficulty": "medium",
+            "timeLimitSeconds": 40,
+            "answers": [
+                "5",
+                "6",
+                "7",
+                "8"
+            ],
+            "correctAnswerIndex": 2,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q084",
+            "topicId": "loopMedium",
+            "content": "Vòng lặp sau chạy thân vòng lặp bao nhiêu lần?\nfor (int i = 8; i >= 2; i -= 2) {\n    printf(\"x\");\n}",
+            "knowledgeGroup": "Tính toán trong vòng lặp",
+            "difficulty": "medium",
+            "timeLimitSeconds": 40,
+            "answers": [
+                "3",
+                "4",
+                "5",
+                "6"
+            ],
+            "correctAnswerIndex": 1,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q085",
+            "topicId": "loopMedium",
+            "content": "Giá trị của n sau khi chạy đoạn lệnh là gì?\nint n = 0;\nint i = 1;\nwhile (i <= 3) {\n    n += i;\n    i++;\n}",
+            "knowledgeGroup": "Tính toán trong vòng lặp",
+            "difficulty": "medium",
+            "timeLimitSeconds": 40,
+            "answers": [
+                "3",
+                "6",
+                "4",
+                "1"
+            ],
+            "correctAnswerIndex": 1,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q086",
+            "topicId": "loopHard",
+            "content": "Giá trị cuối của total là bao nhiêu?\nint total = 0;\nfor (int i = 1; i <= 3; i++) {\n    for (int j = 1; j <= 3; j++) {\n        if (i == j) {\n            continue;\n        }\n        total += i + j;\n    }\n}",
+            "knowledgeGroup": "Vòng lặp lồng nhau và điều khiển vòng lặp",
+            "difficulty": "hard",
+            "timeLimitSeconds": 50,
+            "answers": [
+                "20",
+                "22",
+                "24",
+                "26"
+            ],
+            "correctAnswerIndex": 2,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q087",
+            "topicId": "loopHard",
+            "content": "Giá trị cuối của sum là bao nhiêu?\nint sum = 0;\nfor (int i = 1; i <= 5; i++) {\n    if (i % 2 == 0) continue;\n    for (int j = 1; j <= i; j++) {\n        if (j == 4) break;\n        sum += j;\n    }\n}",
+            "knowledgeGroup": "Vòng lặp lồng nhau và điều khiển vòng lặp",
+            "difficulty": "hard",
+            "timeLimitSeconds": 50,
+            "answers": [
+                "11",
+                "13",
+                "15",
+                "17"
+            ],
+            "correctAnswerIndex": 1,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q088",
+            "topicId": "loopHard",
+            "content": "Giá trị cuối của count là bao nhiêu?\nint count = 0;\nfor (int i = 0; i < 4; i++) {\n    for (int j = 0; j < 4; j++) {\n        if (i + j == 4) break;\n        count++;\n    }\n}",
+            "knowledgeGroup": "Vòng lặp lồng nhau và điều khiển vòng lặp",
+            "difficulty": "hard",
+            "timeLimitSeconds": 50,
+            "answers": [
+                "8",
+                "9",
+                "10",
+                "12"
+            ],
+            "correctAnswerIndex": 2,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q089",
+            "topicId": "loopHard",
+            "content": "Giá trị cuối của result là bao nhiêu?\nint result = 0;\nfor (int i = 1; i <= 4; i++) {\n    for (int j = 1; j <= 4; j++) {\n        if (j == 2) continue;\n        if (i + j > 5) break;\n        result += i + j;\n    }\n}",
+            "knowledgeGroup": "Vòng lặp lồng nhau và điều khiển vòng lặp",
+            "difficulty": "hard",
+            "timeLimitSeconds": 50,
+            "answers": [
+                "24",
+                "26",
+                "28",
+                "30"
+            ],
+            "correctAnswerIndex": 2,
+            "usageCount": 0
+        },
+        {
+            "questionId": "Q090",
+            "topicId": "loopHard",
+            "content": "Giá trị cuối của total là bao nhiêu?\nint i = 1;\nint total = 0;\nwhile (i <= 4) {\n    int j = 1;\n    while (j <= i) {\n        if ((i + j) % 3 == 0) {\n            j++;\n            continue;\n        }\n        total += i * j;\n        j++;\n    }\n    i++;\n}",
+            "knowledgeGroup": "Vòng lặp lồng nhau và điều khiển vòng lặp",
+            "difficulty": "hard",
+            "timeLimitSeconds": 50,
+            "answers": [
+                "40",
+                "44",
+                "46",
+                "48"
+            ],
+            "correctAnswerIndex": 2,
+            "usageCount": 0
+        }
+    ]
+}
