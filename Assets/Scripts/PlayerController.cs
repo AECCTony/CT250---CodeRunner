@@ -13,7 +13,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float dashSpeed = 20f;
     [SerializeField] private float dashDuration = 0.2f;
     [SerializeField] private float dashCooldown = 1f;
-    
+    private AudioManager audioManager;
     private Animator animator;
     private bool isGrounded;
     private bool ismovingGrounded;
@@ -30,6 +30,7 @@ public class PlayerController : MonoBehaviour
     {
         animator = GetComponent<Animator>();
         rb = GetComponent<Rigidbody2D>();
+        audioManager = FindAnyObjectByType<AudioManager>();
     }
     private void Update()
     {
@@ -61,6 +62,7 @@ public class PlayerController : MonoBehaviour
     {
         if (Keyboard.current.xKey.wasPressedThisFrame && (isGrounded || ismovingGrounded))
         {
+            audioManager.PlayJumpSound();
             rb.linearVelocity = new Vector2(rb.linearVelocity.x,jumpForce);
         }
         isGrounded = Physics2D.OverlapCircle(groundCheck.position, 0.2f, groundLayer);

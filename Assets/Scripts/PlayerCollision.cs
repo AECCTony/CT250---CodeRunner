@@ -3,10 +3,11 @@ using UnityEngine;
 public class PlayerCollision : MonoBehaviour
 {
     private PlayerHealth playerHealth;
-
+    private AudioManager audioManager;
     private void Awake()
     {
         playerHealth = GetComponent<PlayerHealth>();
+        audioManager = FindAnyObjectByType<AudioManager>();
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
@@ -16,6 +17,7 @@ public class PlayerCollision : MonoBehaviour
         if (collision.CompareTag("Chip"))
         {
             Destroy(collision.gameObject);
+            audioManager.PlayCoinSound();
             if (GameManager.Instance != null)
                 GameManager.Instance.PickChip(100);
         }
