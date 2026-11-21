@@ -26887,7 +26887,7 @@ PrefabInstance:
     - target: {fileID: 2371957363532174449, guid: 4d0b318f61ce13342af76019c471ac21, type: 3}
       propertyPath: dashClip
       value: 
-      objectReference: {fileID: 8300000, guid: 4754313922a7872419847619ea57b418, type: 3}
+      objectReference: {fileID: 8300000, guid: bcb986fb33a0a754daa389337a805aca, type: 3}
     - target: {fileID: 2371957363532174449, guid: 4d0b318f61ce13342af76019c471ac21, type: 3}
       propertyPath: hurtClip
       value: 
