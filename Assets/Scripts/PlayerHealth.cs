@@ -2,8 +2,6 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-
-
 public class PlayerHealth : MonoBehaviour
 {
     [Header("Health")]
@@ -35,7 +33,6 @@ public class PlayerHealth : MonoBehaviour
 
     void Start()
     {
-        // Lấy máu từ GameManager khi load màn mới
         if (GameManager.Instance != null)
         {
             maxHealth = GameManager.Instance.maxPlayerHealth;
@@ -71,12 +68,18 @@ public class PlayerHealth : MonoBehaviour
             GameManager.Instance.currentPlayerHealth = health;
 
         if (health == 0)
+        {
             HandleDie();
+        }
         else
+        {
+            if (AudioManager.Instance != null)
+                AudioManager.Instance.PlayhurtSound();
+
             StartCoroutine(Flash());
+        }
     }
 
-    // Chỉ để hiển thị hiệu ứng nhấp nháy
     private IEnumerator Flash()
     {
         while (Time.time < invulnerableUntil)
@@ -94,7 +97,6 @@ public class PlayerHealth : MonoBehaviour
         StopAllCoroutines();
         if (spriteRend != null) spriteRend.enabled = true;
 
-        // Dừng di chuyển ngang, khóa trục X nhưng vẫn rơi xuống đất
         rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
         rb.gravityScale = 1f; // đổi lại nếu gravity gốc của bạn khác 1
         rb.constraints = RigidbodyConstraints2D.FreezePositionX
@@ -103,6 +105,10 @@ public class PlayerHealth : MonoBehaviour
         PlayerController movement = GetComponent<PlayerController>();
         if (movement != null) movement.enabled = false;
 
+        // Tiếng chết đi kèm animation Die
+        if (AudioManager.Instance != null)
+            AudioManager.Instance.PlaydieSound();
+
         if (animator != null) animator.SetTrigger("Die");
 
         StartCoroutine(RestartAfterDie());
@@ -110,7 +116,6 @@ public class PlayerHealth : MonoBehaviour
 
     private IEnumerator RestartAfterDie()
     {
-        // Chờ animation Die chạy xong
         yield return new WaitForSeconds(restartDelay);
 
         if (GameManager.Instance != null)
@@ -118,6 +123,4 @@ public class PlayerHealth : MonoBehaviour
         else
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
-
-
 }
