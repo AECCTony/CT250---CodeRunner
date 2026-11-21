@@ -13,6 +13,11 @@ public class MainMenu : MonoBehaviour
     public void ReturnMenu()
     {
         SceneManager.LoadScene("Main Menu");
-        Time.timeScale = 1;
+        //Time.timeScale = 1;
     }
+    public void LeaderBoard()
+    {
+
+    }
+
 }

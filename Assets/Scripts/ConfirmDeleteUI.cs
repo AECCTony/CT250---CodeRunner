@@ -37,7 +37,7 @@ public class ConfirmDeleteUI : MonoBehaviour
 
         if (messageText != null)
         {
-            messageText.text = $"Bạn có chắc chắn muốn xóa dữ liệu ở Slot {slot.slotNumber} không?";
+            messageText.text = $"Bạn có muốn xóa dữ liệu ở Slot {slot.slotNumber} không?";
         }
 
         if (confirmPanel != null)
