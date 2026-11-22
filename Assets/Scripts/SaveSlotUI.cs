@@ -38,10 +38,10 @@ public class SlotUI : MonoBehaviour
 
         if (data != null)
         {
-            slotInfoText.text = $"Slot {slotNumber}\n" +
-                $"Tên: {data.playerName}\n" +
+            slotInfoText.text = $"Tên: {data.playerName}\n" +
                 $"Màn: {data.sceneName}\n" +
-                $"Điểm: {data.score}";
+                $"Điểm: {data.score}\n" +
+                $"Thời gian: {GameManager.FormatTime(data.playTime)}";
 
             if (deleteButton != null)
                 deleteButton.gameObject.SetActive(true);

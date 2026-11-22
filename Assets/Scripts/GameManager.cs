@@ -15,13 +15,20 @@ public class SaveData
     public int currentPlayerHealth;
     public int maxPlayerHealth;
     public string playerName;
+    public float playTime;
 }
+
 
 public class GameManager : MonoBehaviour
 {
     [SerializeField] private TextMeshProUGUI chipText;
     [SerializeField] private TextMeshProUGUI levelText;
     [SerializeField] private TextMeshProUGUI scoreText;
+
+    [Header("Play Time")]
+    [SerializeField] private string mainMenuSceneName = "Main Menu";
+    private float playTime;          // giây
+    private bool isTimerRunning;
 
     private int chipcount;
     private int score;
@@ -76,6 +83,9 @@ public class GameManager : MonoBehaviour
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
+        // Chỉ đếm giờ khi đang ở trong màn chơi
+        isTimerRunning = scene.name != mainMenuSceneName;
+
         FindUIReferences();
         UpdateChip();
         UpdateScore();
@@ -98,6 +108,31 @@ public class GameManager : MonoBehaviour
 
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
+    //Bộ đếm thời gian chơi game----------------------------------------------------------------
+    private void Update()
+    {
+        if (Instance != this) return;
+
+        // Time.deltaTime = 0 khi pause (timeScale = 0), nên thời gian tạm dừng không bị tính
+        if (isTimerRunning)
+            playTime += Time.deltaTime;
+    }
+
+    public float GetPlayTime()
+    {
+        return playTime;
+    }
+
+    // Định dạng giây -> 00:00:00 (giờ:phút:giây)
+    public static string FormatTime(float seconds)
+    {
+        int total = Mathf.Max(0, Mathf.FloorToInt(seconds));
+        int h = total / 3600;
+        int m = (total % 3600) / 60;
+        int s = total % 60;
+        return $"{h:00}:{m:00}:{s:00}";
+    }
+    //----------------------------------------------------------------------------------------
 
     public void PickChip(int points)
     {
@@ -185,7 +220,8 @@ public class GameManager : MonoBehaviour
             score = score,
             currentPlayerHealth = currentPlayerHealth,
             maxPlayerHealth = maxPlayerHealth,
-            playerName = currentPlayerName
+            playerName = currentPlayerName,
+            playTime = playTime
         };
 
         string json = JsonUtility.ToJson(data, true);
@@ -210,6 +246,7 @@ public class GameManager : MonoBehaviour
         maxPlayerHealth = data.maxPlayerHealth;
         currentPlayerHealth = data.currentPlayerHealth;
         currentPlayerName = data.playerName;
+        playTime = data.playTime;
 
         SceneManager.LoadScene(data.sceneBuildIndex);
         return true;
@@ -231,6 +268,7 @@ public class GameManager : MonoBehaviour
         }
         chipcount = 0;
         score = 0;
+        playTime = 0f;
         chipAtLevelStart = 0;
         scoreAtLevelStart = 0;
         currentPlayerHealth = maxPlayerHealth;
