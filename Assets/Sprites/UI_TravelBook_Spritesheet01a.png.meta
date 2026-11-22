@@ -745,10 +745,10 @@ TextureImporter:
       name: UI_TravelBook_Spritesheet01a_19
       rect:
         serializedVersion: 2
-        x: 64
-        y: 294
-        width: 64
-        height: 21
+        x: 65
+        y: 310
+        width: 62
+        height: 4
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1973,6 +1973,50 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: UI_TravelBook_Spritesheet01a_75
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 295
+        width: 30
+        height: 2
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b906fd806a752164e8d1b39ea7030a5e
+      internalID: 612235605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_TravelBook_Spritesheet01a_76
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 295
+        width: 30
+        height: 2
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e498ca561bfb724ca1e8fcdf49c28a3
+      internalID: 1271079467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -2060,6 +2104,8 @@ TextureImporter:
       UI_TravelBook_Spritesheet01a_72: 440659322342832948
       UI_TravelBook_Spritesheet01a_73: 860274235407915612
       UI_TravelBook_Spritesheet01a_74: -1678856124046620459
+      UI_TravelBook_Spritesheet01a_75: 612235605
+      UI_TravelBook_Spritesheet01a_76: 1271079467
       UI_TravelBook_Spritesheet01a_8: 7260228440296810101
       UI_TravelBook_Spritesheet01a_9: -8858865788211059562
   mipmapLimitGroupName: 
