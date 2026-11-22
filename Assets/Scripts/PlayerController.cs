@@ -25,7 +25,8 @@ public class PlayerController : MonoBehaviour
     private float dashTimeLeft;
     private float lastDashTime;
     private float originalGravity;
-
+    //Pause 
+    private PauseMenu pauseMenu;
     private void Awake()
     {
         animator = GetComponent<Animator>();
@@ -34,7 +35,9 @@ public class PlayerController : MonoBehaviour
     }
     private void Update()
     {
-        
+        HandlePause();
+        if (PauseMenu.IsPaused) return; // skip everything while paused
+
         HandleMovement();
         HandleJump();
         UpdateAnimation();
@@ -101,6 +104,18 @@ public class PlayerController : MonoBehaviour
             }
         }
     }
+    private void HandlePause()
+    {
+        if (Keyboard.current.escapeKey.wasPressedThisFrame ||
+            Keyboard.current.pKey.wasPressedThisFrame)
+        {
+            if (PauseMenu.Instance != null)
+                PauseMenu.Instance.TogglePause();
+            else
+                Debug.LogWarning("No PauseMenu found in this scene. Is the script on an active object?");
+        }
+    }
+
     private void UpdateAnimation()
     {
         bool isRunning = Mathf.Abs(rb.linearVelocity.x) > 0.1f;
