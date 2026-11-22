@@ -13,7 +13,9 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private AudioClip backGroundClip;
     [SerializeField] private AudioClip jumpClip;
     [SerializeField] private AudioClip coinClip;
-
+    [SerializeField] private AudioClip dashClip;
+    [SerializeField] private AudioClip hurtClip;
+    [SerializeField] private AudioClip dieClip;
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -69,7 +71,21 @@ public class AudioManager : MonoBehaviour
         if (effectAudioSource != null && jumpClip != null)
             effectAudioSource.PlayOneShot(jumpClip);
     }
-
+    public void PlayDashSound()
+    {
+        if (effectAudioSource != null && dashClip != null)
+            effectAudioSource.PlayOneShot(dashClip);
+    }
+    public void PlayHurtSound()
+    {
+        if (effectAudioSource != null && hurtClip != null)
+            effectAudioSource.PlayOneShot(hurtClip);
+    }
+    public void PlayDieSound()
+    {
+        if (effectAudioSource != null && dieClip != null)
+            effectAudioSource.PlayOneShot(dieClip);
+    }
     public void SetMusicVolume(float volume)
     {
         if (backgroundAudioSource != null)

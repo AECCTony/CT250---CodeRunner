@@ -87,6 +87,7 @@ public class PlayerController : MonoBehaviour
             if (dashTimeLeft > 0)
             {
                 // Dash in the direction the player is currently facing (based on localScale)
+                audioManager.PlayDashSound();
                 float dashDirection = Mathf.Sign(transform.localScale.x);
                 rb.linearVelocity = new Vector2(dashDirection * dashSpeed, 0f);
                 dashTimeLeft -= Time.deltaTime;
