@@ -132,6 +132,21 @@ public class GameManager : MonoBehaviour
         int s = total % 60;
         return $"{h:00}:{m:00}:{s:00}";
     }
+    //Cho leaderboard
+    public int GetScore()
+    {
+        return score;
+    }
+
+    public string GetPlayerName()
+    {
+        return currentPlayerName;
+    }
+
+    public void StopTimer()
+    {
+        isTimerRunning = false;
+    }
     //----------------------------------------------------------------------------------------
 
     public void PickChip(int points)
