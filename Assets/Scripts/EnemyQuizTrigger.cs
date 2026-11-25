@@ -1,5 +1,4 @@
 using System.Collections;
-using System.Collections;
 using UnityEngine;
 
 public class EnemyQuizTrigger : MonoBehaviour
@@ -8,6 +7,11 @@ public class EnemyQuizTrigger : MonoBehaviour
     [Tooltip("Ví dụ: loop, basic, ifElse")]
     [SerializeField] private string questionTopic = "loop";
     [SerializeField] private QuestionDifficulty questionDifficulty = QuestionDifficulty.Easy;
+
+    [Header("Boss")]
+    [SerializeField] private bool isBoss;
+    [SerializeField, Min(1)] private int bossQuestionCount = 5;
+    [SerializeField, Min(1f)] private float bossTimeLimit = 30f;
 
     [Header("Question")]
     [TextArea(2, 4)]
@@ -25,43 +29,55 @@ public class EnemyQuizTrigger : MonoBehaviour
     private bool hasTriggered = false;
     private QuestionData selectedQuestion;
 
-  private void OnTriggerEnter2D(Collider2D other)
+    public bool IsBoss => isBoss;
+    public int BossQuestionCount => Mathf.Max(1, bossQuestionCount);
+    public float BossTimeLimit => Mathf.Max(1f, bossTimeLimit);
+
+    private void OnTriggerEnter2D(Collider2D other)
     {
-    if (hasTriggered) return;
+        if (hasTriggered) return;
 
-    if (!other.CompareTag("Player")) return;
+        if (!other.CompareTag("Player")) return;
 
-    if (QuizManager.Instance == null) return;
+        if (QuizManager.Instance == null) return;
 
-    if (QuestionBank.Instance == null)
-    {
-        Debug.LogError("Không tìm thấy QuestionBank!");
-        return;
+        if (!LoadNextQuestion())
+            return;
+
+        if (QuizManager.Instance.ShowQuiz(this))
+            hasTriggered = true;
     }
 
-    // Chỉ lấy câu hỏi nếu quái chưa có câu hỏi
-    if (selectedQuestion == null)
+    public bool LoadNextQuestion()
     {
+        if (QuestionBank.Instance == null)
+        {
+            Debug.LogError("Không tìm thấy QuestionBank!");
+            return false;
+        }
+
         selectedQuestion = QuestionBank.Instance.GetRandomQuestion(
             questionTopic,
             questionDifficulty.ToString().ToLowerInvariant()
         );
 
         if (selectedQuestion == null)
-            return;
+            return false;
+
+        if (selectedQuestion.answers == null ||
+            selectedQuestion.answers.Length != 4 ||
+            selectedQuestion.correctAnswerIndex < 0 ||
+            selectedQuestion.correctAnswerIndex >= 4)
+        {
+            Debug.LogError("Invalid question data for enemy quiz.");
+            return false;
+        }
 
         selectedQuestion.usageCount++;
-    }
-
-    // Sử dụng lại câu hỏi đã lưu
-    question = selectedQuestion.content;
-    answers = selectedQuestion.answers;
-    correctAnswerIndex = selectedQuestion.correctAnswerIndex;
-
-    if (QuizManager.Instance.ShowQuiz(this))
-    {
-        hasTriggered = true;
-    }
+        question = selectedQuestion.content;
+        answers = selectedQuestion.answers;
+        correctAnswerIndex = selectedQuestion.correctAnswerIndex;
+        return true;
     }
 
     public void ResetQuiz()

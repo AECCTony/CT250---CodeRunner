@@ -11,10 +11,12 @@ public class QuizManager : MonoBehaviour
 
     // Event thông báo khi Player trả lời sai
     public static event Action<int> OnWrongAnswer;
+    public static event Action<int> OnBossWrongAnswer;
 
     [Header("Quiz UI")]
     [SerializeField] private GameObject quizPanel;
     [SerializeField] private TMP_Text questionText;
+    [SerializeField] private TMP_Text timerText;
     [SerializeField] private Button[] answerButtons;
 
     [Header("Settings")]
@@ -29,6 +31,9 @@ public class QuizManager : MonoBehaviour
     private EnemyQuizTrigger currentEnemy;
     private bool answered;
     private float previousTimeScale;
+    private bool bossQuiz;
+    private int bossQuestionNumber;
+    private float bossTimeRemaining;
 
     private void Awake()
     {
@@ -59,8 +64,22 @@ public class QuizManager : MonoBehaviour
 
         currentEnemy = enemy;
         answered = false;
+        bossQuiz = enemy.IsBoss;
+        bossQuestionNumber = 1;
+        bossTimeRemaining = enemy.BossTimeLimit;
 
-        questionText.text = enemy.question;
+        DisplayQuestion();
+        quizPanel.SetActive(true);
+
+        previousTimeScale = Time.timeScale;
+        Time.timeScale = 0f;
+
+        return true;
+    }
+
+    private void DisplayQuestion()
+    {
+        questionText.text = currentEnemy.question;
 
         for (int i = 0; i < 4; i++)
         {
@@ -72,7 +91,7 @@ public class QuizManager : MonoBehaviour
             button.image.color = normalColor;
 
             button.GetComponentInChildren<TMP_Text>().text =
-                enemy.answers[i];
+                currentEnemy.answers[i];
 
             button.onClick.RemoveAllListeners();
             button.onClick.AddListener(
@@ -80,12 +99,34 @@ public class QuizManager : MonoBehaviour
             );
         }
 
-        quizPanel.SetActive(true);
+        UpdateBossTimerDisplay();
+    }
 
-        previousTimeScale = Time.timeScale;
-        Time.timeScale = 0f;
+    private void Update()
+    {
+        if (!bossQuiz || answered || currentEnemy == null)
+            return;
 
-        return true;
+        bossTimeRemaining -= Time.unscaledDeltaTime;
+        UpdateBossTimerDisplay();
+
+        if (bossTimeRemaining <= 0f)
+            CompleteAnswer(false, -1);
+    }
+
+    private void UpdateBossTimerDisplay()
+    {
+        if (!bossQuiz || currentEnemy == null)
+            return;
+
+        string timer = "Câu " + bossQuestionNumber + "/" +
+                       currentEnemy.BossQuestionCount + " - " +
+                       Mathf.CeilToInt(bossTimeRemaining) + "s";
+
+        if (timerText != null)
+            timerText.text = timer;
+        else
+            questionText.text = currentEnemy.question + "\n" + timer;
     }
 
     private void CheckAnswer(int selectedIndex)
@@ -93,13 +134,20 @@ public class QuizManager : MonoBehaviour
         if (answered || currentEnemy == null)
             return;
 
+        bool isCorrect = selectedIndex == currentEnemy.correctAnswerIndex;
+        CompleteAnswer(isCorrect, selectedIndex);
+    }
+
+    private void CompleteAnswer(bool isCorrect, int selectedIndex)
+    {
+        if (answered || currentEnemy == null)
+            return;
+
         answered = true;
 
-        bool isCorrect =
-            selectedIndex == currentEnemy.correctAnswerIndex;
-
-        answerButtons[selectedIndex].image.color =
-            isCorrect ? correctColor : wrongColor;
+        if (selectedIndex >= 0)
+            answerButtons[selectedIndex].image.color =
+                isCorrect ? correctColor : wrongColor;
 
         foreach (Button button in answerButtons)
             button.interactable = false;
@@ -112,29 +160,57 @@ public class QuizManager : MonoBehaviour
         yield return new WaitForSecondsRealtime(resultDelay);
 
         EnemyQuizTrigger enemy = currentEnemy;
-        currentEnemy = null;
-
-        quizPanel.SetActive(false);
-        Time.timeScale = previousTimeScale;
-
-        if (isCorrect)
+        if (enemy == null)
         {
-            if (enemy != null)
+            EndQuiz();
+            yield break;
+        }
+
+        if (!isCorrect)
+        {
+            if (bossQuiz)
+                OnBossWrongAnswer?.Invoke(wrongAnswerDamage);
+            else
+                OnWrongAnswer?.Invoke(wrongAnswerDamage);
+        }
+
+        if (bossQuiz && bossQuestionNumber < enemy.BossQuestionCount)
+        {
+            if (enemy.LoadNextQuestion())
             {
-                enemy.Die();
-                GameManager.Instance.KillEnemy(100, 1);
+                bossQuestionNumber++;
+                bossTimeRemaining = enemy.BossTimeLimit;
+                answered = false;
+                DisplayQuestion();
+                yield break;
             }
-                
+
+            Debug.LogError("Boss quiz ended because another question could not be loaded.");
+            EndQuiz();
+            enemy.ResetQuiz();
+            yield break;
+        }
+
+        bool defeatedBoss = bossQuiz;
+        EndQuiz();
+        if (defeatedBoss || isCorrect)
+        {
+            enemy.Die();
+            if (GameManager.Instance != null)
+                GameManager.Instance.KillEnemy(100, 1);
         }
         else
-        {
-            // Thông báo cho hệ thống máu của Player
-            OnWrongAnswer?.Invoke(wrongAnswerDamage);
+            enemy.ResetQuiz();
+    }
 
-  
-            if (enemy != null)
-                enemy.ResetQuiz();
-        }
+    private void EndQuiz()
+    {
+        currentEnemy = null;
+        quizPanel.SetActive(false);
+        Time.timeScale = previousTimeScale;
+        bossQuiz = false;
+        if (timerText != null)
+            timerText.text = string.Empty;
     }
 
     private void OnDestroy()

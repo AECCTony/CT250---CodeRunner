@@ -45,8 +45,22 @@ public class PlayerHealth : MonoBehaviour
         }
     }
 
-    private void OnEnable() { QuizManager.OnWrongAnswer += TakeDamage; }
-    private void OnDisable() { QuizManager.OnWrongAnswer -= TakeDamage; }
+    private void OnEnable()
+    {
+        QuizManager.OnWrongAnswer += TakeDamage;
+        QuizManager.OnBossWrongAnswer += TakeBossDamage;
+    }
+
+    private void OnDisable()
+    {
+        QuizManager.OnWrongAnswer -= TakeDamage;
+        QuizManager.OnBossWrongAnswer -= TakeBossDamage;
+    }
+
+    private void TakeBossDamage(int damage)
+    {
+        TakeDamage(damage, true);
+    }
 
     // Dùng cho bẫy, quiz... (tôn trọng thời gian bất tử)
     public void TakeDamage(int damage)
