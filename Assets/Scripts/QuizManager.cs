@@ -44,6 +44,15 @@ public class QuizManager : MonoBehaviour
         }
 
         Instance = this;
+        if (timerText != null)
+        {
+            RectTransform timerRect = timerText.rectTransform;
+            timerRect.anchorMin = Vector2.one;
+            timerRect.anchorMax = Vector2.one;
+            timerRect.pivot = Vector2.one;
+            timerRect.anchoredPosition = new Vector2(-24f, -24f);
+            timerText.gameObject.SetActive(false);
+        }
         quizPanel.SetActive(false);
     }
 
@@ -124,7 +133,10 @@ public class QuizManager : MonoBehaviour
                        Mathf.CeilToInt(bossTimeRemaining) + "s";
 
         if (timerText != null)
+        {
+            timerText.gameObject.SetActive(true);
             timerText.text = timer;
+        }
         else
             questionText.text = currentEnemy.question + "\n" + timer;
     }
@@ -174,6 +186,9 @@ public class QuizManager : MonoBehaviour
                 OnWrongAnswer?.Invoke(wrongAnswerDamage);
         }
 
+        if (currentEnemy != enemy)
+            yield break;
+
         if (bossQuiz && bossQuestionNumber < enemy.BossQuestionCount)
         {
             if (enemy.LoadNextQuestion())
@@ -210,7 +225,22 @@ public class QuizManager : MonoBehaviour
         Time.timeScale = previousTimeScale;
         bossQuiz = false;
         if (timerText != null)
+        {
             timerText.text = string.Empty;
+            timerText.gameObject.SetActive(false);
+        }
+    }
+
+    public void AbortBossQuiz()
+    {
+        if (!bossQuiz)
+            return;
+
+        EnemyQuizTrigger enemy = currentEnemy;
+        StopAllCoroutines();
+        if (enemy != null)
+            enemy.ResetQuiz();
+        EndQuiz();
     }
 
     private void OnDestroy()

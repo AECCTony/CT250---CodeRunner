@@ -103,6 +103,9 @@ public class PlayerHealth : MonoBehaviour
     {
         isDead = true;
 
+        if (QuizManager.Instance != null)
+            QuizManager.Instance.AbortBossQuiz();
+
         StopAllCoroutines();
         if (spriteRend != null) spriteRend.enabled = true;
 
