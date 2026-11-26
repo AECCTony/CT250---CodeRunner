@@ -9,5 +9,9 @@ public class Item : ScriptableObject
     public int itemPrice;
     public int effectValue;
     public Sprite itemIcon;
+
+    [Header("Book Settings")]
+    public string topicId;
+    
     [TextArea] public string description;
 }

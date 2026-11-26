@@ -1,0 +1,190 @@
+{
+  "books": [
+    {
+      "bookId": "if_else_01",
+      "chapterId": "if_else",
+      "bookTitle": "Toán tử so sánh và giá trị logic",
+      "pages": [
+        {
+          "pageTitle": "Khái niệm",
+          "theory": "TOÁN TỬ SO SÁNH\nDùng để so sánh hai giá trị. Phép so sánh trả về 1 nếu đúng, 0 nếu sai.\n\nGIÁ TRỊ LOGIC TRONG C\nTrong biểu thức điều kiện, 0 là sai; mọi giá trị khác 0 được xem là đúng.\n\nỨNG DỤNG\nDùng với if, else if, while và for.",
+          "example": "",
+          "note": ""
+        },
+        {
+          "pageTitle": "Các toán tử so sánh",
+          "theory": "==  Bằng nhau\n!=  Khác nhau\n>   Lớn hơn\n<   Nhỏ hơn\n>=  Lớn hơn hoặc bằng\n<=  Nhỏ hơn hoặc bằng\n\nVí dụ: a > b; a == b; a != b.\n\nLưu ý: = là phép gán; == là phép so sánh.",
+          "example": "",
+          "note": ""
+        },
+        {
+          "pageTitle": "Ví dụ C",
+          "theory": "",
+          "example": "#include <stdio.h>\n\nint main(void) {\n    int a = 10;\n    int b = 5;\n\n    printf(\"a > b: %d\", a > b);\n    printf(\"a == b: %d \", a == b);\n    printf(\"a != b: %d\", a != b);\n\n    return 0;\n}",
+          "note": ""
+        },
+        {
+          "pageTitle": "Giải thích và ghi nhớ",
+          "theory": "",
+          "example": "",
+          "note": "KẾT QUẢ CHƯƠNG TRÌNH\n\na > b: 1\na == b: 0\na != b: 1\n\nGIẢI THÍCH\n10 > 5 là đúng nên trả về 1.\n10 == 5 là sai nên trả về 0.\n10 != 5 là đúng nên trả về 1.\n\nGHI NHỚ\n- == dùng để so sánh bằng.\n- = dùng để gán giá trị.\n- Viết if (a = b) có thể làm đổi a."
+        }
+      ]
+    },
+    {
+      "bookId": "if_else_02",
+      "chapterId": "if_else",
+      "bookTitle": "Câu lệnh if",
+      "pages": [
+        {
+          "pageTitle": "Khái niệm if",
+          "theory": "Câu lệnh if cho phép thực hiện một khối lệnh chỉ khi điều kiện đúng.\n\nNếu điều kiện sai, khối if bị bỏ qua.\n\nSau đó chương trình tiếp tục các lệnh phía sau if.\n\nỨNG DỤNG\nKiểm tra điểm đạt, số dương, số lượng vật phẩm hoặc điều kiện mở cửa.",
+          "example": "",
+          "note": ""
+        },
+        {
+          "pageTitle": "Cú pháp if",
+          "theory": "CÚ PHÁP\nif (dieu_kien) {\n    // cac lenh khi dung\n}\n\nTRÌNH TỰ\n1. Tính biểu thức điều kiện.\n2. Nếu khác 0: chạy khối if.\n3. Nếu bằng 0: bỏ qua khối.\n4. Tiếp tục chương trình.\n\nCó thể bỏ {} cho một lệnh, nhưng nên giữ để dễ đọc.",
+          "example": "",
+          "note": ""
+        },
+        {
+          "pageTitle": "Ví dụ C",
+          "theory": "",
+          "example": "#include <stdio.h>\n\nint main(void) {\n    int diem = 8;\n\n    if (diem >= 5) {\n        printf(\"Dat \");\n    }\n\n    printf(\"Ket thuc \");\n    return 0;\n}",
+          "note": ""
+        },
+        {
+          "pageTitle": "Giải thích và ghi nhớ",
+          "theory": "",
+          "example": "",
+          "note": "KẾT QUẢ\nDat\nKet thuc\n\nGIẢI THÍCH\nĐiểm là 8, thỏa điều kiện >= 5.\nVì vậy chương trình in \"Dat\".\nLệnh phía sau if vẫn chạy.\n\nGHI NHỚ\n- if chỉ chạy khi điều kiện đúng.\n- Không bắt buộc phải có else.\n- Tránh đặt dấu ; ngay sau if (...)."
+        }
+      ]
+    },
+    {
+      "bookId": "if_else_03",
+      "chapterId": "if_else",
+      "bookTitle": "Câu lệnh if...else",
+      "pages": [
+        {
+          "pageTitle": "Khái niệm if...else",
+          "theory": "if...else dùng để lựa chọn một trong hai nhánh lệnh.\n\n- Điều kiện đúng: chạy nhánh if.\n- Điều kiện sai: chạy nhánh else.\n\nChỉ một trong hai nhánh được thực hiện ở mỗi lần kiểm tra.\n\nỨNG DỤNG\nPhân loại chẵn/lẻ, đạt/trượt, còn/hết vật phẩm.",
+          "example": "",
+          "note": ""
+        },
+        {
+          "pageTitle": "Cú pháp hai nhánh",
+          "theory": "CÚ PHÁP\nif (dieu_kien) {\n    // Nhanh dung\n} else {\n    // Nhanh sai\n}\n\nelse không có điều kiện riêng. Nó gắn với if chưa có else gần nhất.\n\nSử dụng {} để cấu trúc rõ ràng.",
+          "example": "",
+          "note": ""
+        },
+        {
+          "pageTitle": "Ví dụ C",
+          "theory": "",
+          "example": "#include <stdio.h>\n\nint main(void) {\n    int n = 7;\n\n    if (n % 2 == 0) {\n        printf(\"So chan \");\n    } else {\n        printf(\"So le \");\n    }\n\n    return 0;\n}",
+          "note": ""
+        },
+        {
+          "pageTitle": "Giải thích và ghi nhớ",
+          "theory": "",
+          "example": "",
+          "note": "KẾT QUẢ\nSo le\n\nGIẢI THÍCH\n7 % 2 bằng 1 nên điều kiện\nn % 2 == 0 là sai.\nChương trình thực hiện nhánh else.\n\nGHI NHỚ\n- % là phép chia lấy dư số nguyên.\n- if...else chỉ chọn một nhánh.\n- Dùng == khi so sánh bằng."
+        }
+      ]
+    },
+    {
+      "bookId": "if_else_04",
+      "chapterId": "if_else",
+      "bookTitle": "Câu lệnh else if",
+      "pages": [
+        {
+          "pageTitle": "Khái niệm else if",
+          "theory": "else if cho phép kiểm tra nhiều điều kiện theo thứ tự.\n\nChương trình chạy nhánh đầu tiên có điều kiện đúng rồi bỏ qua các nhánh còn lại.\n\nNếu tất cả điều kiện đều sai, nhánh else (nếu có) được thực hiện.\n\nỨNG DỤNG\nXếp loại điểm, phân mức thưởng và lựa chọn nhiều trường hợp.",
+          "example": "",
+          "note": ""
+        },
+        {
+          "pageTitle": "Cú pháp nhiều nhánh",
+          "theory": "CÚ PHÁP\nif (dk1) {\n    // Truong hop 1\n} else if (dk2) {\n    // Truong hop 2\n} else {\n    // Con lai\n}\n\nThứ tự kiểm tra rất quan trọng. Đặt điều kiện cụ thể hoặc mức cao trước khi cần.",
+          "example": "",
+          "note": ""
+        },
+        {
+          "pageTitle": "Ví dụ C",
+          "theory": "",
+          "example": "#include <stdio.h>\n\nint main(void) {\n    int diem = 7;\n\n    if (diem >= 8) {\n        printf(\"Gioi \");\n    } else if (diem >= 5) {\n        printf(\"Dat \");\n    } else {\n        printf(\"Chua dat \");\n    }\n\n    return 0;\n}",
+          "note": ""
+        },
+        {
+          "pageTitle": "Giải thích và ghi nhớ",
+          "theory": "",
+          "example": "",
+          "note": "KẾT QUẢ\nDat\n\nGIẢI THÍCH\n7 >= 8 là sai.\n7 >= 5 là đúng nên in \"Dat\".\nCác nhánh phía sau bị bỏ qua.\n\nGHI NHỚ\n- Kiểm tra từ trên xuống dưới.\n- Chỉ nhánh đúng đầu tiên được chạy.\n- Đặt điều kiện >= 8 trước >= 5\n  để phân biệt mức Giỏi và Đạt."
+        }
+      ]
+    },
+    {
+      "bookId": "if_else_05",
+      "chapterId": "if_else",
+      "bookTitle": "Điều kiện lồng nhau",
+      "pages": [
+        {
+          "pageTitle": "Khái niệm if lồng",
+          "theory": "Điều kiện lồng nhau là đặt một câu lệnh if bên trong một nhánh if hoặc else khác.\n\nĐiều kiện bên trong chỉ được kiểm tra khi chương trình đi vào nhánh chứa nó.\n\nỨNG DỤNG\nKiểm tra đồng thời quyền truy cập và mật khẩu; kiểm tra điều kiện phụ sau điều kiện chính.",
+          "example": "",
+          "note": ""
+        },
+        {
+          "pageTitle": "Cú pháp if lồng",
+          "theory": "CÚ PHÁP\nif (dk1) {\n    if (dk2) {\n        // Ca hai dung\n    } else {\n        // dk1 dung, dk2 sai\n    }\n}\n\nNên thụt đầu dòng và đặt {} rõ ràng để tránh nhầm else thuộc if nào.",
+          "example": "",
+          "note": ""
+        },
+        {
+          "pageTitle": "Ví dụ C",
+          "theory": "",
+          "example": "#include <stdio.h>\n\nint main(void) {\n    int tuoi = 20;\n    int coVe = 1;\n\n    if (tuoi >= 18) {\n        if (coVe) {\n            printf(\"Duoc vao \");\n        } else {\n            printf(\"Can ve \");\n        }\n    } else {\n        printf(\"Chua du tuoi \");\n    }\n\n    return 0;\n}",
+          "note": ""
+        },
+        {
+          "pageTitle": "Giải thích và ghi nhớ",
+          "theory": "",
+          "example": "",
+          "note": "KẾT QUẢ\nDuoc vao\n\nGIẢI THÍCH\nTuổi 20 thỏa điều kiện >= 18.\nSau đó chương trình kiểm tra coVe.\ncoVe = 1 được xem là đúng,\nnên in \"Duoc vao\".\n\nGHI NHỚ\n- if bên trong chỉ được xét khi\n  đã đi vào nhánh chứa nó.\n- Dùng {} để tránh nhầm nhánh else.\n- Có thể kết hợp && khi phù hợp."
+        }
+      ]
+    },
+    {
+      "bookId": "if_else_06",
+      "chapterId": "if_else",
+      "bookTitle": "Toán tử logic và switch...case",
+      "pages": [
+        {
+          "pageTitle": "Toán tử logic",
+          "theory": "&&  VÀ: đúng khi cả hai điều kiện đúng.\n||   HOẶC: đúng khi ít nhất một điều kiện đúng.\n!    PHỦ ĐỊNH: đảo đúng thành sai và ngược lại.\n\nVí dụ: tuoi >= 18 && coVe.\n\nC dùng đánh giá ngắn mạch: với && và ||, vế sau có thể không được tính.",
+          "example": "",
+          "note": ""
+        },
+        {
+          "pageTitle": "Cú pháp switch...case",
+          "theory": "switch (gia_tri) {\n    case 1:\n        // Lenh 1\n        break;\n    case 2:\n        // Lenh 2\n        break;\n    default:\n        // Con lai\n}\n\nswitch dùng để chọn nhánh theo giá trị nguyên hoặc enum.\n\nbreak giúp thoát switch, tránh chạy tiếp case sau.",
+          "example": "",
+          "note": ""
+        },
+        {
+          "pageTitle": "Ví dụ C",
+          "theory": "",
+          "example": "#include <stdio.h>\n\nint main(void) {\n    int luaChon = 2;\n\n    switch (luaChon) {\n        case 1:\n            printf(\"Choi \");\n            break;\n        case 2:\n            printf(\"Hoc \");\n            break;\n        default:\n            printf(\"Khac \");\n    }\n\n    return 0;\n}",
+          "note": ""
+        },
+        {
+          "pageTitle": "Giải thích và ghi nhớ",
+          "theory": "",
+          "example": "",
+          "note": "KẾT QUẢ\nHoc\n\nGIẢI THÍCH\nluaChon bằng 2 nên khớp case 2.\nChương trình in \"Hoc\".\nbreak kết thúc câu lệnh switch.\n\nGHI NHỚ\n- &&: cả hai điều kiện đúng.\n- ||: ít nhất một điều kiện đúng.\n- !: phủ định điều kiện.\n- case dùng giá trị hằng phù hợp.\n- Thiếu break có thể chạy sang case sau."
+        }
+      ]
+    }
+  ]
+}
