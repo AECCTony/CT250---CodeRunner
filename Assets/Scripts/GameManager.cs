@@ -108,6 +108,35 @@ public class GameManager : MonoBehaviour
 
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
+
+    // Gọi khi người chơi chết: trừ điểm + lưu game ở trạng thái đầu màn
+    public void OnPlayerDeath(int scorePenalty)
+    {
+        // Trừ cả điểm hiện tại lẫn mốc đầu màn để RestartLevel() không xóa mất phần bị trừ
+        score = Mathf.Max(0, score - scorePenalty);
+        scoreAtLevelStart = Mathf.Max(0, scoreAtLevelStart - scorePenalty);
+        UpdateScore();
+
+        // Lưu đúng trạng thái sẽ có sau khi chơi lại màn (chip/điểm đầu màn, máu đầy)
+        int sceneIndex = SceneManager.GetActiveScene().buildIndex;
+        string sceneName = Path.GetFileNameWithoutExtension(SceneUtility.GetScenePathByBuildIndex(sceneIndex));
+
+        SaveData data = new SaveData
+        {
+            slotIndex = currentSlot,
+            sceneBuildIndex = sceneIndex,
+            sceneName = sceneName,
+            chipCount = chipAtLevelStart,
+            score = scoreAtLevelStart,
+            currentPlayerHealth = maxPlayerHealth,
+            maxPlayerHealth = maxPlayerHealth,
+            playerName = currentPlayerName,
+            playTime = playTime
+        };
+
+        File.WriteAllText(GetSaveFilePath(currentSlot), JsonUtility.ToJson(data, true));
+    }
+
     //Bộ đếm thời gian chơi game----------------------------------------------------------------
     private void Update()
     {
@@ -307,6 +336,12 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    // Xóa file save của slot người chơi đang dùng (gọi khi thắng game)
+    public void DeleteCurrentSave()
+    {
+        DeleteSaveFile(currentSlot);
+    }
+
     // Lấy thông tin tóm tắt của slot (dùng để hiển thị lên UI chọn màn/slot)
     public SaveData GetSaveSlotInfo(int slot)
     {
@@ -318,15 +353,12 @@ public class GameManager : MonoBehaviour
         }
         return null; // Slot trống
     }
+
     public void SetPlayerName(string name)
     {
         if (!string.IsNullOrEmpty(name))
         {
             currentPlayerName = name;
         }
-    }
-    public void DeleteCurrentSave()
-    {
-        DeleteSaveFile(currentSlot);
     }
 }
