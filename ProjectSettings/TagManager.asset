@@ -11,7 +11,7 @@ TagManager:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - 
+  - Background
   - Water
   - UI
   - Ground
@@ -44,8 +44,17 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
-  - name: BackGround
+  - name: Background1
     uniqueID: 1493835309
+    locked: 0
+  - name: Background2
+    uniqueID: 1547489693
+    locked: 0
+  - name: Background3
+    uniqueID: 3768123447
+    locked: 0
+  - name: Background4
+    uniqueID: 238985167
     locked: 0
   - name: BehindGround
     uniqueID: 2011035123
@@ -70,6 +79,9 @@ TagManager:
     locked: 0
   - name: UI
     uniqueID: 750994835
+    locked: 0
+  - name: MenuUI
+    uniqueID: 1408217307
     locked: 0
   m_RenderingLayers:
   - Default
