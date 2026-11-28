@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.UIElements;
 
 public class portal : MonoBehaviour
 {
@@ -13,12 +12,13 @@ public class portal : MonoBehaviour
         if (!collision.gameObject.CompareTag("Player")) return;
         triggered = true;
 
-        if (GameManager.Instance != null)
-            GameManager.Instance.SaveProgress();
-
         if (winPanel != null)
-            winPanel.Show();   // hiện panel + lưu leaderboard
+            winPanel.Show();   // dừng timer + hiện panel + lưu leaderboard
         else
             Debug.LogWarning("Portal chưa được gán WinPanel!");
+
+        // Xóa save SAU khi đã lưu leaderboard
+        if (GameManager.Instance != null)
+            GameManager.Instance.DeleteCurrentSave();
     }
 }

@@ -325,4 +325,8 @@ public class GameManager : MonoBehaviour
             currentPlayerName = name;
         }
     }
+    public void DeleteCurrentSave()
+    {
+        DeleteSaveFile(currentSlot);
+    }
 }
