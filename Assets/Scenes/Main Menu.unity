@@ -4556,6 +4556,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1909868098291834614, guid: 4d0b318f61ce13342af76019c471ac21, type: 3}
+      propertyPath: m_Volume
+      value: 0.5
+      objectReference: {fileID: 0}
     - target: {fileID: 2371957363532174449, guid: 4d0b318f61ce13342af76019c471ac21, type: 3}
       propertyPath: dieClip
       value: 
