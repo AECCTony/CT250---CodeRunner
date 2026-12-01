@@ -138,7 +138,7 @@ public class QuizManager : MonoBehaviour
             timerText.text = timer;
         }
         else
-            questionText.text = currentEnemy.question + "\n" + timer;
+            questionText.text = timer + "\n" + currentEnemy.question;
     }
 
     private void CheckAnswer(int selectedIndex)
@@ -188,6 +188,14 @@ public class QuizManager : MonoBehaviour
 
         if (currentEnemy != enemy)
             yield break;
+
+        if (bossQuiz && !isCorrect)
+        {
+            answered = false;
+            bossTimeRemaining = enemy.BossTimeLimit;
+            DisplayQuestion();
+            yield break;
+        }
 
         if (bossQuiz && bossQuestionNumber < enemy.BossQuestionCount)
         {
