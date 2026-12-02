@@ -18,7 +18,7 @@ public class BookManager : MonoBehaviour
     [SerializeField] private GameObject noteTitle;
     [SerializeField] private GameObject noteBox;
 
-    [Header("Danh sach sach")]
+    [Header("Books - Loaded From JSON")]
     [SerializeField] private List<BookData> books =
         new List<BookData>();
 
@@ -33,10 +33,6 @@ public class BookManager : MonoBehaviour
         public List<BookData> books;
     }
 
-    // ==============================
-    // KHOI TAO
-    // ==============================
-
     private void Awake()
     {
         FindUIReferences();
@@ -48,9 +44,9 @@ public class BookManager : MonoBehaviour
         ClearBookContent();
     }
 
-    // ==============================
+    // =====================================
     // TU DONG TIM UI
-    // ==============================
+    // =====================================
 
     private Transform FindChild(string objectName)
     {
@@ -70,10 +66,9 @@ public class BookManager : MonoBehaviour
     {
         Transform child = FindChild(objectName);
 
-        if (child == null)
-            return null;
-
-        return child.GetComponent<TMP_Text>();
+        return child != null
+            ? child.GetComponent<TMP_Text>()
+            : null;
     }
 
     private GameObject FindUIObject(string objectName)
@@ -116,16 +111,11 @@ public class BookManager : MonoBehaviour
             pageNavigation =
                 GetComponentInChildren<BookPageNavigation>(true);
         }
-
-        if (exampleText == null)
-            Debug.LogWarning(
-                "BookManager: Khong tim thay ExampleText!"
-            );
     }
 
-    // ==============================
-    // DOC JSON
-    // ==============================
+    // =====================================
+    // LOAD DU LIEU JSON
+    // =====================================
 
     private void LoadBooksFromJSON()
     {
@@ -135,7 +125,7 @@ public class BookManager : MonoBehaviour
         if (jsonAsset == null)
         {
             Debug.LogWarning(
-                "BookManager: Khong tim thay book_content.json"
+                "BookManager: Khong tim thay book_content.json!"
             );
             return;
         }
@@ -152,7 +142,7 @@ public class BookManager : MonoBehaviour
                 loaded.books.Count == 0)
             {
                 Debug.LogWarning(
-                    "BookManager: JSON khong hop le!"
+                    "BookManager: JSON khong co du lieu hop le!"
                 );
                 return;
             }
@@ -162,7 +152,7 @@ public class BookManager : MonoBehaviour
             Debug.Log(
                 "BookManager: Da tai " +
                 books.Count +
-                " quyen tu JSON."
+                " quyen sach tu JSON."
             );
         }
         catch (System.Exception ex)
@@ -174,9 +164,9 @@ public class BookManager : MonoBehaviour
         }
     }
 
-    // ==============================
+    // =====================================
     // XOA NOI DUNG BAN DAU
-    // ==============================
+    // =====================================
 
     private void ClearBookContent()
     {
@@ -192,10 +182,16 @@ public class BookManager : MonoBehaviour
         }
 
         if (exampleText != null)
+        {
             exampleText.text = "";
+            exampleText.gameObject.SetActive(false);
+        }
 
         if (noteText != null)
+        {
             noteText.text = "";
+            noteText.gameObject.SetActive(false);
+        }
 
         if (exampleTitle != null)
             exampleTitle.SetActive(false);
@@ -215,9 +211,9 @@ public class BookManager : MonoBehaviour
         RefreshContentLayout();
     }
 
-    // ==============================
-    // CHON SACH
-    // ==============================
+    // =====================================
+    // MO QUYEN SACH
+    // =====================================
 
     public void ShowBook(string bookId)
     {
@@ -234,6 +230,7 @@ public class BookManager : MonoBehaviour
             return;
         }
 
+        // Chi duoc doc sach da mua
         if (BookUnlockManager.Instance == null ||
             !BookUnlockManager.Instance.IsUnlocked(bookId))
         {
@@ -271,9 +268,9 @@ public class BookManager : MonoBehaviour
         );
     }
 
-    // ==============================
-    // HIEN THI TRANG
-    // ==============================
+    // =====================================
+    // HIEN THI NOI DUNG TUNG TRANG
+    // =====================================
 
     private void ShowBookPage(int pageIndex)
     {
@@ -300,14 +297,11 @@ public class BookManager : MonoBehaviour
         bool hasNote =
             !string.IsNullOrWhiteSpace(page.note);
 
-        // Tieu de trang
+        // Tieu de
         if (topicTitle != null)
             topicTitle.text = page.pageTitle;
 
-        // ==========================
-        // LY THUYET
-        // ==========================
-
+        // Ly thuyet
         if (theoryText != null)
         {
             theoryText.text =
@@ -316,10 +310,7 @@ public class BookManager : MonoBehaviour
             theoryText.gameObject.SetActive(hasTheory);
         }
 
-        // ==========================
-        // VI DU CODE
-        // ==========================
-
+        // Vi du code
         if (exampleTitle != null)
             exampleTitle.SetActive(hasExample);
 
@@ -328,13 +319,13 @@ public class BookManager : MonoBehaviour
 
         if (exampleText != null)
         {
-            // Dam bao Text duoc bat lai
             exampleText.gameObject.SetActive(hasExample);
             exampleText.enabled = true;
 
             if (hasExample)
             {
                 exampleText.richText = true;
+
                 exampleText.color =
                     new Color32(212, 212, 212, 255);
 
@@ -351,10 +342,7 @@ public class BookManager : MonoBehaviour
             }
         }
 
-        // ==========================
-        // GHI NHO
-        // ==========================
-
+        // Ghi nho
         if (noteTitle != null)
             noteTitle.SetActive(hasNote);
 
@@ -380,36 +368,32 @@ public class BookManager : MonoBehaviour
         );
     }
 
-    // ==============================
-    // CAP NHAT LAYOUT
-    // ==============================
+    // =====================================
+    // CAP NHAT GIAO DIEN
+    // =====================================
 
     private void RefreshContentLayout()
     {
         Transform contentLayout =
             FindChild("ContentLayout");
 
-        if (contentLayout != null)
+        if (contentLayout is RectTransform layoutRect)
         {
             LayoutRebuilder.ForceRebuildLayoutImmediate(
-                contentLayout as RectTransform
+                layoutRect
             );
         }
 
-        Transform content =
+        Transform scrollObject =
             FindChild("ContentScrollView");
 
-        if (content != null)
+        if (scrollObject is RectTransform scrollRect)
         {
             LayoutRebuilder.ForceRebuildLayoutImmediate(
-                content as RectTransform
+                scrollRect
             );
         }
     }
-
-    // ==============================
-    // CUON VE DAU TRANG
-    // ==============================
 
     private void ResetScrollPosition()
     {
@@ -429,9 +413,9 @@ public class BookManager : MonoBehaviour
         }
     }
 
-    // ==============================
-    // 6 QUYEN CHUONG 1
-    // ==============================
+    // =====================================
+    // CHUONG 1 - CAU LENH DIEU KIEN
+    // =====================================
 
     public void ShowBook01()
     {
@@ -461,5 +445,33 @@ public class BookManager : MonoBehaviour
     public void ShowBook06()
     {
         ShowBook("if_else_06");
+    }
+
+    // =====================================
+    // CHUONG 2 - VONG LAP
+    // =====================================
+
+    // Quyen 1 - Vong lap for
+    public void ShowBook07()
+    {
+        ShowBook("loop_01");
+    }
+
+    // Quyen 2 - Vong lap while
+    public void ShowBook08()
+    {
+        ShowBook("loop_02");
+    }
+
+    // Quyen 3 - Vong lap do...while
+    public void ShowBook09()
+    {
+        ShowBook("loop_03");
+    }
+
+    // Quyen 4 - Dieu khien vong lap
+    public void ShowBook10()
+    {
+        ShowBook("loop_04");
     }
 }

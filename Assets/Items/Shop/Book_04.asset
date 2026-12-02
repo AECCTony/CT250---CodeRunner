@@ -17,6 +17,6 @@ MonoBehaviour:
   itemType: Book
   itemPrice: 0
   effectValue: 0
-  itemIcon: {fileID: 0}
+  itemIcon: {fileID: 21300000, guid: 420737a6870537d41ac1502dec93a2d7, type: 3}
   topicId: if_else_04
-  description: 
+  description: "T\xECm hi\u1EC3u c\u1EA5u tr\xFAc else if \u0111\u1EC3 ki\u1EC3m tra nhi\u1EC1u \u0111i\u1EC1u ki\u1EC7n theo th\u1EE9 t\u1EF1 v\xE0 l\u1EF1a ch\u1ECDn nh\xE1nh x\u1EED l\xFD ph\xF9 h\u1EE3p. K\xE8m v\xED d\u1EE5 ph\xE2n lo\u1EA1i \u0111i\u1EC3m s\u1ED1 trong ng\xF4n ng\u1EEF C."

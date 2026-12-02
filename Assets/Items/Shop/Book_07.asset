@@ -10,13 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3db66a60c6086f1449f95a8ab8da8c88, type: 3}
-  m_Name: Book_IfElse
+  m_Name: Book_07
   m_EditorClassIdentifier: Assembly-CSharp::Item
-  itemId: book_if_else
-  itemName: "S\xE1ch C\xE2u l\u1EC7nh \u0111i\u1EC1u ki\u1EC7n"
+  itemId: loop_01
+  itemName: "V\xF2ng l\u1EB7p for"
   itemType: Book
   itemPrice: 0
   effectValue: 0
-  itemIcon: {fileID: 0}
-  topicId: if_else
-  description: "Ki\u1EBFn th\u1EE9c v\u1EC1 If, Else"
+  itemIcon: {fileID: 21300000, guid: e67f517e616d1894a90f7ba985799d8a, type: 3}
+  topicId: loop_01
+  description: "T\xECm hi\u1EC3u v\xF2ng l\u1EB7p for trong ng\xF4n ng\u1EEF C, c\xE1ch s\u1EED d\u1EE5ng bi\u1EBFn \u0111\u1EBFm, \u0111i\u1EC1u ki\u1EC7n l\u1EB7p v\xE0 b\u01B0\u1EDBc c\u1EADp nh\u1EADt. K\xE8m v\xED d\u1EE5 t\xEDnh t\u1ED5ng c\xE1c s\u1ED1 nguy\xEAn."

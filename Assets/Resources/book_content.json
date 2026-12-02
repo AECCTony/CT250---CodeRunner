@@ -185,6 +185,130 @@
           "note": "KẾT QUẢ\nHoc\n\nGIẢI THÍCH\nluaChon bằng 2 nên khớp case 2.\nChương trình in \"Hoc\".\nbreak kết thúc câu lệnh switch.\n\nGHI NHỚ\n- &&: cả hai điều kiện đúng.\n- ||: ít nhất một điều kiện đúng.\n- !: phủ định điều kiện.\n- case dùng giá trị hằng phù hợp.\n- Thiếu break có thể chạy sang case sau."
         }
       ]
+    },
+    {
+      "bookId": "loop_01",
+      "chapterId": "loop",
+      "bookTitle": "Vòng lặp for",
+      "pages": [
+        {
+          "pageTitle": "Khái niệm vòng lặp for",
+          "theory": "KHÁI NIỆM\nVòng lặp for thực hiện một khối lệnh nhiều lần, thường dùng khi biết trước số lần lặp.\n\nTHÀNH PHẦN\n- Khởi tạo biến đếm.\n- Điều kiện tiếp tục lặp.\n- Cập nhật biến đếm sau mỗi lần.\n\nỨNG DỤNG\nĐếm số, tính tổng, duyệt dãy giá trị và in bảng cửu chương.",
+          "example": "",
+          "note": ""
+        },
+        {
+          "pageTitle": "Cú pháp và cách chạy for",
+          "theory": "CÚ PHÁP\nfor (khoi_tao; dieu_kien; cap_nhat) {\n    // Cong viec lap\n}\n\nTHỨ TỰ THỰC HIỆN\n1. Khởi tạo (chỉ một lần).\n2. Kiểm tra điều kiện.\n3. Nếu đúng, thực hiện thân lặp.\n4. Cập nhật rồi quay lại bước 2.\n5. Nếu sai, kết thúc vòng lặp.\n\nLƯU Ý\ni++ tăng 1; i-- giảm 1. Cần tránh điều kiện khiến vòng lặp không kết thúc.",
+          "example": "",
+          "note": ""
+        },
+        {
+          "pageTitle": "Ví dụ C - tính tổng",
+          "theory": "",
+          "example": "#include <stdio.h>\n\nint main(void) {\n    int tong = 0;\n    for (int i = 1; i <= 5; i++) {\n        tong += i;\n    }\n    printf(\"Tong = %d\", tong);\n    return 0;\n}",
+          "note": ""
+        },
+        {
+          "pageTitle": "Giải thích và ghi nhớ",
+          "theory": "",
+          "example": "",
+          "note": "KẾT QUẢ\nTong = 15\n\nGIẢI THÍCH\n- i lần lượt nhận 1, 2, 3, 4, 5.\n- tong cộng dồn: 1 + 2 + 3 + 4 + 5 = 15.\n- Khi i = 6, điều kiện i <= 5 sai và vòng lặp dừng.\n\nGHI NHỚ\n- for phù hợp với biến đếm.\n- Thân vòng lặp có thể chạy 0 lần.\n- Kiểm tra điều kiện biên để tránh lệch một lần lặp."
+        }
+      ]
+    },
+    {
+      "bookId": "loop_02",
+      "chapterId": "loop",
+      "bookTitle": "Vòng lặp while",
+      "pages": [
+        {
+          "pageTitle": "Khái niệm vòng lặp while",
+          "theory": "KHÁI NIỆM\nwhile lặp lại khối lệnh khi điều kiện còn đúng. Điều kiện được kiểm tra trước mỗi lượt.\n\nĐẶC ĐIỂM\n- Có thể không chạy lần nào.\n- Hữu ích khi chưa biết trước số lần lặp.\n- Phải có cách làm thay đổi điều kiện để lặp kết thúc.\n\nỨNG DỤNG\nKiểm tra trạng thái, đọc dữ liệu theo điều kiện và đếm ngược.",
+          "example": "",
+          "note": ""
+        },
+        {
+          "pageTitle": "Cú pháp và điều kiện dừng",
+          "theory": "CÚ PHÁP\nwhile (dieu_kien) {\n    // Cong viec lap\n}\n\nTRÌNH TỰ\n1. Kiểm tra điều kiện.\n2. Đúng: thực hiện thân lặp.\n3. Quay lại kiểm tra.\n4. Sai: thoát khỏi while.\n\nSO VỚI for\n- for thường dùng khi có biến đếm rõ ràng.\n- while tiện cho lặp dựa vào trạng thái.\n\nLỖI HAY GẶP\nQuên cập nhật biến hoặc trạng thái khiến chương trình lặp vô hạn.",
+          "example": "",
+          "note": ""
+        },
+        {
+          "pageTitle": "Ví dụ C - đếm ngược",
+          "theory": "",
+          "example": "#include <stdio.h>\n\nint main(void) {\n    int n = 3;\n    while (n > 0) {\n        printf(\"%d \", n);\n        n--;\n    }\n    printf(\" \");\n    return 0;\n}",
+          "note": ""
+        },
+        {
+          "pageTitle": "Giải thích và ghi nhớ",
+          "theory": "",
+          "example": "",
+          "note": "KẾT QUẢ\n3 2 1\n\nGIẢI THÍCH\n- n bắt đầu bằng 3.\n- Mỗi lượt in n rồi giảm n đi 1.\n- Khi n = 0, điều kiện n > 0 sai nên kết thúc.\n\nGHI NHỚ\n- while kiểm tra trước khi chạy.\n- Có thể chạy 0 lần nếu điều kiện sai ngay từ đầu.\n- Luôn xác định rõ điều kiện dừng."
+        }
+      ]
+    },
+    {
+      "bookId": "loop_03",
+      "chapterId": "loop",
+      "bookTitle": "Vòng lặp do...while",
+      "pages": [
+        {
+          "pageTitle": "Khái niệm do...while",
+          "theory": "KHÁI NIỆM\ndo...while thực hiện thân vòng lặp trước, sau đó mới kiểm tra điều kiện.\n\nĐẶC ĐIỂM\n- Thân vòng lặp chạy ít nhất một lần.\n- Tiếp tục nếu điều kiện còn đúng.\n- Phù hợp thao tác cần thực hiện trước khi kiểm tra.\n\nỨNG DỤNG\nHiển thị menu, yêu cầu nhập lại dữ liệu và xử lý lựa chọn người chơi.",
+          "example": "",
+          "note": ""
+        },
+        {
+          "pageTitle": "Cú pháp do...while",
+          "theory": "CÚ PHÁP\ndo {\n    // Cong viec lap\n} while (dieu_kien);\n\nTRÌNH TỰ\n1. Thực hiện thân vòng lặp.\n2. Kiểm tra điều kiện.\n3. Đúng: quay lại bước 1.\n4. Sai: kết thúc.\n\nSO SÁNH\n- while: kiểm tra trước, có thể 0 lượt.\n- do...while: kiểm tra sau, ít nhất 1 lượt.\n\nLƯU Ý\nCó dấu chấm phẩy ; sau while (dieu_kien).",
+          "example": "",
+          "note": ""
+        },
+        {
+          "pageTitle": "Ví dụ C - lặp ít nhất một lần",
+          "theory": "",
+          "example": "#include <stdio.h>\n\nint main(void) {\n    int x = 0;\n    do {\n        x++;\n        printf(\"%d \", x);\n    } while (x < 3);\n    printf(\" \");\n    return 0;\n}",
+          "note": ""
+        },
+        {
+          "pageTitle": "Giải thích và ghi nhớ",
+          "theory": "",
+          "example": "",
+          "note": "KẾT QUẢ\n1 2 3\n\nGIẢI THÍCH\n- Vòng lặp chạy trước rồi mới kiểm tra x < 3.\n- x tăng lần lượt thành 1, 2, 3.\n- Khi x = 3, điều kiện sai nên dừng.\n\nGHI NHỚ\n- do...while luôn chạy ít nhất một lượt.\n- Khác với while ở vị trí kiểm tra điều kiện.\n- Nhớ dấu ; ở cuối cấu trúc."
+        }
+      ]
+    },
+    {
+      "bookId": "loop_04",
+      "chapterId": "loop",
+      "bookTitle": "Điều khiển vòng lặp",
+      "pages": [
+        {
+          "pageTitle": "break và continue",
+          "theory": "BREAK\nThoát ngay khỏi vòng lặp gần nhất (hoặc switch).\n\nCONTINUE\nBỏ qua phần còn lại của lượt lặp hiện tại và chuyển sang bước lặp kế tiếp.\n\nPHÂN BIỆT\n- break: kết thúc vòng lặp.\n- continue: chỉ bỏ qua một lượt.\n\nỨNG DỤNG\nDừng khi tìm thấy kết quả hoặc bỏ qua dữ liệu không hợp lệ.",
+          "example": "",
+          "note": ""
+        },
+        {
+          "pageTitle": "Vòng lặp lồng nhau",
+          "theory": "KHÁI NIỆM\nVòng lặp lồng nhau là đặt một vòng lặp bên trong vòng lặp khác.\n\nCÚ PHÁP\nfor (int i = 1; i <= 2; i++) {\n    for (int j = 1; j <= 3; j++) {\n        // Xu ly theo i va j\n    }\n}\n\nGIẢI THÍCH\nVòng ngoài chạy 2 lượt; mỗi lượt vòng trong chạy 3 lượt, tổng cộng 6 lượt.\n\nLƯU Ý\nbreak chỉ thoát vòng lặp gần nhất; continue chỉ tác động đến vòng đang chứa nó.",
+          "example": "",
+          "note": ""
+        },
+        {
+          "pageTitle": "Ví dụ C - break, continue",
+          "theory": "",
+          "example": "#include <stdio.h>\n\nint main(void) {\n    for (int i = 1; i <= 8; i++) {\n        if (i == 6) break;\n        if (i % 2 == 0) continue;\n        printf(\"%d \", i);\n    }\n    printf(\" \");\n    return 0;\n}",
+          "note": ""
+        },
+        {
+          "pageTitle": "Giải thích và ghi nhớ",
+          "theory": "",
+          "example": "",
+          "note": "KẾT QUẢ\n1 3 5\n\nGIẢI THÍCH\n- i = 1, 3, 5 được in ra.\n- i = 2 và 4 là số chẵn: continue bỏ qua lệnh in.\n- i = 6: break kết thúc vòng lặp; không xét 7, 8.\n\nGHI NHỚ\n- break: thoát vòng lặp gần nhất.\n- continue: bỏ qua phần còn lại của lượt hiện tại.\n- Vòng lặp lồng nhau dùng để xử lý bảng, ma trận hoặc các cặp chỉ số."
+        }
+      ]
     }
   ]
 }
