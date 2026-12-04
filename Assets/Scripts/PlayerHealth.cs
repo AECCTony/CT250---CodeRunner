@@ -2,8 +2,6 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-
-
 public class PlayerHealth : MonoBehaviour
 {
     [Header("Health")]
@@ -17,8 +15,7 @@ public class PlayerHealth : MonoBehaviour
 
     [Header("Chết")]
     [SerializeField] private float restartDelay = 1.5f; // chỉnh bằng độ dài clip Die
-    [SerializeField] private int deathScorePenalty = 500; // điểm bị trừ mỗi lần chết
-    private AudioManager audioManager;
+
     private Rigidbody2D rb;
     private Animator animator;
     private SpriteRenderer spriteRend;
@@ -48,8 +45,22 @@ public class PlayerHealth : MonoBehaviour
         }
     }
 
-    private void OnEnable() { QuizManager.OnWrongAnswer += TakeDamage; }
-    private void OnDisable() { QuizManager.OnWrongAnswer -= TakeDamage; }
+    private void OnEnable()
+    {
+        QuizManager.OnWrongAnswer += TakeDamage;
+        QuizManager.OnBossWrongAnswer += TakeBossDamage;
+    }
+
+    private void OnDisable()
+    {
+        QuizManager.OnWrongAnswer -= TakeDamage;
+        QuizManager.OnBossWrongAnswer -= TakeBossDamage;
+    }
+
+    private void TakeBossDamage(int damage)
+    {
+        TakeDamage(damage, true);
+    }
 
     // Dùng cho bẫy, quiz... (tôn trọng thời gian bất tử)
     public void TakeDamage(int damage)
@@ -74,12 +85,7 @@ public class PlayerHealth : MonoBehaviour
         if (health == 0)
             HandleDie();
         else
-        {
-            if (AudioManager.Instance != null)
-                AudioManager.Instance.PlayHurtSound();
-
             StartCoroutine(Flash());
-        }
     }
 
     // Chỉ để hiển thị hiệu ứng nhấp nháy
@@ -97,9 +103,8 @@ public class PlayerHealth : MonoBehaviour
     {
         isDead = true;
 
-        // Trừ điểm + lưu game
-        if (GameManager.Instance != null)
-            GameManager.Instance.OnPlayerDeath(deathScorePenalty);
+        if (QuizManager.Instance != null)
+            QuizManager.Instance.AbortBossQuiz();
 
         StopAllCoroutines();
         if (spriteRend != null) spriteRend.enabled = true;
@@ -112,9 +117,6 @@ public class PlayerHealth : MonoBehaviour
 
         PlayerController movement = GetComponent<PlayerController>();
         if (movement != null) movement.enabled = false;
-
-        if (AudioManager.Instance != null)
-            AudioManager.Instance.PlayDieSound();
 
         if (animator != null) animator.SetTrigger("Die");
 
@@ -131,6 +133,4 @@ public class PlayerHealth : MonoBehaviour
         else
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
-
-
 }

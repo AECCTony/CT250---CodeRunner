@@ -3,6 +3,16 @@ using UnityEngine;
 
 public class EnemyQuizTrigger : MonoBehaviour
 {
+    [Header("Question Selection")]
+    [Tooltip("Ví dụ: loop, basic, ifElse")]
+    [SerializeField] private string questionTopic = "loop";
+    [SerializeField] private QuestionDifficulty questionDifficulty = QuestionDifficulty.Easy;
+
+    [Header("Boss")]
+    [SerializeField] private bool isBoss;
+    [SerializeField, Min(1)] private int bossQuestionCount = 5;
+    [SerializeField, Min(1f)] private float bossTimeLimit = 30f;
+
     [Header("Question")]
     [TextArea(2, 4)]
     public string question = "2x + 4 = 10. Find x?";
@@ -17,6 +27,11 @@ public class EnemyQuizTrigger : MonoBehaviour
     public int correctAnswerIndex = 1;
 
     private bool hasTriggered = false;
+    private QuestionData selectedQuestion;
+
+    public bool IsBoss => isBoss;
+    public int BossQuestionCount => Mathf.Max(1, bossQuestionCount);
+    public float BossTimeLimit => Mathf.Max(1f, bossTimeLimit);
 
     private void OnTriggerEnter2D(Collider2D other)
     {
@@ -26,10 +41,43 @@ public class EnemyQuizTrigger : MonoBehaviour
 
         if (QuizManager.Instance == null) return;
 
+        if (!LoadNextQuestion())
+            return;
+
         if (QuizManager.Instance.ShowQuiz(this))
-        {
             hasTriggered = true;
+    }
+
+    public bool LoadNextQuestion()
+    {
+        if (QuestionBank.Instance == null)
+        {
+            Debug.LogError("Không tìm thấy QuestionBank!");
+            return false;
         }
+
+        selectedQuestion = QuestionBank.Instance.GetRandomQuestion(
+            questionTopic,
+            questionDifficulty.ToString().ToLowerInvariant()
+        );
+
+        if (selectedQuestion == null)
+            return false;
+
+        if (selectedQuestion.answers == null ||
+            selectedQuestion.answers.Length != 4 ||
+            selectedQuestion.correctAnswerIndex < 0 ||
+            selectedQuestion.correctAnswerIndex >= 4)
+        {
+            Debug.LogError("Invalid question data for enemy quiz.");
+            return false;
+        }
+
+        selectedQuestion.usageCount++;
+        question = selectedQuestion.content;
+        answers = selectedQuestion.answers;
+        correctAnswerIndex = selectedQuestion.correctAnswerIndex;
+        return true;
     }
 
     public void ResetQuiz()
@@ -76,4 +124,11 @@ public class EnemyQuizTrigger : MonoBehaviour
         Destroy(gameObject);
     }
 
+}
+
+public enum QuestionDifficulty
+{
+    Easy,
+    Medium,
+    Hard
 }
