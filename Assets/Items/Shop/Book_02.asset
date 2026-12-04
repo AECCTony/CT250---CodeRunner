@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3db66a60c6086f1449f95a8ab8da8c88, type: 3}
+  m_Name: Book_02
+  m_EditorClassIdentifier: Assembly-CSharp::Item
+  itemId: 
+  itemName: "C\xE2u l\u1EC7nh if"
+  itemType: Book
+  itemPrice: 0
+  effectValue: 0
+  itemIcon: {fileID: 21300000, guid: 0c416c5c46c223d47bd7de61514a47ec, type: 3}
+  topicId: if_else_02
+  description: "H\u1ECDc c\xE1ch s\u1EED d\u1EE5ng c\xE2u l\u1EC7nh if trong C \u0111\u1EC3 ki\u1EC3m tra \u0111i\u1EC1u ki\u1EC7n v\xE0 th\u1EF1c hi\u1EC7n kh\u1ED1i l\u1EC7nh khi \u0111i\u1EC1u ki\u1EC7n \u0111\xFAng. K\xE8m c\xFA ph\xE1p, v\xED d\u1EE5 v\xE0 nh\u1EEFng l\u1ED7i th\u01B0\u1EDDng g\u1EB7p."

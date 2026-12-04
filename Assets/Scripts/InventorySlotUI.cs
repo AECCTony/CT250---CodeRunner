@@ -5,6 +5,7 @@ using TMPro;
 public class InventorySlotUI : MonoBehaviour
 {
     public Image iconImage;
+    [SerializeField] private TextMeshProUGUI nameText;
     public TextMeshProUGUI quantityText;
     public Button slotButton;
 
@@ -15,7 +16,10 @@ public class InventorySlotUI : MonoBehaviour
     {
         currentItem = item;
         shopManager = manager;
-
+        if (nameText != null)
+        {
+            nameText.text = item.itemName;
+        }
         if (item != null)
         {
             if (iconImage != null) iconImage.sprite = item.itemIcon;

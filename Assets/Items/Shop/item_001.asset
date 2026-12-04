@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Item
   itemId: item_001
   itemName: "M\xEC Ly"
-  itemType: Food
+  itemType: Heal
   itemPrice: 1
-  effectValue: 0
+  effectValue: 1
   itemIcon: {fileID: 21300000, guid: 99b3413e593d9484caaf31e58bc58735, type: 3}
   description: "Ly m\xEC n\xF3ng h\u1ED5i gi\xFAp ng\u01B0\u1EDDi ch\u01A1i l\u1EADp t\u1EE9c h\u1ED3i 1 tim"

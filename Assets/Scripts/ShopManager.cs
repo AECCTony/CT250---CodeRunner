@@ -176,7 +176,6 @@ public class ShopManager : MonoBehaviour
     // HIỂN THỊ CHI TIẾT
     // =========================
 
-    
     private void UpdateDetailPanel()
     {
         if (selectedItem == null)
@@ -200,15 +199,55 @@ public class ShopManager : MonoBehaviour
 
         if (isBuyingMode)
         {
+            bool enoughChips =
+                GameManager.Instance != null &&
+                GameManager.Instance.GetChips() >= selectedItem.itemPrice;
+
+            bool alreadyHasShield =
+                selectedItem.itemType == "Shield" &&
+                PlayerShield.Instance != null &&
+                PlayerShield.Instance.HasShield;
+
+            bool isBook =
+                selectedItem.itemType == "Book";
+
+            bool bookValid =
+                !isBook ||
+                (BookUnlockManager.Instance != null &&
+                 !string.IsNullOrEmpty(selectedItem.topicId));
+
+            bool alreadyHasBook =
+                isBook &&
+                BookUnlockManager.Instance != null &&
+                BookUnlockManager.Instance.IsUnlocked(
+                    selectedItem.topicId
+                );
+
             if (detailPrice != null)
-                detailPrice.text =
-                    $"Giá mua: {selectedItem.itemPrice} C";
+            {
+                if (alreadyHasShield)
+                {
+                    detailPrice.text = "Đã sở hữu khiên";
+                }
+                else if (alreadyHasBook)
+                {
+                    detailPrice.text = "Đã sở hữu sách";
+                }
+                else
+                {
+                    detailPrice.text =
+                        $"Giá mua: {selectedItem.itemPrice} C";
+                }
+            }
 
             if (buyButton != null)
+            {
                 buyButton.interactable =
-                    GameManager.Instance != null &&
-                    GameManager.Instance.GetChips()
-                        >= selectedItem.itemPrice;
+                    enoughChips &&
+                    !alreadyHasShield &&
+                    !alreadyHasBook &&
+                    bookValid;
+            }
         }
         else
         {
@@ -217,14 +256,25 @@ public class ShopManager : MonoBehaviour
                 ? playerInventory[selectedItem]
                 : 0;
 
-            if (detailPrice != null)
-                detailPrice.text = $"Sở hữu: {quantity}";
+            bool isBook =
+                selectedItem.itemType == "Book";
 
+            if (detailPrice != null)
+            {
+                detailPrice.text = isBook
+                    ? "Đã mở khóa trong Sổ tay"
+                    : $"Sở hữu: {quantity}";
+            }
+
+            // Sách được đọc trong BookPanel,
+            // không sử dụng như vật phẩm tiêu hao.
             if (buyButton != null)
-                buyButton.interactable = quantity > 0;
+            {
+                buyButton.interactable =
+                    quantity > 0 && !isBook;
+            }
         }
     }
-
 
     // =========================
     // XÓA THÔNG TIN CHI TIẾT
@@ -248,7 +298,7 @@ public class ShopManager : MonoBehaviour
 
         if (buyButton != null)
             buyButton.interactable = false;
-            
+
         if (detailPrice != null)
             detailPrice.text = "";
     }
@@ -285,27 +335,102 @@ public class ShopManager : MonoBehaviour
             return;
         }
 
-        if (!GameManager.Instance.SpendChips(
-                selectedItem.itemPrice))
+        // Kiểm tra vật phẩm Khiên
+        if (selectedItem.itemType == "Shield")
         {
-            Debug.Log("Không đủ Chips để mua vật phẩm!");
+            if (PlayerShield.Instance == null)
+            {
+                Debug.LogWarning(
+                    "Không tìm thấy PlayerShield!");
+                return;
+            }
+
+            // Không cho mua nếu đang có khiên
+            if (PlayerShield.Instance.HasShield)
+            {
+                Debug.Log("Player đã có khiên!");
+                UpdateDetailPanel();
+                return;
+            }
+        }
+
+        // Kiểm tra sách TRƯỚC khi trừ Chips
+        if (selectedItem.itemType == "Book")
+        {
+            if (BookUnlockManager.Instance == null)
+            {
+                Debug.LogWarning(
+                    "Không tìm thấy BookUnlockManager!");
+                return;
+            }
+
+            if (string.IsNullOrEmpty(selectedItem.topicId))
+            {
+                Debug.LogWarning(
+                    "Sách chưa được gán Topic Id!");
+                return;
+            }
+
+            if (BookUnlockManager.Instance.IsUnlocked(
+                selectedItem.topicId))
+            {
+                Debug.Log("Đã sở hữu sách này!");
+                UpdateDetailPanel();
+                return;
+            }
+        }
+
+        // Kiểm tra và trừ Chips
+        if (!GameManager.Instance.SpendChips(
+            selectedItem.itemPrice))
+        {
+            Debug.Log(
+                "Không đủ Chips để mua vật phẩm!");
+
             UpdateDetailPanel();
             return;
         }
 
-        if (playerInventory.ContainsKey(selectedItem))
+        // Mua Khiên: kích hoạt ngay
+        if (selectedItem.itemType == "Shield")
         {
-            playerInventory[selectedItem]++;
+            PlayerShield.Instance.ActivateShield();
+
+            Debug.Log(
+                "Đã mua và kích hoạt Khiên!");
         }
         else
         {
-            playerInventory.Add(selectedItem, 1);
+            // Thêm vật phẩm vào Inventory
+            if (playerInventory.ContainsKey(selectedItem))
+            {
+                playerInventory[selectedItem]++;
+            }
+            else
+            {
+                playerInventory.Add(selectedItem, 1);
+            }
+
+            RefreshInventoryUI();
+
+            // Mua sách: mở khóa chương tương ứng
+            if (selectedItem.itemType == "Book")
+            {
+                BookUnlockManager.Instance.UnlockTopic(
+                    selectedItem.topicId
+                );
+
+                Debug.Log(
+                    "Đã mua sách và mở khóa chương: " +
+                    selectedItem.topicId
+                );
+            }
         }
 
-        RefreshInventoryUI();
         UpdateDetailPanel();
 
-        Debug.Log("Đã mua: " + selectedItem.itemName);
+        Debug.Log(
+            "Đã mua: " + selectedItem.itemName);
     }
 
     // =========================
@@ -316,18 +441,93 @@ public class ShopManager : MonoBehaviour
     {
         if (selectedItem == null) return;
 
+        // Kiểm tra vật phẩm trong túi đồ
         if (!playerInventory.ContainsKey(selectedItem) ||
             playerInventory[selectedItem] <= 0)
         {
-            Debug.Log("Không có vật phẩm để sử dụng!");
+            Debug.Log(
+                "Không có vật phẩm để sử dụng!");
             return;
         }
 
-        Debug.Log(
-            "Đã chọn sử dụng: " + selectedItem.itemName);
+        // Chỉ xử lý vật phẩm hồi máu
+        if (selectedItem.itemType != "Heal")
+        {
+            Debug.Log(
+                "Vật phẩm này không thể sử dụng!");
+            return;
+        }
 
-        // TODO: Xử lý hiệu ứng vật phẩm.
-        // Hiện tại chưa trừ số lượng vật phẩm.
+        // Tìm Player
+        GameObject player =
+            GameObject.FindGameObjectWithTag("Player");
+
+        if (player == null)
+        {
+            Debug.LogWarning(
+                "Không tìm thấy Player!");
+            return;
+        }
+
+        PlayerHealth playerHealth =
+            player.GetComponent<PlayerHealth>();
+
+        if (playerHealth == null)
+        {
+            Debug.LogWarning(
+                "Player chưa có PlayerHealth!");
+            return;
+        }
+
+        // Không sử dụng khi chết hoặc đầy máu
+        if (playerHealth.IsDead)
+        {
+            Debug.Log(
+                "Không thể sử dụng khi đã chết!");
+            return;
+        }
+
+        if (playerHealth.health >=
+            playerHealth.maxHealth)
+        {
+            Debug.Log("Máu đã đầy!");
+            return;
+        }
+
+        int healAmount =
+            selectedItem.effectValue;
+
+        if (healAmount <= 0)
+        {
+            Debug.LogWarning(
+                "Lượng hồi máu không hợp lệ!");
+            return;
+        }
+
+        // Hồi máu, không vượt quá máu tối đa
+        playerHealth.health = Mathf.Min(
+            playerHealth.health + healAmount,
+            playerHealth.maxHealth
+        );
+
+        // Đồng bộ máu với GameManager
+        // để giữ khi chuyển màn
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.currentPlayerHealth =
+                playerHealth.health;
+        }
+
+        // Trừ một vật phẩm
+        playerInventory[selectedItem]--;
+
+        // Cập nhật giao diện
+        RefreshInventoryUI();
+        UpdateDetailPanel();
+
+        Debug.Log(
+            "Đã sử dụng " + selectedItem.itemName +
+            ". Máu hiện tại: " + playerHealth.health);
     }
 
     // =========================
