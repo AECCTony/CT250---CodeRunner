@@ -35,7 +35,7 @@ AnimatorController:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: BugYellow
+  m_Name: Basic
   serializedVersion: 6
   m_AnimatorParameters:
   - m_Name: isMoving
@@ -109,7 +109,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: 4348485665485846014, guid: 7b7ec00306d90b34bbd5502dcfa0476f, type: 3}
+  m_Motion: {fileID: 4348485665485846014, guid: 31c7e2ed59aba5f40acbd6a3b384907a, type: 3}
   m_Tag: 
   m_SpeedParameter: 
   m_MirrorParameter: 
@@ -186,7 +186,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: 2667949614841947897, guid: 7b7ec00306d90b34bbd5502dcfa0476f, type: 3}
+  m_Motion: {fileID: 2667949614841947897, guid: 31c7e2ed59aba5f40acbd6a3b384907a, type: 3}
   m_Tag: 
   m_SpeedParameter: 
   m_MirrorParameter: 
@@ -213,7 +213,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: -5252816984213320552, guid: 7b7ec00306d90b34bbd5502dcfa0476f, type: 3}
+  m_Motion: {fileID: -3100369314251171874, guid: 31c7e2ed59aba5f40acbd6a3b384907a, type: 3}
   m_Tag: 
   m_SpeedParameter: 
   m_MirrorParameter: 

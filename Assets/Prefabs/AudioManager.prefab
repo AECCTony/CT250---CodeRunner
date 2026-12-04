@@ -180,6 +180,8 @@ MonoBehaviour:
   backGroundClip: {fileID: 8300000, guid: f505648220ee834459e2c4914653a927, type: 3}
   jumpClip: {fileID: 8300000, guid: 9befeb4b04a0a374da278b8d0c77e7aa, type: 3}
   coinClip: {fileID: 8300000, guid: ceca19ef8fb8efa40975ebe04c382d46, type: 3}
+  hurtClip: {fileID: 8300000, guid: a70c5ee41e2a5af40bdaa55e16b89d44, type: 3}
+  dieClip: {fileID: 8300000, guid: 59d57de76d618aa4db66b08c0f036c1e, type: 3}
 --- !u!1 &8305991567017504635
 GameObject:
   m_ObjectHideFlags: 0

@@ -85,7 +85,12 @@ public class PlayerHealth : MonoBehaviour
         if (health == 0)
             HandleDie();
         else
+        {
+            if (AudioManager.Instance != null)
+                AudioManager.Instance.PlayHurtSound();
+
             StartCoroutine(Flash());
+        }
     }
 
     // Chỉ để hiển thị hiệu ứng nhấp nháy
@@ -117,6 +122,9 @@ public class PlayerHealth : MonoBehaviour
 
         PlayerController movement = GetComponent<PlayerController>();
         if (movement != null) movement.enabled = false;
+
+        if (AudioManager.Instance != null)
+            AudioManager.Instance.PlayDieSound();
 
         if (animator != null) animator.SetTrigger("Die");
 

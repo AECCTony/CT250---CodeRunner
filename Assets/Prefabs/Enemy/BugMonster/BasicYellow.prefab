@@ -17,7 +17,7 @@ GameObject:
   - component: {fileID: 3023169795069562525}
   - component: {fileID: 3591952419347466902}
   m_Layer: 0
-  m_Name: Boss
+  m_Name: BasicYellow
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -32,7 +32,7 @@ Transform:
   m_GameObject: {fileID: 2998514595604066324}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 43.394363, y: 2.3856468, z: 0}
+  m_LocalPosition: {x: 48.155834, y: 2.4178185, z: 0}
   m_LocalScale: {x: 5.19, y: 4.72, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -87,7 +87,7 @@ SpriteRenderer:
   m_SortingLayer: 7
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 2635690019353392791, guid: 31c7e2ed59aba5f40acbd6a3b384907a, type: 3}
+  m_Sprite: {fileID: 5949575542079590977, guid: 7b7ec00306d90b34bbd5502dcfa0476f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -159,8 +159,8 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.0006922867, y: 0.11705519}
-  m_Size: {x: 0.14486855, y: 0.23554787}
+  m_Offset: {x: -0.0006922867, y: 0.11705516}
+  m_Size: {x: 0.14486855, y: 0.23554792}
   m_Direction: 0
 --- !u!114 &2107154069330103258
 MonoBehaviour:
@@ -195,7 +195,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyQuizTrigger
   questionTopic: basic
   questionDifficulty: 0
-  question: "idfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsdidfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsdidfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsdidfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsdidfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsdidfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsdidfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsdidfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsdidfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsdidfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsdidfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsdidfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsdidfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsdidfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsdidfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsdidfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsdidfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsdidfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsdidfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsdidfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsdidfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsdidfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsdidfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsdidfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsdidfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsdidfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsdidfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsdidfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsdidfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsdidfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsdidfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsdidfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsdidfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsdidfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsdidfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsdidfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsdidfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsdidfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsdidfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsdidfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsdidfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsdidfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsdidfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsdidfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsdidfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsdidfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsdidfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsdidfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsdidfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsdidfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsdidfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsdidfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsdidfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsdidfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsdidfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsdidfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsdidfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsdidfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsdidfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsdidfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsdidfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsdidfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsdidfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsdidfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsdidfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsdidfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsdidfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsdidfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsdidfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsdidfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsdidfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsdidfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsdidfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsdidfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsdidfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsdidfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsdidfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsdidfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsdidfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsdidfjnkskks\u0111sdsdsdssdsdsdsdsdsdsdsd"
+  question: 2x + 4 = 10. Find x?
   answers:
   - 2
   - 3
@@ -214,7 +214,7 @@ Animator:
   m_GameObject: {fileID: 2998514595604066324}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 3e939c3cec4f5b9409a8ee6188fc8454, type: 2}
+  m_Controller: {fileID: 9100000, guid: 6a52275738c2a9742b29cbd88402ea9b, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
