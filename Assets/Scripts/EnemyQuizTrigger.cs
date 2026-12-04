@@ -4,7 +4,7 @@ using UnityEngine;
 public class EnemyQuizTrigger : MonoBehaviour
 {
     [Header("Question Selection")]
-    [Tooltip("Ví dụ: loop, basic, ifElse")]
+    [Tooltip("Nhập một hoặc nhiều chủ đề, phân cách bằng dấu phẩy. Ví dụ: basic, loop, ifElse")]
     [SerializeField] private string questionTopic = "loop";
     [SerializeField] private QuestionDifficulty questionDifficulty = QuestionDifficulty.Easy;
 
