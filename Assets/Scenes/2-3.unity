@@ -12198,6 +12198,18 @@ PrefabInstance:
       propertyPath: m_LocalPosition.y
       value: -6
       objectReference: {fileID: 0}
+    - target: {fileID: 5036744026467159830, guid: f8e91981dbfe6a840a4428774669fb2a, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5036744026467159830, guid: f8e91981dbfe6a840a4428774669fb2a, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5036744026467159830, guid: f8e91981dbfe6a840a4428774669fb2a, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6024820026420079106, guid: f8e91981dbfe6a840a4428774669fb2a, type: 3}
       propertyPath: m_LocalPosition.x
       value: 111.00778

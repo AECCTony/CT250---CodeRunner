@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using TMPro;
 using UnityEngine;
@@ -16,8 +17,10 @@ public class SaveData
     public int maxPlayerHealth;
     public string playerName;
     public float playTime;
-}
 
+    // Danh sách sách đã mở khóa (file save cũ không có field này -> đọc ra rỗng)
+    public List<string> unlockedTopics = new List<string>();
+}
 
 public class GameManager : MonoBehaviour
 {
@@ -38,6 +41,12 @@ public class GameManager : MonoBehaviour
     // Mốc chip và điểm lúc bắt đầu màn (dùng khi chết để trả về)
     private int chipAtLevelStart;
     private int scoreAtLevelStart;
+
+    // Sách đã mở khóa hiện tại (đọc từ save, dùng khi BookUnlockManager chưa tồn tại)
+    private List<string> savedUnlockedTopics = new List<string>();
+
+    // Mốc sách đã mở khóa lúc bắt đầu màn (dùng khi chết để trả về)
+    private List<string> unlockedTopicsAtLevelStart = new List<string>();
 
 
     [Header("Player Health Storage")]
@@ -79,6 +88,7 @@ public class GameManager : MonoBehaviour
         // Mốc cho màn đầu tiên
         chipAtLevelStart = chipcount;
         scoreAtLevelStart = score;
+        unlockedTopicsAtLevelStart = CollectUnlockedTopics();
     }
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
@@ -101,19 +111,44 @@ public class GameManager : MonoBehaviour
             SceneManager.LoadScene(buildIndex);
     }
 
+    // =====================================
+    // SÁCH ĐÃ MỞ KHÓA
+    // =====================================
+
+    // Lấy danh sách sách đang mở khóa (cập nhật cache nếu manager đang tồn tại)
+    private List<string> CollectUnlockedTopics()
+    {
+        if (BookUnlockManager.Instance != null)
+            savedUnlockedTopics = BookUnlockManager.Instance.GetUnlockedTopics();
+
+        return new List<string>(savedUnlockedTopics);
+    }
+
+    // Áp danh sách đã lưu vào BookUnlockManager (BookUnlockManager.Awake cũng gọi hàm này)
+    public void ApplyUnlockedTopics()
+    {
+        if (BookUnlockManager.Instance != null)
+            BookUnlockManager.Instance.SetUnlockedTopics(savedUnlockedTopics);
+    }
+
     // Gọi khi người chơi hoàn thành màn, trước khi load màn sau
     public void SaveProgress()
     {
         chipAtLevelStart = chipcount;
         scoreAtLevelStart = score;
+        unlockedTopicsAtLevelStart = CollectUnlockedTopics();
     }
 
-    // Gọi khi người chơi chết: trả chip, điểm, máu về mốc đầu màn rồi chơi lại màn
+    // Gọi khi người chơi chết: trả chip, điểm, máu, sách về mốc đầu màn rồi chơi lại màn
     public void RestartLevel()
     {
         chipcount = chipAtLevelStart;
         score = scoreAtLevelStart;
         currentPlayerHealth = maxPlayerHealth;
+
+        // Trả sách về mốc đầu màn (sách mua trong màn này sẽ bị mất, cùng lúc chip được hoàn lại)
+        savedUnlockedTopics = new List<string>(unlockedTopicsAtLevelStart);
+        ApplyUnlockedTopics();
 
         GoToScene(SceneManager.GetActiveScene().buildIndex);
     }
@@ -126,7 +161,7 @@ public class GameManager : MonoBehaviour
         scoreAtLevelStart = Mathf.Max(0, scoreAtLevelStart - scorePenalty);
         UpdateScore();
 
-        // Lưu đúng trạng thái sẽ có sau khi chơi lại màn (chip/điểm đầu màn, máu đầy)
+        // Lưu đúng trạng thái sẽ có sau khi chơi lại màn (chip/điểm/sách đầu màn, máu đầy)
         int sceneIndex = SceneManager.GetActiveScene().buildIndex;
         string sceneName = Path.GetFileNameWithoutExtension(SceneUtility.GetScenePathByBuildIndex(sceneIndex));
 
@@ -140,7 +175,8 @@ public class GameManager : MonoBehaviour
             currentPlayerHealth = maxPlayerHealth,
             maxPlayerHealth = maxPlayerHealth,
             playerName = currentPlayerName,
-            playTime = playTime
+            playTime = playTime,
+            unlockedTopics = new List<string>(unlockedTopicsAtLevelStart)
         };
 
         File.WriteAllText(GetSaveFilePath(currentSlot), JsonUtility.ToJson(data, true));
@@ -258,8 +294,11 @@ public class GameManager : MonoBehaviour
     {
         if (slot != -1) currentSlot = slot;
 
+        List<string> topics = CollectUnlockedTopics();
+
         chipAtLevelStart = chipcount;
         scoreAtLevelStart = score;
+        unlockedTopicsAtLevelStart = new List<string>(topics);
 
         int sceneToSave = (nextSceneIndex >= 0) ? nextSceneIndex : SceneManager.GetActiveScene().buildIndex;
         string scenePath = SceneUtility.GetScenePathByBuildIndex(sceneToSave);
@@ -274,7 +313,8 @@ public class GameManager : MonoBehaviour
             currentPlayerHealth = currentPlayerHealth,
             maxPlayerHealth = maxPlayerHealth,
             playerName = currentPlayerName,
-            playTime = playTime
+            playTime = playTime,
+            unlockedTopics = topics
         };
 
         string json = JsonUtility.ToJson(data, true);
@@ -301,6 +341,11 @@ public class GameManager : MonoBehaviour
         currentPlayerName = data.playerName;
         playTime = data.playTime;
 
+        // Nạp sách đã mở khóa; mốc đầu màn = đúng trạng thái vừa load
+        savedUnlockedTopics = data.unlockedTopics ?? new List<string>();
+        unlockedTopicsAtLevelStart = new List<string>(savedUnlockedTopics);
+        ApplyUnlockedTopics();
+
         GoToScene(data.sceneBuildIndex);
         return true;
     }
@@ -325,6 +370,12 @@ public class GameManager : MonoBehaviour
         chipAtLevelStart = 0;
         scoreAtLevelStart = 0;
         currentPlayerHealth = maxPlayerHealth;
+
+        // Xóa sách đã mở khóa của lần chơi trước
+        savedUnlockedTopics = new List<string>();
+        unlockedTopicsAtLevelStart = new List<string>();
+        BookUnlockManager.Instance?.SetUnlockedTopics(null);
+
         SaveGame(firstLevelBuildIndex, currentSlot);
         GoToScene(firstLevelBuildIndex);
     }
