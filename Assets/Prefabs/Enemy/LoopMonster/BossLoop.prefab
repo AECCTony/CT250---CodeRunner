@@ -174,7 +174,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a70034a5cf030284caa4817d5946d7a1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  moveSpeed: 2
+  moveSpeed: 0
   detectionRange: 5
   groundLayer:
     serializedVersion: 2
@@ -217,7 +217,7 @@ Animator:
   m_GameObject: {fileID: 2998514595604066324}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: e1e860f8a953fb941bf62d12f924d7e9, type: 2}
+  m_Controller: {fileID: 9100000, guid: f80a355523403c44da1289556e9610ac, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0

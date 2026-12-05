@@ -14,8 +14,8 @@ GameObject:
   - component: {fileID: 5013286862621862752}
   - component: {fileID: 2107154069330103258}
   - component: {fileID: 22124170044704170}
-  - component: {fileID: 3023169795069562525}
   - component: {fileID: 3591952419347466902}
+  - component: {fileID: 9217825856890707921}
   m_Layer: 0
   m_Name: SuperBoss
   m_TagString: Untagged
@@ -207,28 +207,6 @@ MonoBehaviour:
   correctAnswerIndex: 1
   animator: {fileID: 0}
   deathDuration: 0.68
---- !u!95 &3023169795069562525
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2998514595604066324}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: e1e860f8a953fb941bf62d12f924d7e9, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!61 &3591952419347466902
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -275,3 +253,25 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.1567609, y: 0.24}
   m_EdgeRadius: 0
+--- !u!95 &9217825856890707921
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2998514595604066324}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: b77e316846c6ba944b396cfd3f0ca8fe, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0

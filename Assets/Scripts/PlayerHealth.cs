@@ -15,6 +15,7 @@ public class PlayerHealth : MonoBehaviour
 
     [Header("Chết")]
     [SerializeField] private float restartDelay = 1.5f; // chỉnh bằng độ dài clip Die
+    [SerializeField] private int deathScorePenalty = 100; // điểm bị trừ mỗi lần chết
 
     private Rigidbody2D rb;
     private Animator animator;
@@ -69,7 +70,6 @@ public class PlayerHealth : MonoBehaviour
     }
 
     // Dùng cho hố: ignoreInvulnerable = true thì luôn trừ máu
-    
     public void TakeDamage(int damage, bool ignoreInvulnerable)
     {
         if (isDead) return;
@@ -124,6 +124,10 @@ public class PlayerHealth : MonoBehaviour
     private void HandleDie()
     {
         isDead = true;
+
+        // Trừ điểm + lưu game ở trạng thái đầu màn
+        if (GameManager.Instance != null)
+            GameManager.Instance.OnPlayerDeath(deathScorePenalty);
 
         if (QuizManager.Instance != null)
             QuizManager.Instance.AbortBossQuiz();

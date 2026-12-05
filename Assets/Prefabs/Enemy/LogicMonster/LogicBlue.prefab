@@ -84,7 +84,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 936256075
-  m_SortingLayer: 7
+  m_SortingLayer: 10
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: -1432562622093539133, guid: f8e92b745d6e1c04ca0eb3533474e795, type: 3}
@@ -175,7 +175,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   moveSpeed: 2
-  detectionRange: 5
+  detectionRange: 3
   groundLayer:
     serializedVersion: 2
     m_Bits: 64
@@ -195,6 +195,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyQuizTrigger
   questionTopic: ifElse
   questionDifficulty: 1
+  isBoss: 0
+  bossQuestionCount: 5
+  bossTimeLimit: 30
   question: 2x + 4 = 10. Find x?
   answers:
   - 2
