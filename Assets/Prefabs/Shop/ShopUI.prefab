@@ -246,6 +246,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ShopManager
   availableShopItems:
   - {fileID: 11400000, guid: 7e5db002f6fa816419dd986f587618bb, type: 2}
+  - {fileID: 11400000, guid: 071e71b7df5c5c344ac35e89c1887107, type: 2}
+  - {fileID: 11400000, guid: 3aa5cb16c9f508e43a6fe697fd57c36d, type: 2}
+  - {fileID: 11400000, guid: 9ea98ba27eaf4034697a845b6b7742b5, type: 2}
+  - {fileID: 11400000, guid: 6f79a0c08f841f84c99902c32618ecae, type: 2}
+  - {fileID: 11400000, guid: b445c0b889b4a444b929c42e2c57f75d, type: 2}
+  - {fileID: 11400000, guid: fb7b685fab3777e4e851ce71adb6a5bc, type: 2}
+  - {fileID: 11400000, guid: 2855aa9718448474ab56a1e1559fa1ff, type: 2}
+  - {fileID: 11400000, guid: e5308f6aef695ee4196582cd4fd757b8, type: 2}
+  - {fileID: 11400000, guid: 5da9c81811702114dac2fd0d609967e4, type: 2}
+  - {fileID: 11400000, guid: 7ba028b75bc022d41b26a6fb09fd6924, type: 2}
+  - {fileID: 11400000, guid: 907af3d0f981a524f9559942b5d6c592, type: 2}
+  - {fileID: 11400000, guid: 5ac98a952a138294bbfa8786de58b862, type: 2}
   shopGridContainer: {fileID: 4838895459338605341}
   inventoryContainer: {fileID: 3658983121921012337}
   shopSlotPrefab: {fileID: 7285870585984669239, guid: b9f2f7b35cf2e9d4bb7c0e5f5c1cf8fd, type: 3}
