@@ -1,4 +1,3 @@
-
 using System.Collections;
 using UnityEngine;
 
@@ -55,10 +54,32 @@ public class PlayerShield : MonoBehaviour
         }
     }
 
+    private void Start()
+    {
+        // Bat lai khien da so huu khi vao man moi / load game / choi lai man
+        if (GameManager.Instance != null)
+            GameManager.Instance.ApplyShieldToPlayer();
+    }
+
+    private void OnDestroy()
+    {
+        // Tranh Instance tro toi object da bi huy khi doi scene
+        if (Instance == this)
+            Instance = null;
+    }
+
     public void ActivateShield()
     {
+        bool wasActive = HasShield;
+
         HasShield = true;
-        Debug.Log("Shield da kich hoat!");
+
+        // Dong bo sang GameManager de luu qua man va vao file save
+        if (GameManager.Instance != null)
+            GameManager.Instance.SetShield(true);
+
+        if (!wasActive)
+            Debug.Log("Shield da kich hoat!");
     }
 
     public bool TryBlockDamage()
@@ -68,6 +89,10 @@ public class PlayerShield : MonoBehaviour
 
         // Mat Shield, khong tru tim
         HasShield = false;
+
+        // Khien da vo -> GameManager khong con giu khien nua
+        if (GameManager.Instance != null)
+            GameManager.Instance.SetShield(false);
 
         Debug.Log("Shield da chan sat thuong!");
 

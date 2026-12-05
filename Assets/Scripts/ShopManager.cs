@@ -1,4 +1,3 @@
-
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -9,8 +8,8 @@ public class ShopManager : MonoBehaviour
     [Header("Currency & Items")]
     public List<Item> availableShopItems = new List<Item>();
 
-    private Dictionary<Item, int> playerInventory =
-        new Dictionary<Item, int>();
+    // Túi đồ giờ được lưu trong GameManager (qua màn + lưu file),
+    // ShopManager chỉ hiển thị và thao tác thông qua GameManager.
 
     [Header("UI Containers")]
     public Transform shopGridContainer;
@@ -51,6 +50,42 @@ public class ShopManager : MonoBehaviour
 
         if (closeButton != null)
             closeButton.onClick.AddListener(CloseShop);
+    }
+
+    // Mỗi lần mở shop, đồng bộ lại túi đồ từ GameManager
+    // (phòng khi vừa load game hoặc vừa chơi lại màn)
+    private void OnEnable()
+    {
+        RefreshInventoryUI();
+    }
+
+    // =========================
+    // KHÓA VẬT PHẨM (dùng để lưu file)
+    // =========================
+
+    private string GetItemKey(Item item)
+    {
+        return item != null ? item.itemName : null;
+    }
+
+    // Tìm lại Item từ tên đã lưu
+    private Item FindItemByKey(string key)
+    {
+        foreach (Item item in availableShopItems)
+        {
+            if (item != null && item.itemName == key)
+                return item;
+        }
+
+        return null;
+    }
+
+    private int GetOwnedQuantity(Item item)
+    {
+        if (GameManager.Instance == null || item == null)
+            return 0;
+
+        return GameManager.Instance.GetItemCount(GetItemKey(item));
     }
 
     // =========================
@@ -109,9 +144,22 @@ public class ShopManager : MonoBehaviour
             Destroy(child.gameObject);
         }
 
-        foreach (var pair in playerInventory)
+        if (GameManager.Instance == null)
+            return;
+
+        foreach (var pair in GameManager.Instance.GetInventoryEntries())
         {
             if (pair.Value <= 0) continue;
+
+            Item item = FindItemByKey(pair.Key);
+
+            if (item == null)
+            {
+                Debug.LogWarning(
+                    "ShopManager: Không tìm thấy vật phẩm '" + pair.Key +
+                    "' trong availableShopItems để hiển thị túi đồ!");
+                continue;
+            }
 
             GameObject slotObj =
                 Instantiate(inventorySlotPrefab, inventoryContainer);
@@ -120,7 +168,7 @@ public class ShopManager : MonoBehaviour
                 slotObj.GetComponent<InventorySlotUI>();
 
             if (slotUI != null)
-                slotUI.Setup(pair.Key, pair.Value, this);
+                slotUI.Setup(item, pair.Value, this);
         }
     }
 
@@ -251,10 +299,7 @@ public class ShopManager : MonoBehaviour
         }
         else
         {
-            int quantity =
-                playerInventory.ContainsKey(selectedItem)
-                ? playerInventory[selectedItem]
-                : 0;
+            int quantity = GetOwnedQuantity(selectedItem);
 
             bool isBook =
                 selectedItem.itemType == "Book";
@@ -392,6 +437,7 @@ public class ShopManager : MonoBehaviour
         }
 
         // Mua Khiên: kích hoạt ngay
+        // (ActivateShield tự đồng bộ trạng thái sang GameManager)
         if (selectedItem.itemType == "Shield")
         {
             PlayerShield.Instance.ActivateShield();
@@ -401,15 +447,9 @@ public class ShopManager : MonoBehaviour
         }
         else
         {
-            // Thêm vật phẩm vào Inventory
-            if (playerInventory.ContainsKey(selectedItem))
-            {
-                playerInventory[selectedItem]++;
-            }
-            else
-            {
-                playerInventory.Add(selectedItem, 1);
-            }
+            // Thêm vật phẩm vào túi đồ (lưu trong GameManager)
+            GameManager.Instance.AddItem(
+                GetItemKey(selectedItem), 1);
 
             RefreshInventoryUI();
 
@@ -441,9 +481,14 @@ public class ShopManager : MonoBehaviour
     {
         if (selectedItem == null) return;
 
+        if (GameManager.Instance == null)
+        {
+            Debug.LogError("Không tìm thấy GameManager!");
+            return;
+        }
+
         // Kiểm tra vật phẩm trong túi đồ
-        if (!playerInventory.ContainsKey(selectedItem) ||
-            playerInventory[selectedItem] <= 0)
+        if (GetOwnedQuantity(selectedItem) <= 0)
         {
             Debug.Log(
                 "Không có vật phẩm để sử dụng!");
@@ -512,14 +557,12 @@ public class ShopManager : MonoBehaviour
 
         // Đồng bộ máu với GameManager
         // để giữ khi chuyển màn
-        if (GameManager.Instance != null)
-        {
-            GameManager.Instance.currentPlayerHealth =
-                playerHealth.health;
-        }
+        GameManager.Instance.currentPlayerHealth =
+            playerHealth.health;
 
-        // Trừ một vật phẩm
-        playerInventory[selectedItem]--;
+        // Trừ một vật phẩm trong GameManager
+        GameManager.Instance.RemoveItem(
+            GetItemKey(selectedItem), 1);
 
         // Cập nhật giao diện
         RefreshInventoryUI();

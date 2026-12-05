@@ -5,6 +5,14 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
+// Một dòng trong túi đồ khi lưu file (JsonUtility không lưu được Dictionary)
+[System.Serializable]
+public class InventoryEntry
+{
+    public string itemName;
+    public int quantity;
+}
+
 [System.Serializable]
 public class SaveData
 {
@@ -20,6 +28,12 @@ public class SaveData
 
     // Danh sách sách đã mở khóa (file save cũ không có field này -> đọc ra rỗng)
     public List<string> unlockedTopics = new List<string>();
+
+    // Vật phẩm đã mua trong túi đồ (file save cũ không có field này -> đọc ra rỗng)
+    public List<InventoryEntry> inventoryItems = new List<InventoryEntry>();
+
+    // Người chơi đang có khiên hay không (file save cũ không có field này -> false)
+    public bool hasShield;
 }
 
 public class GameManager : MonoBehaviour
@@ -47,6 +61,16 @@ public class GameManager : MonoBehaviour
 
     // Mốc sách đã mở khóa lúc bắt đầu màn (dùng khi chết để trả về)
     private List<string> unlockedTopicsAtLevelStart = new List<string>();
+
+    // Túi đồ hiện tại: key = itemName, value = số lượng
+    private Dictionary<string, int> inventory = new Dictionary<string, int>();
+
+    // Mốc túi đồ lúc bắt đầu màn (dùng khi chết để trả về)
+    private Dictionary<string, int> inventoryAtLevelStart = new Dictionary<string, int>();
+
+    // Trạng thái khiên hiện tại và mốc lúc bắt đầu màn
+    private bool hasShield;
+    private bool hasShieldAtLevelStart;
 
 
     [Header("Player Health Storage")]
@@ -89,6 +113,8 @@ public class GameManager : MonoBehaviour
         chipAtLevelStart = chipcount;
         scoreAtLevelStart = score;
         unlockedTopicsAtLevelStart = CollectUnlockedTopics();
+        inventoryAtLevelStart = CloneInventory(inventory);
+        hasShieldAtLevelStart = hasShield;
     }
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
@@ -100,6 +126,10 @@ public class GameManager : MonoBehaviour
         UpdateChip();
         UpdateScore();
         UpdateLevel();
+
+        // Thử áp khiên ngay (nếu PlayerShield chưa kịp tạo thì
+        // PlayerShield.Start sẽ gọi lại ApplyShieldToPlayer)
+        ApplyShieldToPlayer();
     }
 
     // Chuyển scene có hiệu ứng nếu có SceneController, không thì chuyển thẳng
@@ -109,6 +139,116 @@ public class GameManager : MonoBehaviour
             SceneController.Instance.LoadScene(buildIndex);
         else
             SceneManager.LoadScene(buildIndex);
+    }
+
+    // =====================================
+    // KHIÊN
+    // =====================================
+
+    public bool HasShield
+    {
+        get { return hasShield; }
+    }
+
+    // Gọi khi mua khiên (true) hoặc khi khiên bị vỡ (false)
+    public void SetShield(bool value)
+    {
+        hasShield = value;
+    }
+
+    // Bật lại khiên cho Player nếu đang sở hữu (gọi từ PlayerShield.Start)
+    public void ApplyShieldToPlayer()
+    {
+        if (!hasShield) return;
+
+        if (PlayerShield.Instance != null && !PlayerShield.Instance.HasShield)
+            PlayerShield.Instance.ActivateShield();
+    }
+
+    // =====================================
+    // TÚI ĐỒ (VẬT PHẨM ĐÃ MUA)
+    // =====================================
+
+    public int GetItemCount(string itemKey)
+    {
+        if (string.IsNullOrEmpty(itemKey)) return 0;
+        return inventory.TryGetValue(itemKey, out int count) ? count : 0;
+    }
+
+    public void AddItem(string itemKey, int amount = 1)
+    {
+        if (string.IsNullOrEmpty(itemKey) || amount <= 0) return;
+
+        if (inventory.ContainsKey(itemKey))
+            inventory[itemKey] += amount;
+        else
+            inventory.Add(itemKey, amount);
+    }
+
+    public bool RemoveItem(string itemKey, int amount = 1)
+    {
+        if (string.IsNullOrEmpty(itemKey) || amount <= 0) return false;
+        if (GetItemCount(itemKey) < amount) return false;
+
+        inventory[itemKey] -= amount;
+
+        if (inventory[itemKey] <= 0)
+            inventory.Remove(itemKey);
+
+        return true;
+    }
+
+    // Trả về bản sao danh sách túi đồ để ShopManager hiển thị
+    public List<KeyValuePair<string, int>> GetInventoryEntries()
+    {
+        return new List<KeyValuePair<string, int>>(inventory);
+    }
+
+    private Dictionary<string, int> CloneInventory(Dictionary<string, int> source)
+    {
+        return source != null
+            ? new Dictionary<string, int>(source)
+            : new Dictionary<string, int>();
+    }
+
+    private List<InventoryEntry> InventoryToList(Dictionary<string, int> source)
+    {
+        List<InventoryEntry> list = new List<InventoryEntry>();
+
+        foreach (var pair in source)
+        {
+            if (pair.Value <= 0) continue;
+
+            list.Add(new InventoryEntry
+            {
+                itemName = pair.Key,
+                quantity = pair.Value
+            });
+        }
+
+        return list;
+    }
+
+    private Dictionary<string, int> ListToInventory(List<InventoryEntry> list)
+    {
+        Dictionary<string, int> dict = new Dictionary<string, int>();
+
+        if (list == null) return dict;
+
+        foreach (InventoryEntry entry in list)
+        {
+            if (entry == null ||
+                string.IsNullOrEmpty(entry.itemName) ||
+                entry.quantity <= 0)
+                continue;
+
+            if (dict.ContainsKey(entry.itemName))
+                dict[entry.itemName] += entry.quantity;
+            else
+                dict.Add(entry.itemName, entry.quantity);
+        }
+
+        return dict;
     }
 
     // =====================================
@@ -137,9 +277,11 @@ public class GameManager : MonoBehaviour
         chipAtLevelStart = chipcount;
         scoreAtLevelStart = score;
         unlockedTopicsAtLevelStart = CollectUnlockedTopics();
+        inventoryAtLevelStart = CloneInventory(inventory);
+        hasShieldAtLevelStart = hasShield;
     }
 
-    // Gọi khi người chơi chết: trả chip, điểm, máu, sách về mốc đầu màn rồi chơi lại màn
+    // Gọi khi người chơi chết: trả chip, điểm, máu, sách, vật phẩm, khiên về mốc đầu màn rồi chơi lại màn
     public void RestartLevel()
     {
         chipcount = chipAtLevelStart;
@@ -149,6 +291,19 @@ public class GameManager : MonoBehaviour
         // Trả sách về mốc đầu màn (sách mua trong màn này sẽ bị mất, cùng lúc chip được hoàn lại)
         savedUnlockedTopics = new List<string>(unlockedTopicsAtLevelStart);
         ApplyUnlockedTopics();
+
+        // Trả túi đồ về mốc đầu màn (đồ mua trong màn bị mất, đồ đã dùng được trả lại)
+        inventory = CloneInventory(inventoryAtLevelStart);
+
+        // Trả khiên về mốc đầu màn (khiên mua trong màn bị thu hồi, khiên đã vỡ được trả lại)
+        hasShield = hasShieldAtLevelStart;
+
+        // Cập nhật UI ngay, tránh hiện số cũ trong lúc chờ load scene
+        UpdateChip();
+        UpdateScore();
+
+        // Phòng trường hợp màn hình chết đã pause game
+        Time.timeScale = 1f;
 
         GoToScene(SceneManager.GetActiveScene().buildIndex);
     }
@@ -161,7 +316,7 @@ public class GameManager : MonoBehaviour
         scoreAtLevelStart = Mathf.Max(0, scoreAtLevelStart - scorePenalty);
         UpdateScore();
 
-        // Lưu đúng trạng thái sẽ có sau khi chơi lại màn (chip/điểm/sách đầu màn, máu đầy)
+        // Lưu đúng trạng thái sẽ có sau khi chơi lại màn (chip/điểm/sách/đồ/khiên đầu màn, máu đầy)
         int sceneIndex = SceneManager.GetActiveScene().buildIndex;
         string sceneName = Path.GetFileNameWithoutExtension(SceneUtility.GetScenePathByBuildIndex(sceneIndex));
 
@@ -176,7 +331,9 @@ public class GameManager : MonoBehaviour
             maxPlayerHealth = maxPlayerHealth,
             playerName = currentPlayerName,
             playTime = playTime,
-            unlockedTopics = new List<string>(unlockedTopicsAtLevelStart)
+            unlockedTopics = new List<string>(unlockedTopicsAtLevelStart),
+            inventoryItems = InventoryToList(inventoryAtLevelStart),
+            hasShield = hasShieldAtLevelStart
         };
 
         File.WriteAllText(GetSaveFilePath(currentSlot), JsonUtility.ToJson(data, true));
@@ -299,6 +456,8 @@ public class GameManager : MonoBehaviour
         chipAtLevelStart = chipcount;
         scoreAtLevelStart = score;
         unlockedTopicsAtLevelStart = new List<string>(topics);
+        inventoryAtLevelStart = CloneInventory(inventory);
+        hasShieldAtLevelStart = hasShield;
 
         int sceneToSave = (nextSceneIndex >= 0) ? nextSceneIndex : SceneManager.GetActiveScene().buildIndex;
         string scenePath = SceneUtility.GetScenePathByBuildIndex(sceneToSave);
@@ -314,7 +473,9 @@ public class GameManager : MonoBehaviour
             maxPlayerHealth = maxPlayerHealth,
             playerName = currentPlayerName,
             playTime = playTime,
-            unlockedTopics = topics
+            unlockedTopics = topics,
+            inventoryItems = InventoryToList(inventory),
+            hasShield = hasShield
         };
 
         string json = JsonUtility.ToJson(data, true);
@@ -346,6 +507,14 @@ public class GameManager : MonoBehaviour
         unlockedTopicsAtLevelStart = new List<string>(savedUnlockedTopics);
         ApplyUnlockedTopics();
 
+        // Nạp túi đồ; mốc đầu màn = đúng trạng thái vừa load
+        inventory = ListToInventory(data.inventoryItems);
+        inventoryAtLevelStart = CloneInventory(inventory);
+
+        // Nạp khiên; mốc đầu màn = đúng trạng thái vừa load
+        hasShield = data.hasShield;
+        hasShieldAtLevelStart = hasShield;
+
         GoToScene(data.sceneBuildIndex);
         return true;
     }
@@ -375,6 +544,14 @@ public class GameManager : MonoBehaviour
         savedUnlockedTopics = new List<string>();
         unlockedTopicsAtLevelStart = new List<string>();
         BookUnlockManager.Instance?.SetUnlockedTopics(null);
+
+        // Xóa túi đồ của lần chơi trước
+        inventory = new Dictionary<string, int>();
+        inventoryAtLevelStart = new Dictionary<string, int>();
+
+        // Xóa khiên của lần chơi trước
+        hasShield = false;
+        hasShieldAtLevelStart = false;
 
         SaveGame(firstLevelBuildIndex, currentSlot);
         GoToScene(firstLevelBuildIndex);
