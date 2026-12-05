@@ -15,7 +15,7 @@ MonoBehaviour:
   itemId: loop_03
   itemName: "V\xF2ng l\u1EB7p do...while"
   itemType: Book
-  itemPrice: 0
+  itemPrice: 2
   effectValue: 0
   itemIcon: {fileID: 21300000, guid: 32ebc6fb43e87394eb20f695bde4b311, type: 3}
   topicId: loop_03

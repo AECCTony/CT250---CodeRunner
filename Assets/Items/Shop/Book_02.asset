@@ -15,7 +15,7 @@ MonoBehaviour:
   itemId: 
   itemName: "C\xE2u l\u1EC7nh if"
   itemType: Book
-  itemPrice: 0
+  itemPrice: 2
   effectValue: 0
   itemIcon: {fileID: 21300000, guid: 0c416c5c46c223d47bd7de61514a47ec, type: 3}
   topicId: if_else_02

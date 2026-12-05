@@ -15,7 +15,7 @@ MonoBehaviour:
   itemId: 
   itemName: "Logic v\xE0 switch...case"
   itemType: Book
-  itemPrice: 0
+  itemPrice: 2
   effectValue: 0
   itemIcon: {fileID: 21300000, guid: 85d9ce02aa19f6647a04fd91ac65bf56, type: 3}
   topicId: if_else_06
