@@ -92,6 +92,15 @@ public class GameManager : MonoBehaviour
         UpdateLevel();
     }
 
+    // Chuyển scene có hiệu ứng nếu có SceneController, không thì chuyển thẳng
+    private void GoToScene(int buildIndex)
+    {
+        if (SceneController.Instance != null)
+            SceneController.Instance.LoadScene(buildIndex);
+        else
+            SceneManager.LoadScene(buildIndex);
+    }
+
     // Gọi khi người chơi hoàn thành màn, trước khi load màn sau
     public void SaveProgress()
     {
@@ -106,7 +115,7 @@ public class GameManager : MonoBehaviour
         score = scoreAtLevelStart;
         currentPlayerHealth = maxPlayerHealth;
 
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        GoToScene(SceneManager.GetActiveScene().buildIndex);
     }
 
     // Gọi khi người chơi chết: trừ điểm + lưu game ở trạng thái đầu màn
@@ -292,7 +301,7 @@ public class GameManager : MonoBehaviour
         currentPlayerName = data.playerName;
         playTime = data.playTime;
 
-        SceneManager.LoadScene(data.sceneBuildIndex);
+        GoToScene(data.sceneBuildIndex);
         return true;
     }
 
@@ -317,7 +326,7 @@ public class GameManager : MonoBehaviour
         scoreAtLevelStart = 0;
         currentPlayerHealth = maxPlayerHealth;
         SaveGame(firstLevelBuildIndex, currentSlot);
-        SceneManager.LoadScene(firstLevelBuildIndex);
+        GoToScene(firstLevelBuildIndex);
     }
 
     // Kiểm tra xem slot có dữ liệu hay không
