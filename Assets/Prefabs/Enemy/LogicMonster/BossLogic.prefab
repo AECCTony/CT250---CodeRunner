@@ -197,7 +197,7 @@ MonoBehaviour:
   questionDifficulty: 2
   isBoss: 1
   bossQuestionCount: 5
-  bossTimeLimit: 30
+  bossTimeLimit: 60
   question: 2x + 4 = 10. Find x?
   answers:
   - 2
