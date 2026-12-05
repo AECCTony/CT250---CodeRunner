@@ -324,15 +324,9 @@ public class BookManager : MonoBehaviour
 
             if (hasExample)
             {
-                exampleText.richText = true;
-
-                exampleText.color =
-                    new Color32(212, 212, 212, 255);
-
-                exampleText.text =
-                    CodeSyntaxHighlighter.Highlight(
-                        page.example
-                    );
+                exampleText.richText = false;
+                exampleText.color = Color.black;
+                exampleText.text = page.example;
 
                 exampleText.ForceMeshUpdate();
             }
