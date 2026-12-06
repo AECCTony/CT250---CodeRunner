@@ -72,12 +72,6 @@ public class GameManager : MonoBehaviour
     private bool hasShield;
     private bool hasShieldAtLevelStart;
 
-    // Máu tối đa lúc bắt đầu màn (dùng khi chết để trả về: tim mua trong màn bị thu hồi cùng lúc chip được hoàn lại)
-    private int maxHealthAtLevelStart;
-
-    // Máu tối đa mặc định (giá trị gán trong Inspector), dùng cho game mới / file save cũ
-    private int defaultMaxHealth;
-
 
     [Header("Player Health Storage")]
     public int maxPlayerHealth = 3;
@@ -91,8 +85,6 @@ public class GameManager : MonoBehaviour
         {
             Instance = this;
             DontDestroyOnLoad(gameObject);
-            defaultMaxHealth = Mathf.Max(1, maxPlayerHealth);
-            maxHealthAtLevelStart = maxPlayerHealth;
             currentPlayerHealth = maxPlayerHealth;
             SceneManager.sceneLoaded += OnSceneLoaded;
         }
@@ -123,7 +115,6 @@ public class GameManager : MonoBehaviour
         unlockedTopicsAtLevelStart = CollectUnlockedTopics();
         inventoryAtLevelStart = CloneInventory(inventory);
         hasShieldAtLevelStart = hasShield;
-        maxHealthAtLevelStart = maxPlayerHealth;
     }
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
@@ -280,18 +271,6 @@ public class GameManager : MonoBehaviour
             BookUnlockManager.Instance.SetUnlockedTopics(savedUnlockedTopics);
     }
 
-    // =====================================
-    // MÁU
-    // =====================================
-
-    // Gọi khi máu tối đa / máu hiện tại thay đổi (mua tim, hồi máu...)
-    // Luôn giữ 1 <= max và 0 <= current <= max
-    public void SetPlayerHealth(int current, int max)
-    {
-        maxPlayerHealth = Mathf.Max(1, max);
-        currentPlayerHealth = Mathf.Clamp(current, 0, maxPlayerHealth);
-    }
-
     // Gọi khi người chơi hoàn thành màn, trước khi load màn sau
     public void SaveProgress()
     {
@@ -300,18 +279,13 @@ public class GameManager : MonoBehaviour
         unlockedTopicsAtLevelStart = CollectUnlockedTopics();
         inventoryAtLevelStart = CloneInventory(inventory);
         hasShieldAtLevelStart = hasShield;
-        maxHealthAtLevelStart = maxPlayerHealth;
     }
 
-    // Gọi khi người chơi chết: trả chip, điểm, máu tối đa, sách, vật phẩm, khiên về mốc đầu màn rồi chơi lại màn
+    // Gọi khi người chơi chết: trả chip, điểm, máu, sách, vật phẩm, khiên về mốc đầu màn rồi chơi lại màn
     public void RestartLevel()
     {
         chipcount = chipAtLevelStart;
         score = scoreAtLevelStart;
-
-        // Trả máu tối đa về mốc đầu màn (tim mua trong màn bị thu hồi, chip đã được hoàn lại),
-        // rồi hồi đầy máu. Phải gán max TRƯỚC khi gán máu hiện tại.
-        maxPlayerHealth = Mathf.Max(1, maxHealthAtLevelStart);
         currentPlayerHealth = maxPlayerHealth;
 
         // Trả sách về mốc đầu màn (sách mua trong màn này sẽ bị mất, cùng lúc chip được hoàn lại)
@@ -342,12 +316,9 @@ public class GameManager : MonoBehaviour
         scoreAtLevelStart = Mathf.Max(0, scoreAtLevelStart - scorePenalty);
         UpdateScore();
 
-        // Lưu đúng trạng thái sẽ có sau khi chơi lại màn (chip/điểm/sách/đồ/khiên/máu tối đa đầu màn, máu đầy)
+        // Lưu đúng trạng thái sẽ có sau khi chơi lại màn (chip/điểm/sách/đồ/khiên đầu màn, máu đầy)
         int sceneIndex = SceneManager.GetActiveScene().buildIndex;
         string sceneName = Path.GetFileNameWithoutExtension(SceneUtility.GetScenePathByBuildIndex(sceneIndex));
-
-        // Máu tối đa đúng với mốc đầu màn (không lưu tim vừa mua trong màn khi chip đã được hoàn lại)
-        int savedMaxHealth = Mathf.Max(1, maxHealthAtLevelStart);
 
         SaveData data = new SaveData
         {
@@ -356,8 +327,8 @@ public class GameManager : MonoBehaviour
             sceneName = sceneName,
             chipCount = chipAtLevelStart,
             score = scoreAtLevelStart,
-            currentPlayerHealth = savedMaxHealth,
-            maxPlayerHealth = savedMaxHealth,
+            currentPlayerHealth = maxPlayerHealth,
+            maxPlayerHealth = maxPlayerHealth,
             playerName = currentPlayerName,
             playTime = playTime,
             unlockedTopics = new List<string>(unlockedTopicsAtLevelStart),
@@ -487,7 +458,6 @@ public class GameManager : MonoBehaviour
         unlockedTopicsAtLevelStart = new List<string>(topics);
         inventoryAtLevelStart = CloneInventory(inventory);
         hasShieldAtLevelStart = hasShield;
-        maxHealthAtLevelStart = maxPlayerHealth;
 
         int sceneToSave = (nextSceneIndex >= 0) ? nextSceneIndex : SceneManager.GetActiveScene().buildIndex;
         string scenePath = SceneUtility.GetScenePathByBuildIndex(sceneToSave);
@@ -499,8 +469,8 @@ public class GameManager : MonoBehaviour
             sceneName = sceneName,
             chipCount = chipcount,
             score = score,
-            currentPlayerHealth = Mathf.Clamp(currentPlayerHealth, 1, Mathf.Max(1, maxPlayerHealth)),
-            maxPlayerHealth = Mathf.Max(1, maxPlayerHealth),
+            currentPlayerHealth = currentPlayerHealth,
+            maxPlayerHealth = maxPlayerHealth,
             playerName = currentPlayerName,
             playTime = playTime,
             unlockedTopics = topics,
@@ -527,13 +497,8 @@ public class GameManager : MonoBehaviour
         score = data.score;
         chipAtLevelStart = data.chipCount;
         scoreAtLevelStart = data.score;
-
-        // File save cũ / hỏng có thể có máu = 0 -> dùng giá trị mặc định
-        int loadedMax = data.maxPlayerHealth > 0 ? data.maxPlayerHealth : defaultMaxHealth;
-        int loadedCurrent = data.currentPlayerHealth > 0 ? data.currentPlayerHealth : loadedMax;
-        SetPlayerHealth(loadedCurrent, loadedMax);
-        maxHealthAtLevelStart = maxPlayerHealth;
-
+        maxPlayerHealth = data.maxPlayerHealth;
+        currentPlayerHealth = data.currentPlayerHealth;
         currentPlayerName = data.playerName;
         playTime = data.playTime;
 
@@ -573,10 +538,7 @@ public class GameManager : MonoBehaviour
         playTime = 0f;
         chipAtLevelStart = 0;
         scoreAtLevelStart = 0;
-
-        // Trả máu tối đa về mặc định (không giữ tim đã nâng cấp của lần chơi trước)
-        SetPlayerHealth(defaultMaxHealth, defaultMaxHealth);
-        maxHealthAtLevelStart = maxPlayerHealth;
+        currentPlayerHealth = maxPlayerHealth;
 
         // Xóa sách đã mở khóa của lần chơi trước
         savedUnlockedTopics = new List<string>();
