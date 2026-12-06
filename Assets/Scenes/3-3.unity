@@ -7584,6 +7584,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Book
       objectReference: {fileID: 0}
+    - target: {fileID: 1366888887918264769, guid: 40636612232d6634cbd6c16fa476b17a, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1609827627505854975, guid: 40636612232d6634cbd6c16fa476b17a, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -7906,6 +7910,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4989871091455881226, guid: 40636612232d6634cbd6c16fa476b17a, type: 3}
       propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5127002867707086557, guid: 40636612232d6634cbd6c16fa476b17a, type: 3}
+      propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5225923095320656572, guid: 40636612232d6634cbd6c16fa476b17a, type: 3}
