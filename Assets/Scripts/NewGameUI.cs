@@ -41,7 +41,7 @@ public class NewGameUI : MonoBehaviour
             playerName = nameInputField.text.Trim();
         }
 
-        int firstLevelIndex = 0; // Thay bằng Build Index màn chơi đầu tiên của bạn
+        int firstLevelIndex = 1; // Thay bằng Build Index màn chơi đầu tiên của bạn
 
         // Gọi hàm NewGame trong GameManager, truyền vào slot, index màn đầu và tên người chơi
         if (GameManager.Instance != null)
