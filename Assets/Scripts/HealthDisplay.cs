@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+
 public class HealthDisplay : MonoBehaviour
 {
     public int health;
@@ -9,35 +10,59 @@ public class HealthDisplay : MonoBehaviour
     public Image[] hearts;
     public PlayerHealth playerHealth;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    // Giá trị đã vẽ lần trước, chỉ vẽ lại khi có thay đổi
+    private int lastHealth = int.MinValue;
+    private int lastMaxHealth = int.MinValue;
+
     void Start()
     {
-        
+        FindPlayerHealth();
+        Refresh(true);
     }
 
-    // Update is called once per frame
     void Update()
     {
+        // Mất tham chiếu (đổi scene / chơi lại màn tạo Player mới) -> tìm lại
+        if (playerHealth == null)
+        {
+            FindPlayerHealth();
+            if (playerHealth == null) return;
+        }
+
         health = playerHealth.health;
         maxHealth = playerHealth.maxHealth;
-        for (int i=0; i < hearts.Length; i++)
+
+        Refresh(false);
+    }
+
+    private void FindPlayerHealth()
+    {
+        playerHealth = FindFirstObjectByType<PlayerHealth>();
+    }
+
+    private void Refresh(bool force)
+    {
+        if (playerHealth == null) return;
+
+        if (!force && health == lastHealth && maxHealth == lastMaxHealth)
+            return;
+
+        lastHealth = health;
+        lastMaxHealth = maxHealth;
+
+        if (hearts != null && maxHealth > hearts.Length)
         {
-            if (i < health)
-            {
-                hearts[i].sprite = fullHeart;
-            }
-            else
-            {
-                hearts[i].sprite = emptyHeart;
-            }
-            if (i < maxHealth)
-            {
-                hearts[i].enabled = true;
-            }
-            else
-            {
-                hearts[i].enabled = false;
-            }
+            Debug.LogWarning("HealthDisplay: máu tối đa (" + maxHealth +
+                ") lớn hơn số ô tim (" + hearts.Length +
+                "). Hãy thêm Image tim vào mảng Hearts (cần ít nhất bằng giới hạn tim ở ShopManager).");
+        }
+
+        for (int i = 0; i < hearts.Length; i++)
+        {
+            if (hearts[i] == null) continue;
+
+            hearts[i].sprite = i < health ? fullHeart : emptyHeart;
+            hearts[i].enabled = i < maxHealth;
         }
     }
 }

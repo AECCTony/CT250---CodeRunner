@@ -12,6 +12,7 @@ public class PlayerShield : MonoBehaviour
     [SerializeField] private float flashInterval = 0.1f;
 
     private SpriteRenderer playerSprite;
+    private PlayerHealth playerHealthRef;
     private Coroutine flashCoroutine;
 
     private void Awake()
@@ -33,6 +34,8 @@ public class PlayerShield : MonoBehaviour
             playerHealth =
                 FindFirstObjectByType<PlayerHealth>();
         }
+
+        playerHealthRef = playerHealth;
 
         if (playerHealth != null)
         {
@@ -125,7 +128,10 @@ public class PlayerShield : MonoBehaviour
 
         float endTime = Time.time + flashDuration;
 
-        while (Time.time < endTime)
+        // Dừng nhấp nháy nếu người chơi chết giữa chừng (vd: bị trừ máu bởi hố / boss ngay sau khi vỡ khiên),
+        // tránh tranh chấp bật/tắt sprite với animation Die
+        while (Time.time < endTime &&
+               (playerHealthRef == null || !playerHealthRef.IsDead))
         {
             playerSprite.enabled = !playerSprite.enabled;
 
