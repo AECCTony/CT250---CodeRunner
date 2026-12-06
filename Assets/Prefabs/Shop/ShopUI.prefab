@@ -258,6 +258,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 7ba028b75bc022d41b26a6fb09fd6924, type: 2}
   - {fileID: 11400000, guid: 907af3d0f981a524f9559942b5d6c592, type: 2}
   - {fileID: 11400000, guid: 5ac98a952a138294bbfa8786de58b862, type: 2}
+  - {fileID: 11400000, guid: acce6964f3e5eb846887a082f11cb38a, type: 2}
+  maxHeartLimit: 6
   shopGridContainer: {fileID: 4838895459338605341}
   inventoryContainer: {fileID: 3658983121921012337}
   shopSlotPrefab: {fileID: 7285870585984669239, guid: b9f2f7b35cf2e9d4bb7c0e5f5c1cf8fd, type: 3}
