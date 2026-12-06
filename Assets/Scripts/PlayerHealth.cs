@@ -37,8 +37,15 @@ public class PlayerHealth : MonoBehaviour
         // Lấy máu từ GameManager khi load màn mới
         if (GameManager.Instance != null)
         {
-            maxHealth = GameManager.Instance.maxPlayerHealth;
+            maxHealth = Mathf.Max(1, GameManager.Instance.maxPlayerHealth);
             health = GameManager.Instance.currentPlayerHealth;
+
+            // Phòng dữ liệu lệch (máu = 0 hoặc lớn hơn máu tối đa) -> đưa về khoảng hợp lệ
+            if (health <= 0 || health > maxHealth)
+            {
+                health = maxHealth;
+                GameManager.Instance.currentPlayerHealth = health;
+            }
         }
         else
         {

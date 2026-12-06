@@ -275,55 +275,55 @@ public class ShopManager : MonoBehaviour
                 );
             bool heartLimitReached = false;
 
-                if (selectedItem.itemType == "HeartUpgrade")
+            if (selectedItem.itemType == "HeartUpgrade")
+            {
+                GameObject player =
+                    GameObject.FindGameObjectWithTag("Player");
+
+                PlayerHealth hp = player != null
+                    ? player.GetComponent<PlayerHealth>()
+                    : null;
+
+                heartLimitReached =
+                    hp == null ||
+                    hp.IsDead ||
+                    selectedItem.effectValue <= 0 ||
+                    hp.maxHealth >= maxHeartLimit;
+            }
+
+
+            if (detailPrice != null)
+            {
+                if (alreadyHasShield)
                 {
-                    GameObject player =
-                        GameObject.FindGameObjectWithTag("Player");
-
-                    PlayerHealth hp = player != null
-                        ? player.GetComponent<PlayerHealth>()
-                        : null;
-
-                    heartLimitReached =
-                        hp == null ||
-                        hp.IsDead ||
-                        selectedItem.effectValue <= 0 ||
-                        hp.maxHealth >= maxHeartLimit;
+                    detailPrice.text = "Đã sở hữu khiên";
                 }
-
-            
-                if (detailPrice != null)
+                else if (alreadyHasBook)
                 {
-                    if (alreadyHasShield)
-                    {
-                        detailPrice.text = "Đã sở hữu khiên";
-                    }
-                    else if (alreadyHasBook)
-                    {
-                        detailPrice.text = "Đã sở hữu sách";
-                    }
-                    else if (heartLimitReached)
-                    {
-                        detailPrice.text = "Đã đạt giới hạn tim";
-                    }
-                    else
-                    {
-                        detailPrice.text =
-                            $"Giá mua: {selectedItem.itemPrice} C";
-                    }
+                    detailPrice.text = "Đã sở hữu sách";
                 }
+                else if (heartLimitReached)
+                {
+                    detailPrice.text = "Đã đạt giới hạn tim";
+                }
+                else
+                {
+                    detailPrice.text =
+                        $"Giá mua: {selectedItem.itemPrice} C";
+                }
+            }
 
 
-            
-        if (buyButton != null)
-        {
-            buyButton.interactable =
-                enoughChips &&
-                !alreadyHasShield &&
-                !alreadyHasBook &&
-                !heartLimitReached &&
-                bookValid;
-        }
+
+            if (buyButton != null)
+            {
+                buyButton.interactable =
+                    enoughChips &&
+                    !alreadyHasShield &&
+                    !alreadyHasBook &&
+                    !heartLimitReached &&
+                    bookValid;
+            }
 
         }
         else
@@ -493,17 +493,17 @@ public class ShopManager : MonoBehaviour
         // Mua Khiên: kích hoạt ngay
         // (ActivateShield tự đồng bộ trạng thái sang GameManager)
         if (selectedItem.itemType == "HeartUpgrade")
-            {
-                UpgradeMaxHealth(selectedItem, heartUpgradeTarget);
-            }
-            else if (selectedItem.itemType == "Shield")
-            {
-                PlayerShield.Instance.ActivateShield();
+        {
+            UpgradeMaxHealth(selectedItem, heartUpgradeTarget);
+        }
+        else if (selectedItem.itemType == "Shield")
+        {
+            PlayerShield.Instance.ActivateShield();
 
-                Debug.Log("Da mua va kich hoat Khien!");
-            }
-            else
-            {
+            Debug.Log("Da mua va kich hoat Khien!");
+        }
+        else
+        {
             // Thêm vật phẩm vào túi đồ (lưu trong GameManager)
             GameManager.Instance.AddItem(
                 GetItemKey(selectedItem), 1);
@@ -676,13 +676,12 @@ public class ShopManager : MonoBehaviour
         );
 
         // Dong bo voi GameManager de chuyen man
+        // (mốc đầu màn KHÔNG đổi: nếu chết trong màn này thì tim vừa mua bị thu hồi cùng lúc chip được hoàn lại)
         if (GameManager.Instance != null)
         {
-            GameManager.Instance.maxPlayerHealth =
-                playerHealth.maxHealth;
-
-            GameManager.Instance.currentPlayerHealth =
-                playerHealth.health;
+            GameManager.Instance.SetPlayerHealth(
+                playerHealth.health,
+                playerHealth.maxHealth);
         }
 
         Debug.Log(
