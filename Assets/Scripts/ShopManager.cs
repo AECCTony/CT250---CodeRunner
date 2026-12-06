@@ -8,6 +8,9 @@ public class ShopManager : MonoBehaviour
     [Header("Currency & Items")]
     public List<Item> availableShopItems = new List<Item>();
 
+    [Header("Heart Upgrade")]
+    [SerializeField] private int maxHeartLimit = 6;
+
     // Túi đồ giờ được lưu trong GameManager (qua màn + lưu file),
     // ShopManager chỉ hiển thị và thao tác thông qua GameManager.
 
@@ -270,32 +273,58 @@ public class ShopManager : MonoBehaviour
                 BookUnlockManager.Instance.IsUnlocked(
                     selectedItem.topicId
                 );
+            bool heartLimitReached = false;
 
-            if (detailPrice != null)
-            {
-                if (alreadyHasShield)
+                if (selectedItem.itemType == "HeartUpgrade")
                 {
-                    detailPrice.text = "Đã sở hữu khiên";
-                }
-                else if (alreadyHasBook)
-                {
-                    detailPrice.text = "Đã sở hữu sách";
-                }
-                else
-                {
-                    detailPrice.text =
-                        $"Giá mua: {selectedItem.itemPrice} C";
-                }
-            }
+                    GameObject player =
+                        GameObject.FindGameObjectWithTag("Player");
 
-            if (buyButton != null)
-            {
-                buyButton.interactable =
-                    enoughChips &&
-                    !alreadyHasShield &&
-                    !alreadyHasBook &&
-                    bookValid;
-            }
+                    PlayerHealth hp = player != null
+                        ? player.GetComponent<PlayerHealth>()
+                        : null;
+
+                    heartLimitReached =
+                        hp == null ||
+                        hp.IsDead ||
+                        selectedItem.effectValue <= 0 ||
+                        hp.maxHealth >= maxHeartLimit;
+                }
+
+            
+                if (detailPrice != null)
+                {
+                    if (alreadyHasShield)
+                    {
+                        detailPrice.text = "Đã sở hữu khiên";
+                    }
+                    else if (alreadyHasBook)
+                    {
+                        detailPrice.text = "Đã sở hữu sách";
+                    }
+                    else if (heartLimitReached)
+                    {
+                        detailPrice.text = "Đã đạt giới hạn tim";
+                    }
+                    else
+                    {
+                        detailPrice.text =
+                            $"Giá mua: {selectedItem.itemPrice} C";
+                    }
+                }
+
+
+            
+        if (buyButton != null)
+        {
+            buyButton.interactable =
+                enoughChips &&
+                !alreadyHasShield &&
+                !alreadyHasBook &&
+                !heartLimitReached &&
+                bookValid;
+        }
+
         }
         else
         {
@@ -424,7 +453,32 @@ public class ShopManager : MonoBehaviour
                 return;
             }
         }
+        PlayerHealth heartUpgradeTarget = null;
 
+        if (selectedItem.itemType == "HeartUpgrade")
+        {
+            GameObject player =
+                GameObject.FindGameObjectWithTag("Player");
+
+            if (player == null)
+            {
+                Debug.LogWarning("Khong tim thay Player!");
+                return;
+            }
+
+            heartUpgradeTarget =
+                player.GetComponent<PlayerHealth>();
+
+            if (heartUpgradeTarget == null ||
+                heartUpgradeTarget.IsDead ||
+                selectedItem.effectValue <= 0 ||
+                heartUpgradeTarget.maxHealth >= maxHeartLimit)
+            {
+                Debug.Log("Khong the nang cap them tim!");
+                UpdateDetailPanel();
+                return;
+            }
+        }
         // Kiểm tra và trừ Chips
         if (!GameManager.Instance.SpendChips(
             selectedItem.itemPrice))
@@ -438,15 +492,18 @@ public class ShopManager : MonoBehaviour
 
         // Mua Khiên: kích hoạt ngay
         // (ActivateShield tự đồng bộ trạng thái sang GameManager)
-        if (selectedItem.itemType == "Shield")
-        {
-            PlayerShield.Instance.ActivateShield();
+        if (selectedItem.itemType == "HeartUpgrade")
+            {
+                UpgradeMaxHealth(selectedItem, heartUpgradeTarget);
+            }
+            else if (selectedItem.itemType == "Shield")
+            {
+                PlayerShield.Instance.ActivateShield();
 
-            Debug.Log(
-                "Đã mua và kích hoạt Khiên!");
-        }
-        else
-        {
+                Debug.Log("Da mua va kich hoat Khien!");
+            }
+            else
+            {
             // Thêm vật phẩm vào túi đồ (lưu trong GameManager)
             GameManager.Instance.AddItem(
                 GetItemKey(selectedItem), 1);
@@ -590,4 +647,50 @@ public class ShopManager : MonoBehaviour
                 "Không có cửa hàng nào đang mở!");
         }
     }
+
+    private bool UpgradeMaxHealth(Item item, PlayerHealth playerHealth)
+    {
+        if (item == null || playerHealth == null)
+            return false;
+
+        if (item.effectValue <= 0)
+            return false;
+
+        if (playerHealth.IsDead)
+            return false;
+
+        int currentMax = playerHealth.maxHealth;
+
+        if (currentMax >= maxHeartLimit)
+            return false;
+
+        int increase = Mathf.Min(
+            item.effectValue,
+            maxHeartLimit - currentMax
+        );
+
+        playerHealth.maxHealth += increase;
+        playerHealth.health = Mathf.Min(
+            playerHealth.health + increase,
+            playerHealth.maxHealth
+        );
+
+        // Dong bo voi GameManager de chuyen man
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.maxPlayerHealth =
+                playerHealth.maxHealth;
+
+            GameManager.Instance.currentPlayerHealth =
+                playerHealth.health;
+        }
+
+        Debug.Log(
+            "Nang cap thanh cong! Tim toi da: " +
+            playerHealth.maxHealth
+        );
+
+        return true;
+    }
+
 }
