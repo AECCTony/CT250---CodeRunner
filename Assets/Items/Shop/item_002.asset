@@ -16,7 +16,6 @@ MonoBehaviour:
   itemName: "B\xE1nh M\xEC"
   itemType: Heal
   itemPrice: 2
-  effectValue: 2
+  effectValue: 0
   itemIcon: {fileID: 21300000, guid: 2c27cb7d85175484487cc8203119bc92, type: 3}
-  topicId: 
   description: "B\xE1nh m\xEC th\u01A1m ngon gi\xFAp nh\xE2n v\u1EADt l\u1EADp t\u1EE9c h\u1ED3i 2 tim cho ng\u01B0\u1EDDi ch\u01A1i."
